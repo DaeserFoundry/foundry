@@ -1,0 +1,36 @@
+use adw::subclass::prelude::*;
+use gtk::{
+    CompositeTemplate,
+    glib::{self, subclass::InitializingObject},
+};
+use tracing::info;
+
+#[derive(CompositeTemplate, Default)]
+#[template(resource = "/com/github/daeserfoundry/foundry/MkCampaignPopup.ui")]
+pub struct MkCampaignDialog {}
+
+// subclassing our window
+#[glib::object_subclass]
+impl ObjectSubclass for MkCampaignDialog {
+    const NAME: &'static str = "MkCampaignDialog";
+    type Type = super::MkCampaignDialog;
+    type ParentType = gtk::Window;
+
+    fn class_init(klass: &mut Self::Class) {
+        klass.bind_template();
+        info!("Loaded MkCampaignDialog template");
+        // TODO load actions
+        // TODO load extra dialogs
+    }
+
+    fn instance_init(obj: &InitializingObject<Self>) {
+        obj.init_template(); // build the window from template
+    }
+}
+
+// core object override
+impl ObjectImpl for MkCampaignDialog {}
+
+impl WidgetImpl for MkCampaignDialog {}
+
+impl WindowImpl for MkCampaignDialog {}

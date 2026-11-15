@@ -96,5 +96,10 @@
     <property name="default-width">1400</property>
   </template>
   <menu id="campaigns"/>
-  <menu id="main_menu"/>
+  <menu id="main_menu">
+    <item>
+      <attribute name="action">win.mkCampaign</attribute>
+      <attribute name="label" translatable="yes">New Campaign</attribute>
+    </item>
+  </menu>
 </interface>

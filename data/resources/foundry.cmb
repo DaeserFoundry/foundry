@@ -4,4 +4,5 @@
 <cambalache-project version="1.0.0" target_tk="gtk-4.0" depends="libadwaita-1">
   <gresources filename="foundry.gresource.xml"/>
   <ui template-class="FoundryWindow" filename="window.ui"/>
+  <ui template-class="MkCampaignDialog" filename="mkCampaignPopup.ui"/>
 </cambalache-project>

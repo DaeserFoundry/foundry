@@ -14,12 +14,12 @@ use gtk::{
 use tracing::info;
 
 use crate::{
-    utils::{app_id, resources_file},
+    utils::{app_id, load_css, resources_file},
     window::FoundryWindow,
 };
 
 fn main() -> glib::ExitCode {
-    // logs setup
+    // logs setup and loader hooks
     tracing_subscriber::fmt().init();
     info!("Setting up logs");
 
@@ -31,7 +31,8 @@ fn main() -> glib::ExitCode {
     // startup watchdog
     app.connect_startup(|_| {
         info!("startup");
-        // TODO extra load
+        load_css();
+        info!("Loaded CSS");
     });
 
     // activation watchdog

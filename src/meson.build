@@ -18,6 +18,7 @@ custom_target(
   install_dir: bindir,
   env: {
     'CARGO_HOME': meson.project_build_root() / 'cargo-home',
+    'RESOURCES_FILE': pkgdatadir / 'foundry.gresource',
     'APP_ID': application_id,
     'RUST_LOG': 'info',
   },

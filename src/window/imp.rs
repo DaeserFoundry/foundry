@@ -12,7 +12,7 @@ pub struct FoundryWindow {}
 // subclassing the window
 #[glib::object_subclass]
 impl ObjectSubclass for FoundryWindow {
-    const NAME: &'static str = "";
+    const NAME: &'static str = "FoundryWindow";
     type Type = super::FoundryWindow;
     type ParentType = adw::ApplicationWindow;
 

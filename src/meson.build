@@ -3,8 +3,13 @@ cargo = find_program('cargo')
 cargo_options = ['--manifest-path', meson.project_source_root() / 'Cargo.toml']
 cargo_options += ['--target-dir', meson.project_build_root() / 'target']
 
-# TODO profiles
-rust_target = 'debug'
+# profiles
+if not is_devbuild
+  cargo_options += ['--release']
+  rust_target = 'release'
+else
+  rust_target = 'debug'
+endif
 
 # build target
 custom_target(

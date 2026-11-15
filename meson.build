@@ -6,7 +6,16 @@ i18n = import('i18n')
 
 # App ID
 base_id = 'com.github.daeserfoundry.foundry'
-application_id = base_id
+
+# build profiles
+is_devbuild = get_option('profile') == 'development'
+if is_devbuild
+  profile = 'Devel'
+  application_id = '@0@.@1@'.format(base_id, profile)
+else
+  profile = ''
+  application_id = base_id
+endif
 
 # build variables
 bindir = get_option('prefix') / get_option('bindir')

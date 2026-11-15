@@ -1,13 +1,20 @@
-use adw::subclass::prelude::*;
+use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    CompositeTemplate,
+    CompositeTemplate, Stack,
     glib::{self, subclass::InitializingObject},
 };
 use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
-pub struct FoundryWindow {}
+pub struct FoundryWindow {
+    #[template_child]
+    pub app_title: TemplateChild<WindowTitle>,
+    #[template_child]
+    pub open_btn: TemplateChild<SplitButton>,
+    #[template_child]
+    pub pages: TemplateChild<Stack>,
+}
 
 // subclassing the window
 #[glib::object_subclass]
@@ -16,6 +23,7 @@ impl ObjectSubclass for FoundryWindow {
     type Type = super::FoundryWindow;
     type ParentType = adw::ApplicationWindow;
 
+    // load class generic info and behavior
     fn class_init(klass: &mut Self::Class) {
         klass.bind_template();
         info!("Loaded FoundryWindow template");
@@ -23,6 +31,7 @@ impl ObjectSubclass for FoundryWindow {
         // TODO load dialogs
     }
 
+    // init specific instance
     fn instance_init(obj: &InitializingObject<Self>) {
         obj.init_template(); // build the window from template
     }
@@ -33,10 +42,11 @@ impl ObjectImpl for FoundryWindow {
     fn constructed(&self) {
         // call parent first
         self.parent_constructed();
-        // inner setup
+        // TODO inner setup
     }
 }
 
+// core widget trait override
 impl WidgetImpl for FoundryWindow {}
 
 // window shared trait
@@ -47,6 +57,8 @@ impl WindowImpl for FoundryWindow {
     }
 }
 
+// window override
 impl ApplicationWindowImpl for FoundryWindow {}
 
+// Libadwaita override
 impl AdwApplicationWindowImpl for FoundryWindow {}

@@ -1,11 +1,12 @@
+mod imp;
+
 use adw::Application;
 use gtk::{
     gio,
     glib::{self, Object},
 };
 
-mod imp;
-
+// main window public struct
 glib::wrapper! {
     pub struct FoundryWindow(ObjectSubclass<imp::FoundryWindow>)
         @extends    adw::ApplicationWindow, gtk::ApplicationWindow,
@@ -15,6 +16,7 @@ glib::wrapper! {
                     gtk::Root, gtk::ShortcutManager;
 }
 
+// exposed window API
 impl FoundryWindow {
     /// Custom constructor so we always have the app loaded
     pub fn new(app: &Application) -> Self {

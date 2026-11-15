@@ -4,14 +4,96 @@
   <!-- interface-name window.ui -->
   <requires lib="gtk" version="4.0"/>
   <requires lib="libadwaita" version="1.7"/>
+  <requires lib="gio" version="2.0"/>
   <template class="FoundryWindow" parent="AdwApplicationWindow">
     <property name="content">
       <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="AdwHeaderBar"/>
+          <object class="AdwHeaderBar">
+            <property name="title-widget">
+              <object class="AdwWindowTitle" id="app_title">
+                <property name="title">DaeserFoundry</property>
+              </object>
+            </property>
+            <child>
+              <object class="AdwSplitButton" id="open_btn">
+                <property name="action-name">win.open</property>
+                <property name="label" translatable="yes">Open</property>
+                <property name="menu-model">campaigns</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="menu-model">main_menu</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkOverlay">
+            <property name="child">
+              <object class="GtkStack" id="pages">
+                <property name="visible-child-name">welcome</property>
+                <child>
+                  <object class="GtkStackPage">
+                    <property name="child">
+                      <object class="GtkOverlay">
+                        <property name="child">
+                          <object class="GtkGrid">
+                            <child>
+                              <object class="GtkLabel">
+                                <layout>
+                                  <property name="column">0</property>
+                                  <property name="row">0</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <layout>
+                                  <property name="column">2</property>
+                                  <property name="row">2</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkImage">
+                                <layout>
+                                  <property name="column">1</property>
+                                  <property name="row">1</property>
+                                </layout>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                    <property name="name">welcome</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkStackPage">
+                    <property name="child">
+                      <object class="GtkOverlay">
+                        <property name="child">
+                          <object class="GtkBox"/>
+                        </property>
+                      </object>
+                    </property>
+                    <property name="name">main_screen</property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
         </child>
       </object>
     </property>
+    <property name="default-height">800</property>
+    <property name="default-width">1400</property>
   </template>
+  <menu id="campaigns"/>
+  <menu id="main_menu"/>
 </interface>

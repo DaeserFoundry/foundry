@@ -31,7 +31,7 @@ impl MkCampaignDialog {
             .build()
     }
 
-    /// custom override for open_async. Sends back dialog info
+    /// custom override for open_async. Sends back dialog infor
     pub async fn run(&self) -> Option<MkCampaignDTO> {
         let (sender, receiver) = oneshot::channel();
         let mv_sender = Rc::new(RefCell::new(Some(sender)));

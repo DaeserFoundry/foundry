@@ -23,11 +23,11 @@ mod imp {
     #[derive(Default, Properties)]
     #[properties(wrapper_type=super::MkCampaignDTO)]
     pub struct MkCampaignDTO {
-        #[property(get)]
+        #[property(get, set)]
         pub name: OnceCell<String>,
-        #[property(get)]
+        #[property(get, set)]
         pub path: OnceCell<String>,
-        #[property(get)]
+        #[property(get, set)]
         pub system: OnceCell<String>,
     }
 

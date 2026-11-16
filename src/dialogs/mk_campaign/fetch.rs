@@ -5,7 +5,7 @@ use tracing::info;
 use crate::dialogs::MkCampaignDialog;
 
 // action name
-pub const FETCH_FOLDER_ACT: &'static str = "win.fetch_folder";
+pub const FETCH_FOLDER_ACT: &'static str = "win.fetchfolder";
 
 // action handler
 pub async fn fetch_folder(

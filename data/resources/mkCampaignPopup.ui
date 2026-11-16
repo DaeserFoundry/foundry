@@ -24,7 +24,7 @@
                     <property name="title" translatable="yes">Project Path</property>
                     <child>
                       <object class="GtkButton">
-                        <property name="action-name">win.fetch_folder</property>
+                        <property name="action-name">win.fetchfolder</property>
                         <property name="child">
                           <object class="AdwButtonContent">
                             <property name="icon-name">folder-open-symbolic</property>

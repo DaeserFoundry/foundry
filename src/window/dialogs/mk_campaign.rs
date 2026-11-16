@@ -1,4 +1,4 @@
-use gtk::{glib::Variant, prelude::GtkWindowExt};
+use gtk::glib::Variant;
 
 use crate::{dialogs::MkCampaignDialog, window::FoundryWindow};
 
@@ -12,7 +12,7 @@ pub async fn mk_campaign_dialog(
     _variant: Option<Variant>,
 ) {
     let dialog = MkCampaignDialog::new(&caller_window);
-    dialog.present();
+    // TODO show dialog
     // TODO handle results
     // TODO decision
 }

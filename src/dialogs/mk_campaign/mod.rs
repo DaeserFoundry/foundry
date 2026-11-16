@@ -1,9 +1,12 @@
+mod dto;
 mod imp;
 
 use gtk::{
     Window, gio,
     glib::{self, Object, object::IsA},
 };
+
+use crate::dialogs::mk_campaign::dto::MkCampaignDTO;
 
 glib::wrapper! {
     pub struct MkCampaignDialog(ObjectSubclass<imp::MkCampaignDialog>)
@@ -20,5 +23,12 @@ impl MkCampaignDialog {
             .property("transient_for", parent)
             .property("modal", true)
             .build()
+    }
+
+    /// custom override for open_async. Sends back dialog info
+    pub fn run(&self) -> MkCampaignDTO {
+        // TODO display window
+        // TODO override close request
+        todo!()
     }
 }

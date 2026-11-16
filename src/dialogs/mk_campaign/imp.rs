@@ -6,7 +6,7 @@ use gtk::{
 use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
-#[template(resource = "/com/github/daeserfoundry/foundry/MkCampaignPopup.ui")]
+#[template(resource = "/com/github/daeserfoundry/foundry/mkCampaignPopup.ui")]
 pub struct MkCampaignDialog {}
 
 // subclassing our window
@@ -31,6 +31,8 @@ impl ObjectSubclass for MkCampaignDialog {
 // core object override
 impl ObjectImpl for MkCampaignDialog {}
 
+// core widget override
 impl WidgetImpl for MkCampaignDialog {}
 
+// overriding GtkWindow
 impl WindowImpl for MkCampaignDialog {}

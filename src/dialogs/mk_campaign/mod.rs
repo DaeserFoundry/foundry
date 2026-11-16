@@ -1,6 +1,9 @@
 mod imp;
 
-use gtk::{gio, glib};
+use gtk::{
+    Window, gio,
+    glib::{self, Object, object::IsA},
+};
 
 glib::wrapper! {
     pub struct MkCampaignDialog(ObjectSubclass<imp::MkCampaignDialog>)
@@ -8,4 +11,14 @@ glib::wrapper! {
         @implements gio::ActionGroup, gio::ActionMap, gtk::Accessible,
                     gtk::Buildable, gtk::ConstraintTarget, gtk::Native,
                     gtk::Root, gtk::ShortcutManager;
+}
+
+// public dialog API
+impl MkCampaignDialog {
+    pub fn new(parent: &impl IsA<Window>) -> Self {
+        Object::builder()
+            .property("transient_for", parent)
+            .property("modal", true)
+            .build()
+    }
 }

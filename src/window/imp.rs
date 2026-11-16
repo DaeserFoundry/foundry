@@ -1,9 +1,11 @@
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
     CompositeTemplate, Stack,
-    glib::{self, subclass::InitializingObject},
+    glib::{self, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
+
+use crate::{dialogs::MkCampaignDialog, window::dialogs::*};
 
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
@@ -25,10 +27,12 @@ impl ObjectSubclass for FoundryWindow {
 
     // load class generic info and behavior
     fn class_init(klass: &mut Self::Class) {
+        MkCampaignDialog::ensure_type();
         klass.bind_template();
         info!("Loaded FoundryWindow template");
         // TODO load actions
-        // TODO load dialogs
+        // load dialogs
+        klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
     }
 
     // init specific instance

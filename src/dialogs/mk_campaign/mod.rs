@@ -1,6 +1,10 @@
 mod dto;
+mod fetch;
 mod imp;
 
+use std::{cell::RefCell, rc::Rc};
+
+use adw::subclass::prelude::ObjectSubclassIsExt;
 use futures_channel::oneshot;
 use gtk::{
     Window, gio,
@@ -30,9 +34,15 @@ impl MkCampaignDialog {
     /// custom override for open_async. Sends back dialog info
     pub async fn run(&self) -> Option<MkCampaignDTO> {
         let (sender, receiver) = oneshot::channel();
+        let mv_sender = Rc::new(RefCell::new(Some(sender)));
         // override of close request
-        self.connect_close_request(|dialog| {
-            // TODO send values
+        self.connect_close_request(move |dialog| {
+            // value check
+            // movability hack
+            if let Some(s) = mv_sender.borrow_mut().take() {
+                let imp = dialog.imp();
+                let _ = s.send(Some(MkCampaignDTO::new("", "", "")));
+            }
             glib::Propagation::Proceed
         });
         self.present();

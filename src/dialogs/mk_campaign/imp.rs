@@ -1,16 +1,21 @@
-use adw::{EntryRow, subclass::prelude::*};
+use adw::{ActionRow, EntryRow, ToggleGroup, subclass::prelude::*};
 use gtk::{
     CompositeTemplate,
     glib::{self, subclass::InitializingObject},
 };
 use tracing::info;
 
+use crate::dialogs::mk_campaign::fetch::{FETCH_FOLDER_ACT, fetch_folder};
+
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/com/github/daeserfoundry/foundry/mkCampaignPopup.ui")]
 pub struct MkCampaignDialog {
     #[template_child]
     pub name_entry: TemplateChild<EntryRow>,
-    // path entry widgets
+    #[template_child]
+    pub location: TemplateChild<ActionRow>,
+    #[template_child]
+    pub toolkit: TemplateChild<ToggleGroup>,
 }
 
 // subclassing our window
@@ -24,7 +29,8 @@ impl ObjectSubclass for MkCampaignDialog {
         klass.bind_template();
         info!("Loaded MkCampaignDialog template");
         // TODO load actions
-        // TODO load extra dialogs
+        // extra dialog
+        klass.install_action_async(FETCH_FOLDER_ACT, None, fetch_folder);
     }
 
     fn instance_init(obj: &InitializingObject<Self>) {

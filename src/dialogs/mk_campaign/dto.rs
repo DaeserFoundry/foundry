@@ -5,8 +5,12 @@ glib::wrapper! {
 }
 
 impl MkCampaignDTO {
-    pub fn new(name: impl ToString) -> Self {
-        Object::builder().property("name", name.to_string()).build()
+    pub fn new(name: impl ToString, system: impl ToString, path: impl ToString) -> Self {
+        Object::builder()
+            .property("name", name.to_string())
+            .property("path", path.to_string())
+            .property("system", system.to_string())
+            .build()
     }
 }
 
@@ -19,8 +23,12 @@ mod imp {
     #[derive(Default, Properties)]
     #[properties(wrapper_type=super::MkCampaignDTO)]
     pub struct MkCampaignDTO {
-        #[property(get, set)]
+        #[property(get)]
         pub name: OnceCell<String>,
+        #[property(get)]
+        pub path: OnceCell<String>,
+        #[property(get)]
+        pub system: OnceCell<String>,
     }
 
     #[glib::object_subclass]

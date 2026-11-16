@@ -3,16 +3,30 @@
 <interface>
   <!-- interface-name mkCampaignPopup.ui -->
   <requires lib="gtk" version="4.20"/>
+  <requires lib="libadwaita" version="1.2"/>
   <template class="MkCampaignDialog" parent="GtkWindow">
     <property name="child">
       <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkLabel">
-            <property name="label">Test</property>
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwEntryRow" id="name_entry">
+                    <property name="title" translatable="yes">Project Name</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow"/>
+                </child>
+              </object>
+            </child>
           </object>
         </child>
       </object>
     </property>
+    <property name="default-height">200</property>
+    <property name="default-width">300</property>
   </template>
 </interface>

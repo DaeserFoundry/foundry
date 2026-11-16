@@ -1,9 +1,11 @@
 mod dto;
 mod imp;
 
+use futures_channel::oneshot;
 use gtk::{
     Window, gio,
     glib::{self, Object, object::IsA},
+    prelude::GtkWindowExt,
 };
 
 use crate::dialogs::mk_campaign::dto::MkCampaignDTO;
@@ -26,9 +28,15 @@ impl MkCampaignDialog {
     }
 
     /// custom override for open_async. Sends back dialog info
-    pub fn run(&self) -> MkCampaignDTO {
-        // TODO display window
-        // TODO override close request
-        todo!()
+    pub async fn run(&self) -> Option<MkCampaignDTO> {
+        let (sender, receiver) = oneshot::channel();
+        // override of close request
+        self.connect_close_request(|dialog| {
+            // TODO send values
+            glib::Propagation::Proceed
+        });
+        self.present();
+        // value callback
+        receiver.await.unwrap_or(None)
     }
 }

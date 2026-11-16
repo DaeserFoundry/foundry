@@ -12,6 +12,7 @@ pub async fn mk_campaign_dialog(
     _variant: Option<Variant>,
 ) {
     let dialog = MkCampaignDialog::new(&caller_window);
+    dialog.run().await;
     // TODO show dialog
     // TODO handle results
     // TODO decision

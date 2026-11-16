@@ -1,4 +1,4 @@
-use adw::subclass::prelude::*;
+use adw::{EntryRow, subclass::prelude::*};
 use gtk::{
     CompositeTemplate,
     glib::{self, subclass::InitializingObject},
@@ -7,7 +7,11 @@ use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/com/github/daeserfoundry/foundry/mkCampaignPopup.ui")]
-pub struct MkCampaignDialog {}
+pub struct MkCampaignDialog {
+    #[template_child]
+    pub name_entry: TemplateChild<EntryRow>,
+    // path entry widgets
+}
 
 // subclassing our window
 #[glib::object_subclass]

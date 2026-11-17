@@ -1,6 +1,6 @@
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    CompositeTemplate, Stack,
+    CompositeTemplate, Stack, StackSwitcher,
     glib::{self, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
@@ -16,6 +16,12 @@ pub struct FoundryWindow {
     pub open_btn: TemplateChild<SplitButton>,
     #[template_child]
     pub pages: TemplateChild<Stack>,
+    // main screen widgets
+    #[template_child]
+    pub doc_switcher: TemplateChild<StackSwitcher>,
+    #[template_child]
+    pub documents: TemplateChild<Stack>,
+    // TODO add properties if needed
 }
 
 // subclassing the window

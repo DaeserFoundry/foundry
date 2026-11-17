@@ -78,7 +78,34 @@
                     <property name="child">
                       <object class="GtkOverlay">
                         <property name="child">
-                          <object class="GtkBox"/>
+                          <object class="GtkBox">
+                            <child>
+                              <object class="GtkPaned">
+                                <property name="end-child">
+                                  <object class="GtkStackSwitcher" id="doc_switcher">
+                                    <property name="orientation">vertical</property>
+                                    <property name="stack">
+                                      <object class="GtkStack" id="documents">
+                                        <child>
+                                          <object class="GtkStackPage">
+                                            <property name="child">
+                                              <object class="GtkLabel">
+                                                <property name="label" translatable="yes">Empty Page</property>
+                                              </object>
+                                            </property>
+                                            <property name="name">default</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                                <property name="start-child">
+                                  <object class="GtkScrolledWindow"/>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
                         </property>
                       </object>
                     </property>

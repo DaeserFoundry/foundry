@@ -29,6 +29,31 @@
                 <property name="menu-model">main_menu</property>
               </object>
             </child>
+            <child type="end">
+              <object class="GtkButton">
+                <property name="action-name">win.settings</property>
+                <property name="icon-name">preferences-system-symbolic</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton">
+                <property name="action-name">win.addentry</property>
+                <property name="icon-name">list-add-symbolic</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="accessible-role">command</property>
+                <property name="action-name">win.undo</property>
+                <property name="icon-name">edit-undo-symbolic</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="action-name">win.redo</property>
+                <property name="icon-name">edit-redo-symbolic</property>
+              </object>
+            </child>
           </object>
         </child>
         <child>
@@ -89,8 +114,12 @@
                                         <child>
                                           <object class="GtkStackPage">
                                             <property name="child">
-                                              <object class="GtkLabel">
-                                                <property name="label" translatable="yes">Empty Page</property>
+                                              <object class="GtkCenterBox">
+                                                <property name="center-widget">
+                                                  <object class="GtkLabel">
+                                                    <property name="label" translatable="yes">Empty Document</property>
+                                                  </object>
+                                                </property>
                                               </object>
                                             </property>
                                             <property name="name">default</property>
@@ -145,6 +174,14 @@
     <section>
       <submenu>
         <attribute name="label" translatable="yes">Add Entry</attribute>
+        <item>
+          <attribute name="action">win.addcharacter</attribute>
+          <attribute name="label" translatable="yes">Character</attribute>
+        </item>
+        <item>
+          <attribute name="action">win.addlocation</attribute>
+          <attribute name="label" translatable="yes">Location</attribute>
+        </item>
       </submenu>
       <item>
         <attribute name="action">win.settings</attribute>

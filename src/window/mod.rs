@@ -1,7 +1,7 @@
 mod dialogs;
 mod imp;
 
-use adw::Application;
+use adw::{Application, subclass::prelude::ObjectSubclassIsExt};
 use gtk::{
     gio,
     glib::{self, Object},
@@ -22,5 +22,10 @@ impl FoundryWindow {
     /// Custom constructor so we always have the app loaded
     pub fn new(app: &Application) -> Self {
         Object::builder().property("application", app).build()
+    }
+
+    /// Loads default values for the window's widgets
+    fn set_defaults(&self) {
+        self.imp().pages.set_visible_child_name("welcome");
     }
 }

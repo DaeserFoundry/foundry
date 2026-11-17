@@ -47,7 +47,9 @@ impl ObjectImpl for FoundryWindow {
     fn constructed(&self) {
         // call parent first
         self.parent_constructed();
-        // TODO inner setup
+        // inner setup
+        let obj = self.obj();
+        obj.set_defaults();
     }
 }
 

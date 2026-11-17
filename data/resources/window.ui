@@ -124,7 +124,7 @@
                         </property>
                       </object>
                     </property>
-                    <property name="name">main_screen</property>
+                    <property name="name">mainscreen</property>
                   </object>
                 </child>
               </object>
@@ -142,5 +142,32 @@
       <attribute name="action">win.mkCampaign</attribute>
       <attribute name="label" translatable="yes">New Campaign</attribute>
     </item>
+    <section>
+      <submenu>
+        <attribute name="label" translatable="yes">Add Entry</attribute>
+      </submenu>
+      <item>
+        <attribute name="action">win.settings</attribute>
+        <attribute name="label" translatable="yes">Settings</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.import</attribute>
+        <attribute name="label" translatable="yes">Import Entry</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="action">win.save</attribute>
+        <attribute name="label" translatable="yes">Save</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.saveas</attribute>
+        <attribute name="label" translatable="yes">Save As</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.close</attribute>
+        <attribute name="label" translatable="yes">Close Campaign</attribute>
+      </item>
+    </section>
   </menu>
 </interface>

@@ -27,7 +27,7 @@ impl FoundryWindow {
     /// Loads default values for the window's widgets
     fn set_defaults(&self) {
         let imp = self.imp();
-        imp.pages.set_visible_child_name("main-screen");
+        imp.pages.set_visible_child_name("mainscreen");
         imp.documents.set_visible_child_name("default");
     }
 }

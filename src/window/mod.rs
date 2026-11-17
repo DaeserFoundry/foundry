@@ -1,5 +1,5 @@
-mod imp;
 mod dialogs;
+mod imp;
 
 use adw::Application;
 use gtk::{

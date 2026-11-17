@@ -1,4 +1,5 @@
 use gtk::glib::Variant;
+use tracing::info;
 
 use crate::{dialogs::MkCampaignDialog, window::FoundryWindow};
 
@@ -12,8 +13,9 @@ pub async fn mk_campaign_dialog(
     _variant: Option<Variant>,
 ) {
     let dialog = MkCampaignDialog::new(&caller_window);
-    dialog.run().await;
-    // TODO show dialog
-    // TODO handle results
-    // TODO decision
+    if let Some(_dto) = dialog.run().await {
+        info!("Fetched DTO info");
+        // TODO build project info
+        // TODO swap page
+    }
 }

@@ -1,6 +1,6 @@
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    CompositeTemplate, Stack, StackSwitcher,
+    CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
     glib::{self, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
@@ -21,6 +21,10 @@ pub struct FoundryWindow {
     pub doc_switcher: TemplateChild<StackSwitcher>,
     #[template_child]
     pub documents: TemplateChild<Stack>,
+    #[template_child]
+    pub docs_list: TemplateChild<ListView>,
+    #[template_child]
+    pub docs_tree: TemplateChild<TreeListModel>,
     // TODO add properties if needed
 }
 

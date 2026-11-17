@@ -100,8 +100,23 @@
                                     </property>
                                   </object>
                                 </property>
+                                <property name="shrink-end-child">False</property>
+                                <property name="shrink-start-child">False</property>
                                 <property name="start-child">
-                                  <object class="GtkScrolledWindow"/>
+                                  <object class="GtkScrolledWindow">
+                                    <property name="child">
+                                      <object class="GtkListView" id="docs_list">
+                                        <property name="model">
+                                          <object class="GtkSingleSelection">
+                                            <property name="model">
+                                              <object class="GtkTreeListModel" id="docs_tree"/>
+                                            </property>
+                                          </object>
+                                        </property>
+                                        <property name="orientation">vertical</property>
+                                      </object>
+                                    </property>
+                                  </object>
                                 </property>
                               </object>
                             </child>

@@ -19,17 +19,13 @@
                 </child>
                 <child>
                   <object class="AdwActionRow" id="location">
-                    <property name="sensitive">False</property>
+                    <property name="activatable-widget">fetchfolder_btn</property>
                     <property name="subtitle">~</property>
                     <property name="title" translatable="yes">Project Path</property>
                     <child>
-                      <object class="GtkButton">
-                        <property name="action-name">win.fetchfolder</property>
-                        <property name="child">
-                          <object class="AdwButtonContent">
-                            <property name="icon-name">folder-open-symbolic</property>
-                          </object>
-                        </property>
+                      <object class="GtkButton" id="fetchfolder_btn">
+                        <property name="action-name">dialog.fetchfolder</property>
+                        <property name="icon-name">folder-open-symbolic</property>
                         <property name="valign">center</property>
                       </object>
                     </child>

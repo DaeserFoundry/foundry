@@ -1,15 +1,16 @@
 mod dto;
 mod fetch;
 mod imp;
+mod validate;
 
 use std::{cell::RefCell, rc::Rc};
 
-use adw::subclass::prelude::ObjectSubclassIsExt;
+use adw::{prelude::ActionRowExt, subclass::prelude::ObjectSubclassIsExt};
 use futures_channel::oneshot;
 use gtk::{
     Window, gio,
     glib::{self, Object, object::IsA},
-    prelude::GtkWindowExt,
+    prelude::{EditableExt, GtkWindowExt},
 };
 
 use crate::dialogs::mk_campaign::dto::MkCampaignDTO;
@@ -28,6 +29,7 @@ impl MkCampaignDialog {
         Object::builder()
             .property("transient_for", parent)
             .property("modal", true)
+            .property("validate", false)
             .build()
     }
 
@@ -38,10 +40,16 @@ impl MkCampaignDialog {
         // override of close request
         self.connect_close_request(move |dialog| {
             // value check
-            // movability hack
-            if let Some(s) = mv_sender.borrow_mut().take() {
-                let imp = dialog.imp();
-                let _ = s.send(Some(MkCampaignDTO::new("", "", "")));
+            if dialog.validate() {
+                // movability hack
+                if let Some(s) = mv_sender.borrow_mut().take() {
+                    let imp = dialog.imp();
+                    let _ = s.send(Some(MkCampaignDTO::new(
+                        imp.name_entry.text(),
+                        imp.toolkit.active_name().unwrap(), // check already done
+                        imp.location.subtitle().unwrap(),   // useless check
+                    )));
+                }
             }
             glib::Propagation::Proceed
         });

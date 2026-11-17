@@ -1,7 +1,15 @@
-use gtk::glib::{self, subclass::prelude::*};
+use std::cell::OnceCell;
 
-#[derive(Default)]
-pub struct Campaign {}
+use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
+
+#[derive(Default, Properties)]
+#[properties(wrapper_type=super::Campaign)]
+pub struct Campaign {
+    #[property(get, set)]
+    pub name: OnceCell<String>,
+    // TODO extra properties
+    // TODO add lists
+}
 
 #[glib::object_subclass]
 impl ObjectSubclass for Campaign {
@@ -9,4 +17,5 @@ impl ObjectSubclass for Campaign {
     type Type = super::Campaign;
 }
 
+#[glib::derived_properties]
 impl ObjectImpl for Campaign {}

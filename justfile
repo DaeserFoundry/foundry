@@ -7,3 +7,17 @@ mkdev: # build dev binary
 
 mkprod: # build production-ready binary
     meson setup build --reconfigure --prefix=~/.local && meson install -C build
+
+mktest: # build test suite for library AND run it
+    cargo test --test instrs
+
+# ------------ I18N COMMANDS -------------
+
+fetchtxt: # define a potfile from sources
+    xgettext --files-from=po/POTFILES.in --output=po/merisedot.pot
+
+translate lang: # define a po translation file from pot file
+    msginit -i po/merisedot.pot -o po/{{lang}}.po -l {{lang}}.UTF-8
+
+uplang lang: # update an existing translation file
+    msgmerge -U po/{{lang}}.po po/merisedot.pot

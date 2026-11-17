@@ -5,3 +5,4 @@
 mod campaign;
 
 // re-exports
+pub use campaign::*;

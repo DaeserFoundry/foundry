@@ -29,13 +29,37 @@
                 <property name="menu-model">main_menu</property>
               </object>
             </child>
+            <child type="end">
+              <object class="GtkButton">
+                <property name="action-name">win.settings</property>
+                <property name="icon-name">preferences-system-symbolic</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton">
+                <property name="action-name">win.addentry</property>
+                <property name="icon-name">list-add-symbolic</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="accessible-role">command</property>
+                <property name="action-name">win.undo</property>
+                <property name="icon-name">edit-undo-symbolic</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="action-name">win.redo</property>
+                <property name="icon-name">edit-redo-symbolic</property>
+              </object>
+            </child>
           </object>
         </child>
         <child>
           <object class="GtkOverlay">
             <property name="child">
               <object class="GtkStack" id="pages">
-                <property name="visible-child-name">welcome</property>
                 <child>
                   <object class="GtkStackPage">
                     <property name="child">
@@ -79,11 +103,57 @@
                     <property name="child">
                       <object class="GtkOverlay">
                         <property name="child">
-                          <object class="GtkBox"/>
+                          <object class="GtkBox">
+                            <child>
+                              <object class="GtkPaned">
+                                <property name="end-child">
+                                  <object class="GtkStackSwitcher" id="doc_switcher">
+                                    <property name="orientation">vertical</property>
+                                    <property name="stack">
+                                      <object class="GtkStack" id="documents">
+                                        <child>
+                                          <object class="GtkStackPage">
+                                            <property name="child">
+                                              <object class="GtkCenterBox">
+                                                <property name="center-widget">
+                                                  <object class="GtkLabel">
+                                                    <property name="label" translatable="yes">Empty Document</property>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </property>
+                                            <property name="name">default</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                                <property name="shrink-end-child">False</property>
+                                <property name="shrink-start-child">False</property>
+                                <property name="start-child">
+                                  <object class="GtkScrolledWindow">
+                                    <property name="child">
+                                      <object class="GtkListView" id="docs_list">
+                                        <property name="model">
+                                          <object class="GtkSingleSelection">
+                                            <property name="model">
+                                              <object class="GtkTreeListModel" id="docs_tree"/>
+                                            </property>
+                                          </object>
+                                        </property>
+                                        <property name="orientation">vertical</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
                         </property>
                       </object>
                     </property>
-                    <property name="name">main_screen</property>
+                    <property name="name">mainscreen</property>
                   </object>
                 </child>
               </object>
@@ -101,5 +171,40 @@
       <attribute name="action">win.mkCampaign</attribute>
       <attribute name="label" translatable="yes">New Campaign</attribute>
     </item>
+    <section>
+      <submenu>
+        <attribute name="label" translatable="yes">Add Entry</attribute>
+        <item>
+          <attribute name="action">win.addcharacter</attribute>
+          <attribute name="label" translatable="yes">Character</attribute>
+        </item>
+        <item>
+          <attribute name="action">win.addlocation</attribute>
+          <attribute name="label" translatable="yes">Location</attribute>
+        </item>
+      </submenu>
+      <item>
+        <attribute name="action">win.settings</attribute>
+        <attribute name="label" translatable="yes">Settings</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.import</attribute>
+        <attribute name="label" translatable="yes">Import Entry</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="action">win.save</attribute>
+        <attribute name="label" translatable="yes">Save</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.saveas</attribute>
+        <attribute name="label" translatable="yes">Save As</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.close</attribute>
+        <attribute name="label" translatable="yes">Close Campaign</attribute>
+      </item>
+    </section>
   </menu>
 </interface>

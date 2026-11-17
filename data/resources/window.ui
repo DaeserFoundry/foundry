@@ -2,9 +2,9 @@
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
   <!-- interface-name window.ui -->
+  <requires lib="gio" version="2.0"/>
   <requires lib="gtk" version="4.0"/>
   <requires lib="libadwaita" version="1.7"/>
-  <requires lib="gio" version="2.0"/>
   <template class="FoundryWindow" parent="AdwApplicationWindow">
     <property name="content">
       <object class="GtkBox">
@@ -96,5 +96,10 @@
     <property name="default-width">1400</property>
   </template>
   <menu id="campaigns"/>
-  <menu id="main_menu"/>
+  <menu id="main_menu">
+    <item>
+      <attribute name="action">win.mkCampaign</attribute>
+      <attribute name="label" translatable="yes">New Campaign</attribute>
+    </item>
+  </menu>
 </interface>

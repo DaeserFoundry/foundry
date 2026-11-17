@@ -1,3 +1,4 @@
+mod dialogs;
 mod imp;
 
 use adw::Application;

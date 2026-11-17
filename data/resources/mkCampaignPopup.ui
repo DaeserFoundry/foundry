@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
+<interface>
+  <!-- interface-name mkCampaignPopup.ui -->
+  <requires lib="gtk" version="4.20"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <template class="MkCampaignDialog" parent="GtkWindow">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwEntryRow" id="name_entry">
+                    <property name="title" translatable="yes">Project Name</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow" id="location">
+                    <property name="activatable-widget">fetchfolder_btn</property>
+                    <property name="subtitle">~</property>
+                    <property name="title" translatable="yes">Project Path</property>
+                    <child>
+                      <object class="GtkButton" id="fetchfolder_btn">
+                        <property name="action-name">dialog.fetchfolder</property>
+                        <property name="icon-name">folder-open-symbolic</property>
+                        <property name="valign">center</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title" translatable="yes">RPG System</property>
+                    <child>
+                      <object class="AdwToggleGroup" id="toolkit">
+                        <property name="homogeneous">True</property>
+                        <property name="valign">center</property>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="margin-end">5</property>
+                                <property name="margin-start">5</property>
+                                <property name="spacing">3</property>
+                                <child>
+                                  <object class="GtkImage">
+                                    <property name="icon-name">lang-class-symbolic</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkLabel">
+                                    <property name="label">Tanzai</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                            <property name="name">tanzai</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="GtkButton">
+                    <property name="action-name">win.validate</property>
+                    <property name="halign">center</property>
+                    <property name="label" translatable="yes">Create</property>
+                    <property name="sensitive">False</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+    <property name="default-height">300</property>
+    <property name="default-width">400</property>
+  </template>
+</interface>

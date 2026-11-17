@@ -4,5 +4,6 @@
   <gresource prefix="com/github/daeserfoundry/foundry">
     <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
     <file>main.css</file>
+    <file compressed="true" preprocess="xml-stripblanks">mkCampaignPopup.ui</file>
   </gresource>
 </gresources>

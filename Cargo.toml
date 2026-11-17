@@ -5,6 +5,10 @@ authors = ["kheldae <taho.gougeon@gmail.com>"]
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "stag"
+path = "lib/lib.rs"
+
 [dependencies]
 adw = { version = "0.8.1", package = "libadwaita", features = ["v1_8"] }
 futures-channel = "0.3.34"

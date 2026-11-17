@@ -1,0 +1,7 @@
+//! Project logic library, written in idiomatic Rust. This doesn't handle
+//! anything other than serialization and certainly no I/O shennanigans.
+//! It will also re-exports everything required by the binary to function.
+
+mod campaign;
+
+// re-exports

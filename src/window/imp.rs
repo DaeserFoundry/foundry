@@ -43,6 +43,7 @@ impl ObjectSubclass for FoundryWindow {
         // TODO load actions
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
+        klass.install_action_async(SAVE_ACT_NAME, None, save_campaign_dialog);
         info!("Loaded all window actions");
     }
 

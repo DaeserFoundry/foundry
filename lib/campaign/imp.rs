@@ -5,7 +5,7 @@ use gtk::{
     glib::{self, Properties, prelude::*, subclass::prelude::*},
 };
 
-use crate::characters::Character;
+use crate::{Chapter, Location, characters::Character, items::Item};
 
 #[derive(Properties)]
 #[properties(wrapper_type=super::Campaign)]
@@ -15,6 +15,12 @@ pub struct Campaign {
     // sub-arrays
     #[property(get)]
     pub characters: RefCell<ListStore>,
+    #[property(get)]
+    pub locations: RefCell<ListStore>,
+    #[property(get)]
+    pub chapters: RefCell<ListStore>,
+    #[property(get)]
+    pub items: RefCell<ListStore>,
 }
 
 #[glib::object_subclass]
@@ -33,6 +39,9 @@ impl Default for Campaign {
             name: RefCell::new(String::new()),
             // arrays
             characters: RefCell::new(ListStore::new::<Character>()),
+            locations: RefCell::new(ListStore::new::<Location>()),
+            chapters: RefCell::new(ListStore::new::<Chapter>()),
+            items: RefCell::new(ListStore::new::<Item>()),
         }
     }
 }

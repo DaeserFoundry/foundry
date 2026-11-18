@@ -3,8 +3,14 @@
 //! It will also re-exports everything required by the binary to function.
 
 mod campaign;
+mod chapters;
 mod characters;
+mod items;
+mod locations;
 
 // re-exports
 pub use campaign::*;
+pub use chapters::*;
 pub use characters::*;
+pub use items::*;
+pub use locations::*;

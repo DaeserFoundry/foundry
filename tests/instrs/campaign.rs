@@ -1,6 +1,6 @@
 use cucumber::{given, then, when};
 use gtk::gio::prelude::ListModelExtManual;
-use stag::{Campaign, Character};
+use stag::{Campaign, Chapter, Character, Item, Location};
 
 use crate::FoundryWorld;
 
@@ -41,15 +41,15 @@ fn check_nb_charas(world: &mut FoundryWorld, nb: usize) {
 
 #[then(expr = "the campaign has {int} locations")]
 fn check_nb_locs(world: &mut FoundryWorld, nb: usize) {
-    todo!()
+    assert_eq!(world.campaign.locations().iter::<Location>().len(), nb);
 }
 
 #[then(expr = "the campaign has {int} chapters")]
 fn check_nb_chapters(world: &mut FoundryWorld, nb: usize) {
-    todo!()
+    assert_eq!(world.campaign.chapters().iter::<Chapter>().len(), nb);
 }
 
 #[then(expr = "the campaign has {int} items")]
 fn check_nb_items(world: &mut FoundryWorld, nb: usize) {
-    todo!()
+    assert_eq!(world.campaign.items().iter::<Item>().len(), nb);
 }

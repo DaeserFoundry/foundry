@@ -7,3 +7,4 @@ mod characters;
 
 // re-exports
 pub use campaign::*;
+pub use characters::*;

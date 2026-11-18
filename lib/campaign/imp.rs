@@ -1,4 +1,4 @@
-use std::cell::OnceCell;
+use std::cell::RefCell;
 
 use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
 
@@ -6,9 +6,9 @@ use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
 #[properties(wrapper_type=super::Campaign)]
 pub struct Campaign {
     #[property(get, set)]
-    pub name: OnceCell<String>,
+    pub name: RefCell<String>,
     #[property(get)]
-    pub characters: OnceCell<Vec<String>>,
+    pub characters: RefCell<Vec<String>>,
 }
 
 #[glib::object_subclass]

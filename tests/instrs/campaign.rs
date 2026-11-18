@@ -15,5 +15,5 @@ fn check_name(world: &mut FoundryWorld, name: String) {
 
 #[then(expr = "the campaign has {int} characters")]
 fn check_nb_charas(world: &mut FoundryWorld, nb: usize) {
-    let t = world.campaign.characters();
+    assert_eq!(world.campaign.characters().len(), nb);
 }

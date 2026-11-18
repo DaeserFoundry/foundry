@@ -2,13 +2,15 @@ use std::cell::RefCell;
 
 use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
 
+use crate::characters::Character;
+
 #[derive(Default, Properties)]
 #[properties(wrapper_type=super::Campaign)]
 pub struct Campaign {
     #[property(get, set)]
     pub name: RefCell<String>,
     #[property(get)]
-    pub characters: RefCell<Vec<String>>,
+    pub characters: RefCell<Vec<Character>>,
 }
 
 #[glib::object_subclass]

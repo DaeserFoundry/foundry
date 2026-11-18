@@ -12,7 +12,16 @@ fn mk_campaign(world: &mut FoundryWorld, name: String) {
 #[given(expr = "the campaign has {int} characters")]
 fn ensure_charas(world: &mut FoundryWorld, nb: usize) {
     for i in 0..nb {
-        world.campaign.add_chara(format!("chara_{}", i));
+        let _ = world.campaign.add_chara(format!("chara_{}", i));
+    }
+}
+
+#[given(expr = "the campaign has a character named \"{word}\"")]
+#[when(expr = "we try to add a character named \"{word}\" to the campaign")]
+fn mk_character(world: &mut FoundryWorld, name: String) {
+    if let Err(why) = world.campaign.add_chara(name) {
+        // saving crash error
+        world.error = Some(why);
     }
 }
 
@@ -54,4 +63,14 @@ fn check_nb_items(world: &mut FoundryWorld, nb: usize) {
 #[then(expr = "the campaign has {int} \"{word}\" characters")]
 fn check_charas(world: &mut FoundryWorld, nb: usize, name: String) {
     todo!()
+}
+
+#[then("the insertion crashed")]
+fn check_crashed(world: &mut FoundryWorld) {
+    assert!(world.error.is_some());
+}
+
+#[then(expr = "the campaign has a \"{word}\" character")]
+fn check_chara(world: &mut FoundryWorld, name: String) {
+    assert!(world.campaign.getchar_name(name).is_ok());
 }

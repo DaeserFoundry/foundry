@@ -13,5 +13,6 @@ mod locations;
 pub use campaign::*;
 pub use chapters::*;
 pub use characters::*;
+pub use error::*;
 pub use items::*;
 pub use locations::*;

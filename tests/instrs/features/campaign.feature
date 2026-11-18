@@ -21,8 +21,19 @@ Feature: Base campaign logic
             |1 |does   |1 |
             |4 |does   |1 |
 
-    Scenario: Character homonyms are allowed
+    Scenario: Character homonyms are outlawed
         Given the campaign has a character named "Billy"
-        When we add a character named "Billy" to the campaign
-        Then the campaign has 2 characters
-        And the campaign has 2 "Billy" characters
+        When we try to add a character named "Billy" to the campaign
+        Then the insertion crashed
+        And the campaign has a "Billy" character
+
+    Scenario Outline: Items don't need to be linked to characters
+        Given the campaign has <nb> characters
+        When we add an item named "Spoon" to the campaign
+        Then the campaign does have a "Spoon" item
+
+        Examples:
+            |nb|
+            |0 |
+            |1 |
+            |4 |

@@ -12,7 +12,7 @@ use crate::{Chapter, Location, characters::Character, items::Item};
 pub struct Campaign {
     #[property(get, set)]
     pub name: RefCell<String>,
-    // sub-arrays
+    // sub-arrays stores
     #[property(get)]
     pub characters: RefCell<ListStore>,
     #[property(get)]

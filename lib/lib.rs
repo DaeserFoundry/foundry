@@ -5,6 +5,7 @@
 mod campaign;
 mod chapters;
 mod characters;
+mod error;
 mod items;
 mod locations;
 

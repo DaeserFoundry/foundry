@@ -3,9 +3,17 @@ mod campaign;
 use cucumber::World;
 use stag::Campaign;
 
-#[derive(Debug, Default, World)]
+#[derive(Debug, World)]
 pub struct FoundryWorld {
-    campaign: Option<Campaign>,
+    campaign: Campaign,
+}
+
+impl Default for FoundryWorld {
+    fn default() -> Self {
+        Self {
+            campaign: Campaign::new("default"),
+        }
+    }
 }
 
 #[tokio::main]

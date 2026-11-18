@@ -7,8 +7,8 @@ use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
 pub struct Campaign {
     #[property(get, set)]
     pub name: OnceCell<String>,
-    // TODO extra properties
-    // TODO add lists
+    #[property(get)]
+    pub characters: OnceCell<Vec<String>>,
 }
 
 #[glib::object_subclass]

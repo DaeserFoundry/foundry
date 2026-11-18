@@ -6,8 +6,9 @@ glib::wrapper! {
     pub struct Campaign(ObjectSubclass<imp::Campaign>);
 }
 
-// public API
+// public construction methods
 impl Campaign {
+    /// Builds a new campaign with nothing in it
     pub fn new(name: impl ToString) -> Self {
         Object::builder().property("name", name.to_string()).build()
     }

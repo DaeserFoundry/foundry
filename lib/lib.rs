@@ -3,6 +3,7 @@
 //! It will also re-exports everything required by the binary to function.
 
 mod campaign;
+mod characters;
 
 // re-exports
 pub use campaign::*;

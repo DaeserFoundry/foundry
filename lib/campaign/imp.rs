@@ -36,7 +36,7 @@ impl ObjectImpl for Campaign {}
 impl Default for Campaign {
     fn default() -> Self {
         Self {
-            name: RefCell::new(String::new()),
+            name: Default::default(),
             // arrays
             characters: RefCell::new(ListStore::new::<Character>()),
             locations: RefCell::new(ListStore::new::<Location>()),

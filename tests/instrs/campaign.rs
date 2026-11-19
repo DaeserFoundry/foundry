@@ -30,11 +30,6 @@ fn mk_chapter(world: &mut FoundryWorld, name: String) {
     todo!()
 }
 
-#[when(expr = "we add an item named \"{word}\" to the campaign")]
-fn mk_item(world: &mut FoundryWorld, name: String) {
-    todo!()
-}
-
 #[then(expr = "the campaign is named \"{word}\"")]
 fn check_name(world: &mut FoundryWorld, name: String) {
     assert_eq!(world.campaign.name(), name);
@@ -58,11 +53,6 @@ fn check_nb_chapters(world: &mut FoundryWorld, nb: usize) {
 #[then(expr = "the campaign has {int} items")]
 fn check_nb_items(world: &mut FoundryWorld, nb: usize) {
     assert_eq!(world.campaign.items().iter::<Item>().len(), nb);
-}
-
-#[then(expr = "the campaign has {int} \"{word}\" characters")]
-fn check_charas(world: &mut FoundryWorld, nb: usize, name: String) {
-    todo!()
 }
 
 #[then("the insertion crashed")]

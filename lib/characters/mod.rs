@@ -1,3 +1,4 @@
+pub mod dto;
 mod imp;
 
 use gtk::glib::{self, Object};

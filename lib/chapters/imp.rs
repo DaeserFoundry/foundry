@@ -1,12 +1,19 @@
 use std::cell::RefCell;
 
-use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
+use gtk::{
+    gio::ListStore,
+    glib::{self, Properties, prelude::*, subclass::prelude::*},
+};
 
-#[derive(Debug, Default, Properties)]
+use crate::dto::CharaToChapterDTO;
+
+#[derive(Debug, Properties)]
 #[properties(wrapper_type=super::Chapter)]
 pub struct Chapter {
     #[property(get, set)]
     pub title: RefCell<String>,
+    #[property(get)]
+    pub characters: RefCell<ListStore>,
 }
 
 #[glib::object_subclass]
@@ -17,3 +24,12 @@ impl ObjectSubclass for Chapter {
 
 #[glib::derived_properties]
 impl ObjectImpl for Chapter {}
+
+impl Default for Chapter {
+    fn default() -> Self {
+        Self {
+            title: Default::default(),
+            characters: RefCell::new(ListStore::new::<CharaToChapterDTO>()),
+        }
+    }
+}

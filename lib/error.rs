@@ -12,6 +12,8 @@ pub type FoundryResult<T, E = FoundryError> = StdResult<T, E>;
 pub enum FoundryError {
     DuplicateCharacter,
     CharacterNotFound,
+    MissingCharacters,
+    DuplicateChapter,
 }
 
 // formatting utility
@@ -20,6 +22,8 @@ impl Display for FoundryError {
         match self {
             Self::DuplicateCharacter => frm.write_str("Duplicate character"),
             Self::CharacterNotFound => frm.write_str("Character not found"),
+            Self::MissingCharacters => frm.write_str("Missing characters"),
+            Self::DuplicateChapter => frm.write_str("Duplicate chapter"),
         }
     }
 }

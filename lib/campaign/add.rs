@@ -44,6 +44,7 @@ impl Campaign {
             Ok(cha) => cha.title() == chapter.title(),
             _ => false,
         }) {
+            array.iter().for_each(|i| chapter.add_character(i.clone()));
             self.chapters().append(&chapter);
             return Ok(chapter);
         }

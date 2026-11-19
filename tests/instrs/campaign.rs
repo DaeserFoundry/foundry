@@ -27,7 +27,17 @@ fn mk_character(world: &mut FoundryWorld, name: String) {
 
 #[when(expr = "we create a chapter \"{word}\" with a random character")]
 fn mk_chapter(world: &mut FoundryWorld, name: String) {
-    todo!()
+    if let Err(why) = world.campaign.add_chapter(
+        name,
+        vec![
+            world
+                .campaign
+                .getchar_name("chara_0")
+                .unwrap_or(Character::new("default")),
+        ],
+    ) {
+        world.error = Some(why);
+    }
 }
 
 #[then(expr = "the campaign is named \"{word}\"")]
@@ -55,9 +65,15 @@ fn check_nb_items(world: &mut FoundryWorld, nb: usize) {
     assert_eq!(world.campaign.items().iter::<Item>().len(), nb);
 }
 
+#[then("the insertion did crash")]
 #[then("the insertion crashed")]
 fn check_crashed(world: &mut FoundryWorld) {
     assert!(world.error.is_some());
+}
+
+#[then("the insertion didn't crash")]
+fn check_no_crash(world: &mut FoundryWorld) {
+    assert!(world.error.is_none());
 }
 
 #[then(expr = "the campaign has a \"{word}\" character")]

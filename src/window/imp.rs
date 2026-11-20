@@ -3,12 +3,14 @@ use std::cell::RefCell;
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
     CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
-    glib::{self, Properties, property, subclass::InitializingObject, types::StaticTypeExt},
+    glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
 };
-use stag::Campaign;
 use tracing::info;
 
-use crate::{dialogs::MkCampaignDialog, window::dialogs::*};
+use crate::{
+    dialogs::MkCampaignDialog,
+    window::{dialogs::*, project::Project},
+};
 
 #[derive(CompositeTemplate, Default, Properties)]
 #[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
@@ -31,7 +33,7 @@ pub struct FoundryWindow {
     pub docs_tree: TemplateChild<TreeListModel>,
     // utility properties
     #[property(get, set)]
-    pub project: RefCell<Campaign>,
+    pub project: RefCell<Project>,
 }
 
 // subclassing the window

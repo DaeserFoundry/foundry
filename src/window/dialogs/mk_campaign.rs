@@ -1,7 +1,7 @@
 use gtk::glib::Variant;
 use tracing::info;
 
-use crate::{dialogs::MkCampaignDialog, window::FoundryWindow};
+use crate::{constants::MAIN_SCREEN, dialogs::MkCampaignDialog, window::FoundryWindow};
 
 // constant to avoid multiple changes
 pub const MK_CAMP_ACTION: &'static str = "win.mkCampaign";
@@ -15,7 +15,8 @@ pub async fn mk_campaign_dialog(
     let dialog = MkCampaignDialog::new(&caller_window);
     if let Some(dto) = dialog.run().await {
         info!("Fetched DTO info");
-        // TODO build project info
-        // TODO swap page
+        caller_window.set_project(&dto.into());
+        caller_window.set_page(MAIN_SCREEN);
+        info!("Loaded Project info");
     }
 }

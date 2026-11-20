@@ -15,3 +15,9 @@ impl Campaign {
         Object::builder().property("name", name.to_string()).build()
     }
 }
+
+impl Default for Campaign {
+    fn default() -> Self {
+        Self::new(String::new())
+    }
+}

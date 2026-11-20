@@ -1,11 +1,14 @@
 mod dialogs;
 mod imp;
+pub mod project;
 
 use adw::{Application, subclass::prelude::ObjectSubclassIsExt};
 use gtk::{
     gio,
     glib::{self, Object},
 };
+
+use crate::constants::{DEFAULT_PAGE, WELCOME_SCREEN};
 
 // main window public struct
 glib::wrapper! {
@@ -27,7 +30,12 @@ impl FoundryWindow {
     /// Loads default values for the window's widgets
     fn set_defaults(&self) {
         let imp = self.imp();
-        imp.pages.set_visible_child_name("welcome");
-        imp.documents.set_visible_child_name("default");
+        imp.pages.set_visible_child_name(WELCOME_SCREEN);
+        imp.documents.set_visible_child_name(DEFAULT_PAGE);
+    }
+
+    /// Changes the current displayed page of the window
+    pub fn set_page(&self, name: &str) {
+        self.imp().pages.set_visible_child_name(name);
     }
 }

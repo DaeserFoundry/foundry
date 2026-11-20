@@ -1,4 +1,7 @@
 use gtk::glib::{self, Object};
+use stag::Campaign;
+
+use crate::window::project::Project;
 
 glib::wrapper! {
     pub struct MkCampaignDTO(ObjectSubclass<imp::MkCampaignDTO>);
@@ -10,6 +13,17 @@ impl MkCampaignDTO {
             .property("name", name.to_string())
             .property("path", path.to_string())
             .property("system", system.to_string())
+            .build()
+    }
+}
+
+// conversion into a normal project
+impl Into<Project> for MkCampaignDTO {
+    fn into(self) -> Project {
+        Object::builder()
+            .property("name", self.name())
+            .property("campaign", Campaign::new(self.name()))
+            .property("path", self.path())
             .build()
     }
 }

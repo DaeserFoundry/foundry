@@ -1,6 +1,9 @@
 use gtk::gio::prelude::ListModelExtManual;
 
-use crate::{Campaign, Chapter, Character, FoundryError, FoundryResult, dto::CharaToChapterDTO};
+use crate::{
+    Campaign, Chapter, Character, FoundryError, FoundryResult, Item, category::ItemCategory,
+    dto::CharaToChapterDTO,
+};
 
 impl Campaign {
     /// Adds a new character (PC or NPC) to the campaign.
@@ -49,5 +52,22 @@ impl Campaign {
             return Ok(chapter);
         }
         Err(FoundryError::DuplicateChapter)
+    }
+
+    /// Adds a new item to the campaign. Items can't have duplicated names.
+    pub fn add_item(
+        &self,
+        name: impl ToString,
+        item_category: ItemCategory,
+    ) -> FoundryResult<Item> {
+        let item = Item::new(name, item_category);
+        if let None = self.items().iter::<Item>().find(|i| match i {
+            Ok(stitem) => item.name() == stitem.name(),
+            _ => false,
+        }) {
+            self.items().append(&item);
+            return Ok(item);
+        }
+        Err(FoundryError::DuplicateItem)
     }
 }

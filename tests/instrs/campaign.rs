@@ -1,6 +1,6 @@
 use cucumber::{given, then, when};
 use gtk::gio::prelude::ListModelExtManual;
-use stag::{Campaign, Chapter, Character, Item, Location};
+use stag::{Campaign, Chapter, Character, Item, Location, category::ItemCategory};
 
 use crate::FoundryWorld;
 
@@ -21,6 +21,14 @@ fn ensure_charas(world: &mut FoundryWorld, nb: usize) {
 fn mk_character(world: &mut FoundryWorld, name: String) {
     if let Err(why) = world.campaign.add_chara(name) {
         // saving crash error
+        world.error = Some(why);
+    }
+}
+
+#[given(expr = "the campaign has a {word} item named \"{word}\"")]
+#[when(expr = "we add a {word} item named \"{word}\" to the campaign")]
+fn mk_item(world: &mut FoundryWorld, ttype: String, name: String) {
+    if let Err(why) = world.campaign.add_item(name, ItemCategory::from(ttype)) {
         world.error = Some(why);
     }
 }

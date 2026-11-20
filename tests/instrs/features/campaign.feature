@@ -28,7 +28,7 @@ Feature: Base campaign logic
 
     Scenario Outline: Items don't need to be linked to characters
         Given the campaign has <nb> characters
-        When we add an item named "Spoon" to the campaign
+        When we add a misc item named "Spoon" to the campaign
         Then the campaign does have a "Spoon" item
 
         Examples:
@@ -36,3 +36,15 @@ Feature: Base campaign logic
             |0 |
             |1 |
             |4 |
+
+    Scenario Outline: Item names can't be duplicated
+        Given the campaign has a <category> item named "Fork"
+        When we add a <category> item named "Fork" to the campaign
+        Then the insertion crashed
+
+        Examples:
+            |category|
+            |misc    |
+            |weapon  |
+            |armor   |
+            |artifact|

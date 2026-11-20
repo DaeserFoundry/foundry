@@ -14,6 +14,8 @@ pub enum FoundryError {
     CharacterNotFound,
     MissingCharacters,
     DuplicateChapter,
+    DuplicateItem,
+    ItemNotFound,
 }
 
 // formatting utility
@@ -24,6 +26,8 @@ impl Display for FoundryError {
             Self::CharacterNotFound => frm.write_str("Character not found"),
             Self::MissingCharacters => frm.write_str("Missing characters"),
             Self::DuplicateChapter => frm.write_str("Duplicate chapter"),
+            Self::DuplicateItem => frm.write_str("Duplicate item"),
+            Self::ItemNotFound => frm.write_str("Item not found"),
         }
     }
 }

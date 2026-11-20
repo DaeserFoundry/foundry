@@ -88,3 +88,8 @@ fn check_no_crash(world: &mut FoundryWorld) {
 fn check_chara(world: &mut FoundryWorld, name: String) {
     assert!(world.campaign.getchar_name(name).is_ok());
 }
+
+#[then(expr = "the campaign does have a \"{word}\" item")]
+fn check_item(world: &mut FoundryWorld, name: String) {
+    assert!(world.campaign.getitem_name(name).is_ok());
+}

@@ -1,14 +1,18 @@
+use std::cell::RefCell;
+
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
     CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
-    glib::{self, subclass::InitializingObject, types::StaticTypeExt},
+    glib::{self, Properties, property, subclass::InitializingObject, types::StaticTypeExt},
 };
+use stag::Campaign;
 use tracing::info;
 
 use crate::{dialogs::MkCampaignDialog, window::dialogs::*};
 
-#[derive(CompositeTemplate, Default)]
+#[derive(CompositeTemplate, Default, Properties)]
 #[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
+#[properties(wrapper_type=super::FoundryWindow)]
 pub struct FoundryWindow {
     #[template_child]
     pub app_title: TemplateChild<WindowTitle>,
@@ -25,7 +29,9 @@ pub struct FoundryWindow {
     pub docs_list: TemplateChild<ListView>,
     #[template_child]
     pub docs_tree: TemplateChild<TreeListModel>,
-    // TODO add properties if needed
+    // utility properties
+    #[property(get, set)]
+    pub project: RefCell<Campaign>,
 }
 
 // subclassing the window
@@ -43,7 +49,6 @@ impl ObjectSubclass for FoundryWindow {
         // TODO load actions
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
-        klass.install_action_async(SAVE_ACT_NAME, None, save_campaign_dialog);
         info!("Loaded all window actions");
     }
 
@@ -54,6 +59,7 @@ impl ObjectSubclass for FoundryWindow {
 }
 
 // GObject core trait
+#[glib::derived_properties]
 impl ObjectImpl for FoundryWindow {
     fn constructed(&self) {
         // call parent first

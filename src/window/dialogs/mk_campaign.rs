@@ -13,7 +13,7 @@ pub async fn mk_campaign_dialog(
     _variant: Option<Variant>,
 ) {
     let dialog = MkCampaignDialog::new(&caller_window);
-    if let Some(_dto) = dialog.run().await {
+    if let Some(dto) = dialog.run().await {
         info!("Fetched DTO info");
         // TODO build project info
         // TODO swap page

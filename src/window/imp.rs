@@ -57,14 +57,6 @@ impl ObjectSubclass for FoundryWindow {
         MkCampaignDialog::ensure_type();
         klass.bind_template();
         info!("Loaded FoundryWindow template");
-        // load actions
-        for action in mk_actions() {
-            let name = action.name();
-            klass.install_action(name, None, move |caller, txt, var| {
-                action.handle(caller, txt, var); // call the action
-            });
-            info!("Loaded action {}", name);
-        }
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
         info!("Loaded dialogs");

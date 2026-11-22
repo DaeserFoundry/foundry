@@ -5,4 +5,5 @@
   <gresources filename="foundry.gresource.xml"/>
   <ui template-class="FoundryWindow" filename="window.ui"/>
   <ui template-class="MkCampaignDialog" filename="mkCampaignPopup.ui"/>
+  <ui template-class="MkEntryDialog" filename="mkEntry.ui"/>
 </cambalache-project>

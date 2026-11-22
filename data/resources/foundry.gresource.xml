@@ -5,5 +5,6 @@
     <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
     <file>main.css</file>
     <file compressed="true" preprocess="xml-stripblanks">mkCampaignPopup.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">mkEntry.ui</file>
   </gresource>
 </gresources>

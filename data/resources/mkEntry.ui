@@ -4,7 +4,9 @@
   <requires lib="gtk" version="4.20"/>
   <template class="MkEntryDialog" parent="GtkWindow">
     <property name="child">
-      <object class="GtkBox"/>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+      </object>
     </property>
   </template>
 </interface>

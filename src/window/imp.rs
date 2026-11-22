@@ -8,8 +8,8 @@ use gtk::{
 use tracing::info;
 
 use crate::{
-    dialogs::MkCampaignDialog,
-    window::{actions::mk_actions, dialogs::*, project::Project},
+    dialogs::{MkCampaignDialog, MkEntryDialog},
+    window::{dialogs::*, project::Project},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -55,10 +55,13 @@ impl ObjectSubclass for FoundryWindow {
     // load class generic info and behavior
     fn class_init(klass: &mut Self::Class) {
         MkCampaignDialog::ensure_type();
+        MkEntryDialog::ensure_type();
+        // window template setup
         klass.bind_template();
         info!("Loaded FoundryWindow template");
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
+        klass.install_action_async(ADDENTRY_ACT, None, addentry);
         info!("Loaded dialogs");
     }
 

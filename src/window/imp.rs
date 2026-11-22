@@ -2,14 +2,14 @@ use std::cell::RefCell;
 
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
+    Button, CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
     glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
 
 use crate::{
     dialogs::MkCampaignDialog,
-    window::{dialogs::*, project::Project},
+    window::{actions::mk_actions, dialogs::*, project::Project},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -19,9 +19,18 @@ pub struct FoundryWindow {
     #[template_child]
     pub app_title: TemplateChild<WindowTitle>,
     #[template_child]
+    pub pages: TemplateChild<Stack>,
+    // buttons references
+    #[template_child]
     pub open_btn: TemplateChild<SplitButton>,
     #[template_child]
-    pub pages: TemplateChild<Stack>,
+    pub addentry_btn: TemplateChild<Button>,
+    #[template_child]
+    pub params_btn: TemplateChild<Button>,
+    #[template_child]
+    pub undo_btn: TemplateChild<Button>,
+    #[template_child]
+    pub redo_btn: TemplateChild<Button>,
     // main screen widgets
     #[template_child]
     pub doc_switcher: TemplateChild<StackSwitcher>,
@@ -48,10 +57,17 @@ impl ObjectSubclass for FoundryWindow {
         MkCampaignDialog::ensure_type();
         klass.bind_template();
         info!("Loaded FoundryWindow template");
-        // TODO load actions
+        // load actions
+        for action in mk_actions() {
+            let name = action.name();
+            klass.install_action(name, None, move |caller, txt, var| {
+                action.handle(caller, txt, var); // call the action
+            });
+            info!("Loaded action {}", name);
+        }
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
-        info!("Loaded all window actions");
+        info!("Loaded dialogs");
     }
 
     // init specific instance

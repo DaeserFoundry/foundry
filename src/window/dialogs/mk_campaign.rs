@@ -27,5 +27,6 @@ pub async fn mk_campaign_dialog(
             .set_title(&format!("{}.fdry", dto.name()));
         caller_window.imp().app_title.set_subtitle(&dto.path());
         info!("Changed application title widget");
+        // TODO activate relevant buttons
     }
 }

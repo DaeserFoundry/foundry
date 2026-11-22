@@ -30,26 +30,26 @@
               </object>
             </child>
             <child type="end">
-              <object class="GtkButton">
+              <object class="GtkButton" id="params_btn">
                 <property name="action-name">win.settings</property>
                 <property name="icon-name">preferences-system-symbolic</property>
               </object>
             </child>
             <child type="end">
-              <object class="GtkButton">
+              <object class="GtkButton" id="addentry_btn">
                 <property name="action-name">win.addentry</property>
                 <property name="icon-name">list-add-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="GtkButton">
+              <object class="GtkButton" id="undo_btn">
                 <property name="accessible-role">command</property>
                 <property name="action-name">win.undo</property>
                 <property name="icon-name">edit-undo-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="GtkButton">
+              <object class="GtkButton" id="redo_btn">
                 <property name="action-name">win.redo</property>
                 <property name="icon-name">edit-redo-symbolic</property>
               </object>

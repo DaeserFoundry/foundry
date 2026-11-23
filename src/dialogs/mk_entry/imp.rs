@@ -33,7 +33,9 @@ impl ObjectSubclass for MkEntryDialog {
 // GObject logic and overrides
 impl ObjectImpl for MkEntryDialog {
     fn constructed(&self) {
+        // attributes setup
         self.parent_constructed();
+        self.category.set_active_name(None);
         // link click to closing window
         self.category.connect_active_name_notify(move |toggle| {
             if let Some(root) = toggle.root() {

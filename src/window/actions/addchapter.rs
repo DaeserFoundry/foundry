@@ -10,5 +10,5 @@ impl FoundryAction<FoundryWindow> for AddChapterAction {
         ADDCHAPTER_ACTION
     }
 
-    fn handle(&self, caller: &FoundryWindow, _: &str, _: Option<&Variant>) {}
+    fn handle(&self, _caller: &FoundryWindow, _: &str, _: Option<&Variant>) {}
 }

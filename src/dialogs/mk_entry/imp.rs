@@ -1,7 +1,8 @@
 use adw::{ToggleGroup, subclass::prelude::*};
 use gtk::{
     CompositeTemplate,
-    glib::{self, subclass::InitializingObject},
+    glib::{self, object::Cast, subclass::InitializingObject},
+    prelude::{GtkWindowExt, WidgetExt},
 };
 use tracing::info;
 
@@ -30,7 +31,19 @@ impl ObjectSubclass for MkEntryDialog {
 }
 
 // GObject logic and overrides
-impl ObjectImpl for MkEntryDialog {}
+impl ObjectImpl for MkEntryDialog {
+    fn constructed(&self) {
+        self.parent_constructed();
+        // link click to closing window
+        self.category.connect_active_name_notify(move |toggle| {
+            if let Some(root) = toggle.root() {
+                if let Ok(win) = root.downcast::<super::MkEntryDialog>() {
+                    win.close(); // closing window
+                }
+            }
+        });
+    }
+}
 
 // any widget overrides
 impl WidgetImpl for MkEntryDialog {}

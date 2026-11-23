@@ -9,7 +9,7 @@ use tracing::info;
 
 use crate::{
     dialogs::{MkCampaignDialog, MkEntryDialog},
-    window::{dialogs::*, project::Project},
+    window::{actions::mk_actions, dialogs::*, project::Project},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -59,6 +59,14 @@ impl ObjectSubclass for FoundryWindow {
         // window template setup
         klass.bind_template();
         info!("Loaded FoundryWindow template");
+        // load actions
+        for action in mk_actions() {
+            let name = action.name();
+            klass.install_action(name, None, move |caller, txt, var| {
+                action.handle(caller, txt, var); // load callback
+            });
+            info!("Installed action {}", name);
+        }
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
         klass.install_action_async(ADDENTRY_ACT, None, addentry);

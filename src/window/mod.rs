@@ -28,9 +28,11 @@ impl FoundryWindow {
         Object::builder().property("application", app).build()
     }
 
-    /// Loads default values for the window's widgets
+    /// Loads default values for the window's widgets.
+    /// This may link or unlink some behavior handlers
     fn set_defaults(&self) {
         let imp = self.imp();
+        // simple values
         imp.pages.set_visible_child_name(WELCOME_SCREEN);
         imp.documents.set_visible_child_name(DEFAULT_PAGE);
     }

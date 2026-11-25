@@ -11,7 +11,15 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
         ADDCHARA_ACTION
     }
 
-    fn handle(&self, _caller: &FoundryWindow, _: &str, _: Option<&Variant>) {
-        info!("Adding character");
+    fn handle(&self, caller: &FoundryWindow, _: &str, _: Option<&Variant>) {
+        if let Ok(chara) = caller
+            .project()
+            .campaign()
+            .add_chara(format!("unnamed-{}", caller.project().get_ct()))
+        {
+            info!("Created Character");
+            // TODO update interface
+            // TODO extra callbacks
+        }
     }
 }

@@ -2,8 +2,14 @@ use gtk::{gio::prelude::ActionGroupExt, glib::Variant};
 use tracing::info;
 
 use crate::{
-    dialogs::MkEntryDialog,
-    window::{FoundryWindow, actions::addchara::ADDCHARA_ACTION},
+    dialogs::{MkEntryDialog, choice::EntryChoice},
+    window::{
+        FoundryWindow,
+        actions::{
+            addchapter::ADDCHAPTER_ACTION, addchara::ADDCHARA_ACTION, additem::ADDITEM_ACTION,
+            addlocation::ADDLOCATION_ACTION,
+        },
+    },
 };
 
 // action name
@@ -14,6 +20,14 @@ pub async fn addentry(caller: FoundryWindow, _: String, _: Option<Variant>) {
     let dialog = MkEntryDialog::new(&caller);
     if let Some(choice) = dialog.run().await {
         info!("Fetched document choice");
-        caller.activate_action(ADDCHARA_ACTION, None);
+        caller.activate_action(
+            match choice {
+                EntryChoice::Character => ADDCHARA_ACTION,
+                EntryChoice::Chapter => ADDCHAPTER_ACTION,
+                EntryChoice::Location => ADDLOCATION_ACTION,
+                EntryChoice::Item => ADDITEM_ACTION,
+            },
+            None,
+        );
     }
 }

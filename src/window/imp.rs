@@ -2,9 +2,11 @@ use std::cell::RefCell;
 
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    Button, CompositeTemplate, ListView, SignalListItemFactory, Stack, StackSwitcher,
-    TreeListModel,
-    glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
+    Button, CompositeTemplate, ListView, SignalListItemFactory, SingleSelection, Stack,
+    StackSwitcher, TreeListModel,
+    glib::{
+        self, ParamSpec, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt,
+    },
 };
 use tracing::info;
 
@@ -41,6 +43,8 @@ pub struct FoundryWindow {
     pub docs_list: TemplateChild<ListView>,
     #[template_child]
     pub docs_tree: TemplateChild<TreeListModel>,
+    #[template_child]
+    pub docs_select: TemplateChild<SingleSelection>,
     // utilit non-displayed
     #[template_child]
     pub docs_factory: TemplateChild<SignalListItemFactory>,
@@ -112,3 +116,11 @@ impl ApplicationWindowImpl for FoundryWindow {}
 
 // Libadwaita override
 impl AdwApplicationWindowImpl for FoundryWindow {}
+
+#[gtk::template_callbacks]
+impl FoundryWindow {
+    #[template_callback]
+    fn docslist_on_notify(&self, selection: &SingleSelection, _: &ParamSpec) {
+        // TODO callback
+    }
+}

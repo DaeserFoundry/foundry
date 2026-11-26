@@ -12,7 +12,7 @@ use gtk::{
 
 use crate::{
     constants::{DEFAULT_PAGE, WELCOME_SCREEN},
-    window::api::connect::{factory_bind, factory_setup},
+    window::api::connect::{factory_bind, factory_setup, factory_unbind},
 };
 
 // main window public struct
@@ -47,6 +47,8 @@ impl FoundryWindow {
         // ListView factory
         imp.docs_factory.connect_setup(factory_setup);
         imp.docs_factory.connect_bind(factory_bind);
+        imp.docs_factory.connect_unbind(factory_unbind);
+        // regular ListView
     }
 
     /// Changes the current displayed page of the window

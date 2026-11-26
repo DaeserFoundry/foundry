@@ -27,5 +27,15 @@ pub fn factory_bind(_: &SignalListItemFactory, item: &Object) {
         .expect("Should be a TreeExpander");
     // update expander
     expander.set_list_row(Some(&row));
-    // TODO update existing bind
+}
+
+pub fn factory_unbind(_: &SignalListItemFactory, item: &Object) {
+    let expander = item
+        .downcast_ref::<ListItem>()
+        .expect("Needs to be a ListItem")
+        .child()
+        .expect("Should be something")
+        .downcast::<TreeExpander>()
+        .expect("Should be a TreeExpander");
+    expander.set_list_row(None);
 }

@@ -139,10 +139,11 @@
                                           <object class="GtkSignalListItemFactory" id="docs_factory"/>
                                         </property>
                                         <property name="model">
-                                          <object class="GtkSingleSelection">
+                                          <object class="GtkSingleSelection" id="docs_select">
                                             <property name="model">
                                               <object class="GtkTreeListModel" id="docs_tree"/>
                                             </property>
+                                            <signal name="notify" handler="docslist_on_notify" swapped="True"/>
                                           </object>
                                         </property>
                                         <property name="orientation">vertical</property>

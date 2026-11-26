@@ -1,5 +1,5 @@
 use gtk::glib::Variant;
-use tracing::info;
+use tracing::{error, info};
 
 use crate::{utils::FoundryAction, window::FoundryWindow};
 
@@ -12,14 +12,19 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
     }
 
     fn handle(&self, caller: &FoundryWindow, _: &str, _: Option<&Variant>) {
-        if let Ok(chara) = caller
+        match caller
             .project()
             .campaign()
             .add_chara(format!("unnamed-{}", caller.project().get_ct()))
         {
-            info!("Created Character");
-            // TODO update interface
-            // TODO extra callbacks
+            Err(why) => error!("Couldn't create character: {:?}", why),
+            Ok(chara) => {
+                info!("Created character");
+                // TODO listview fragment
+                // TODO character form
+                // TODO update interface
+                // TODO extra callbacks
+            }
         }
     }
 }

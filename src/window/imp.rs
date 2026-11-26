@@ -2,7 +2,8 @@ use std::cell::RefCell;
 
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    Button, CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
+    Button, CompositeTemplate, ListView, SignalListItemFactory, Stack, StackSwitcher,
+    TreeListModel,
     glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
@@ -40,6 +41,9 @@ pub struct FoundryWindow {
     pub docs_list: TemplateChild<ListView>,
     #[template_child]
     pub docs_tree: TemplateChild<TreeListModel>,
+    // utilit non-displayed
+    #[template_child]
+    pub docs_factory: TemplateChild<SignalListItemFactory>,
     // utility properties
     #[property(get, set)]
     pub project: RefCell<Project>,
@@ -88,6 +92,7 @@ impl ObjectImpl for FoundryWindow {
         // inner setup
         let obj = self.obj();
         obj.set_defaults();
+        obj.set_behavior();
     }
 }
 

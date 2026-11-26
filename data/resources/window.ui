@@ -135,6 +135,9 @@
                                   <object class="GtkScrolledWindow">
                                     <property name="child">
                                       <object class="GtkListView" id="docs_list">
+                                        <property name="factory">
+                                          <object class="GtkSignalListItemFactory" id="docs_factory"/>
+                                        </property>
                                         <property name="model">
                                           <object class="GtkSingleSelection">
                                             <property name="model">

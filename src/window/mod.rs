@@ -1,4 +1,5 @@
 pub mod actions;
+mod api;
 mod dialogs;
 mod imp;
 pub mod project;
@@ -9,7 +10,10 @@ use gtk::{
     glib::{self, Object},
 };
 
-use crate::constants::{DEFAULT_PAGE, WELCOME_SCREEN};
+use crate::{
+    constants::{DEFAULT_PAGE, WELCOME_SCREEN},
+    window::api::connect::{factory_bind, factory_setup},
+};
 
 // main window public struct
 glib::wrapper! {
@@ -35,6 +39,14 @@ impl FoundryWindow {
         // simple values
         imp.pages.set_visible_child_name(WELCOME_SCREEN);
         imp.documents.set_visible_child_name(DEFAULT_PAGE);
+    }
+
+    /// Loads default behavior for every subwidget
+    fn set_behavior(&self) {
+        let imp = self.imp();
+        // ListView factory
+        imp.docs_factory.connect_setup(factory_setup);
+        imp.docs_factory.connect_bind(factory_bind);
     }
 
     /// Changes the current displayed page of the window

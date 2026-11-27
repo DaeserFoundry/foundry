@@ -48,7 +48,6 @@ impl FoundryWindow {
         imp.docs_factory.connect_setup(factory_setup);
         imp.docs_factory.connect_bind(factory_bind);
         imp.docs_factory.connect_unbind(factory_unbind);
-        // regular ListView
     }
 
     /// Changes the current displayed page of the window

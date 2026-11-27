@@ -4,9 +4,7 @@ use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
     Button, CompositeTemplate, ListView, SignalListItemFactory, SingleSelection, Stack,
     StackSwitcher, TreeListModel,
-    glib::{
-        self, ParamSpec, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt,
-    },
+    glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
 
@@ -66,6 +64,7 @@ impl ObjectSubclass for FoundryWindow {
         MkEntryDialog::ensure_type();
         // window template setup
         klass.bind_template();
+        klass.bind_template_callbacks();
         info!("Loaded FoundryWindow template");
         // load actions
         for action in mk_actions() {
@@ -116,11 +115,3 @@ impl ApplicationWindowImpl for FoundryWindow {}
 
 // Libadwaita override
 impl AdwApplicationWindowImpl for FoundryWindow {}
-
-#[gtk::template_callbacks]
-impl FoundryWindow {
-    #[template_callback]
-    fn docslist_on_notify(&self, selection: &SingleSelection, _: &ParamSpec) {
-        // TODO callback
-    }
-}

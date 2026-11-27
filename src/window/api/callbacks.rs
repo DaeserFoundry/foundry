@@ -13,7 +13,13 @@ impl FoundryWindow {
             let list_item = item
                 .downcast_ref::<ListItem>()
                 .expect("This should be a ListItem");
+            // TODO handle item expansion
             // TODO find out what to do with it
+            // TODO notify the form's stack
         }
     }
+
+    // TODO callback for the Stack
+    // TODO build forms pages
+    // TODO add extra properties on forms
 }

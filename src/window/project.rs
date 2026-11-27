@@ -38,7 +38,8 @@ mod imp {
         // utility properties
         #[property(get, set)]
         pub unnamed_ct: RefCell<i32>,
-        // TODO find a way to know which entry is selected
+        #[property(get, set)]
+        pub selection: RefCell<String>,
     }
 
     #[glib::object_subclass]

@@ -20,11 +20,6 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
             Err(why) => error!("Couldn't create character: {:?}", why),
             Ok(chara) => {
                 info!("Created character");
-                // TODO listview behavior
-                // TODO listview fragment
-                // TODO character form
-                // TODO update interface
-                // TODO extra callbacks
             }
         }
     }

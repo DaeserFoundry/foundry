@@ -134,17 +134,12 @@
                                 <property name="start-child">
                                   <object class="GtkScrolledWindow">
                                     <property name="child">
-                                      <object class="GtkListView" id="docs_list">
+                                      <object class="GtkListView" id="entries">
                                         <property name="factory">
                                           <object class="GtkSignalListItemFactory" id="docs_factory"/>
                                         </property>
                                         <property name="model">
                                           <object class="GtkSingleSelection" id="docs_select">
-                                            <property name="model">
-                                              <object class="GtkTreeListModel" id="docs_tree">
-                                                <property name="autoexpand">True</property>
-                                              </object>
-                                            </property>
                                             <signal name="notify" handler="docslist_on_notify" swapped="True"/>
                                           </object>
                                         </property>

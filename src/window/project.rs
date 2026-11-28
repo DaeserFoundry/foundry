@@ -23,10 +23,15 @@ impl Project {
 mod imp {
     use std::cell::RefCell;
 
-    use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
+    use gtk::{
+        gio::ListStore,
+        glib::{self, Properties, prelude::*, subclass::prelude::*},
+    };
     use stag::Campaign;
 
-    #[derive(Default, Properties)]
+    use crate::window::api::tree::DocEntry;
+
+    #[derive(Properties)]
     #[properties(wrapper_type=super::Project)]
     pub struct Project {
         #[property(get, set)]
@@ -39,7 +44,7 @@ mod imp {
         #[property(get, set)]
         pub unnamed_ct: RefCell<i32>,
         #[property(get, set)]
-        pub selection: RefCell<String>,
+        pub docs_store: RefCell<ListStore>,
     }
 
     #[glib::object_subclass]
@@ -50,4 +55,16 @@ mod imp {
 
     #[glib::derived_properties]
     impl ObjectImpl for Project {}
+
+    impl Default for Project {
+        fn default() -> Self {
+            Self {
+                campaign: RefCell::new(Campaign::default()),
+                path: RefCell::new(String::new()),
+                name: RefCell::new(String::new()),
+                unnamed_ct: RefCell::new(0),
+                docs_store: RefCell::new(ListStore::new::<DocEntry>()),
+            }
+        }
+    }
 }

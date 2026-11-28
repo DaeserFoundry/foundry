@@ -6,13 +6,17 @@ pub mod project;
 
 use adw::{Application, subclass::prelude::ObjectSubclassIsExt};
 use gtk::{
-    gio,
-    glib::{self, Object},
+    TreeListModel,
+    gio::{self, ListModel},
+    glib::{self, Object, object::Cast},
 };
 
 use crate::{
     constants::{DEFAULT_PAGE, WELCOME_SCREEN},
-    window::api::connect::{factory_bind, factory_setup, factory_unbind},
+    window::api::{
+        connect::{factory_bind, factory_setup, factory_unbind},
+        tree::DocEntry,
+    },
 };
 
 // main window public struct
@@ -39,6 +43,19 @@ impl FoundryWindow {
         // simple values
         imp.pages.set_visible_child_name(WELCOME_SCREEN);
         imp.documents.set_visible_child_name(DEFAULT_PAGE);
+        // TODO adding the TreeListModel
+        imp.docs_select.set_model(Some(&TreeListModel::new(
+            self.project().docs_store(),
+            false, // passthru
+            false, // autoexpand
+            |obj| {
+                let node = obj
+                    .downcast_ref::<DocEntry>()
+                    .expect("Should be a DocEntry");
+                // turn these into a usable ListModel
+                Some(node.children().clone().upcast::<ListModel>())
+            },
+        )));
     }
 
     /// Loads default behavior for every subwidget

@@ -141,7 +141,9 @@
                                         <property name="model">
                                           <object class="GtkSingleSelection" id="docs_select">
                                             <property name="model">
-                                              <object class="GtkTreeListModel" id="docs_tree"/>
+                                              <object class="GtkTreeListModel" id="docs_tree">
+                                                <property name="autoexpand">True</property>
+                                              </object>
                                             </property>
                                             <signal name="notify" handler="docslist_on_notify" swapped="True"/>
                                           </object>
@@ -149,6 +151,7 @@
                                         <property name="orientation">vertical</property>
                                       </object>
                                     </property>
+                                    <property name="vexpand">True</property>
                                   </object>
                                 </property>
                               </object>

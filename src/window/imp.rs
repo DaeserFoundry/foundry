@@ -2,9 +2,7 @@ use std::cell::RefCell;
 
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    Button, CompositeTemplate, ListView, SignalListItemFactory, SingleSelection, Stack,
-    StackSwitcher, TreeListModel,
-    glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
+    Button, CompositeTemplate, ListView, SignalListItemFactory, SingleSelection, Stack, StackSwitcher, TreeListModel, glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt}
 };
 use tracing::info;
 
@@ -14,7 +12,7 @@ use crate::{
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
-#[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
+#[template(resource = "/daeserfoundry/foundry/window.ui")]
 #[properties(wrapper_type=super::FoundryWindow)]
 pub struct FoundryWindow {
     #[template_child]
@@ -40,9 +38,9 @@ pub struct FoundryWindow {
     #[template_child]
     pub docs_list: TemplateChild<ListView>,
     #[template_child]
-    pub docs_tree: TemplateChild<TreeListModel>,
-    #[template_child]
     pub docs_select: TemplateChild<SingleSelection>,
+    #[template_child]
+    pub docs_tree: TemplateChild<TreeListModel>,
     // utilit non-displayed
     #[template_child]
     pub docs_factory: TemplateChild<SignalListItemFactory>,

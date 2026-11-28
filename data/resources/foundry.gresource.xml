@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <gresources>
-  <gresource prefix="com/github/daeserfoundry/foundry">
+  <gresource prefix="/daeserfoundry/foundry">
     <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
     <file>main.css</file>
     <file compressed="true" preprocess="xml-stripblanks">mkCampaignPopup.ui</file>

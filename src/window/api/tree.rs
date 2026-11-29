@@ -1,8 +1,19 @@
-use gtk::glib;
+use gtk::glib::{self, Object};
+
+use crate::dialogs::choice::EntryChoice;
 
 // Custom GObject tree for our ListView
 glib::wrapper! {
     pub struct DocEntry(ObjectSubclass<imp::DocEntry>);
+}
+
+impl DocEntry {
+    pub fn new(label: impl ToString, category: EntryChoice) -> Self {
+        Object::builder()
+            .property("label", label.to_string())
+            .property("category", category)
+            .build()
+    }
 }
 
 mod imp {
@@ -13,11 +24,15 @@ mod imp {
         glib::{self, Properties, prelude::*, subclass::prelude::*},
     };
 
+    use crate::dialogs::choice::EntryChoice;
+
     #[derive(Properties)]
     #[properties(wrapper_type=super::DocEntry)]
     pub struct DocEntry {
         #[property(get, set)]
         pub label: RefCell<String>,
+        #[property(get, set, builder(EntryChoice::default()))]
+        pub category: RefCell<EntryChoice>,
         #[property(get, set)]
         pub children: RefCell<ListStore>,
     }
@@ -35,6 +50,7 @@ mod imp {
         fn default() -> Self {
             Self {
                 label: RefCell::new(String::new()),
+                category: RefCell::new(EntryChoice::default()),
                 children: RefCell::new(ListStore::new::<super::DocEntry>()),
             }
         }

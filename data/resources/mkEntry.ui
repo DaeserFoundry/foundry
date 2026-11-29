@@ -88,6 +88,25 @@
                 <property name="name">item</property>
               </object>
             </child>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Category</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">category</property>
+              </object>
+            </child>
           </object>
         </child>
       </object>

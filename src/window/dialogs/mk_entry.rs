@@ -6,8 +6,8 @@ use crate::{
     window::{
         FoundryWindow,
         actions::{
-            addchapter::ADDCHAPTER_ACTION, addchara::ADDCHARA_ACTION, additem::ADDITEM_ACTION,
-            addlocation::ADDLOCATION_ACTION,
+            addcategory::ADDCATEGORY_ACTION, addchapter::ADDCHAPTER_ACTION,
+            addchara::ADDCHARA_ACTION, additem::ADDITEM_ACTION, addlocation::ADDLOCATION_ACTION,
         },
     },
 };
@@ -26,6 +26,7 @@ pub async fn addentry(caller: FoundryWindow, _: String, _: Option<Variant>) {
                 EntryChoice::Chapter => ADDCHAPTER_ACTION,
                 EntryChoice::Location => ADDLOCATION_ACTION,
                 EntryChoice::Item => ADDITEM_ACTION,
+                EntryChoice::Category => ADDCATEGORY_ACTION,
             },
             None,
         );

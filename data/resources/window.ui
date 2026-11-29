@@ -177,12 +177,24 @@
       <submenu>
         <attribute name="label" translatable="yes">Add Entry</attribute>
         <item>
+          <attribute name="action">win.addcategory</attribute>
+          <attribute name="label" translatable="yes">Category</attribute>
+        </item>
+        <item>
           <attribute name="action">win.addcharacter</attribute>
           <attribute name="label" translatable="yes">Character</attribute>
         </item>
         <item>
+          <attribute name="action">win.addchapter</attribute>
+          <attribute name="label" translatable="yes">Chapter</attribute>
+        </item>
+        <item>
           <attribute name="action">win.addlocation</attribute>
           <attribute name="label" translatable="yes">Location</attribute>
+        </item>
+        <item>
+          <attribute name="action">win.additem</attribute>
+          <attribute name="label" translatable="yes">Item</attribute>
         </item>
       </submenu>
       <item>

@@ -13,10 +13,9 @@ use gtk::{
 
 use crate::{
     constants::{DEFAULT_PAGE, WELCOME_SCREEN},
-    dialogs::choice::EntryChoice,
     window::api::{
         connect::{factory_bind, factory_setup, factory_unbind},
-        tree::DocEntry,
+        docnode::DocEntry,
     },
 };
 
@@ -44,7 +43,7 @@ impl FoundryWindow {
         // simple values
         imp.pages.set_visible_child_name(WELCOME_SCREEN);
         imp.documents.set_visible_child_name(DEFAULT_PAGE);
-        // TODO adding the TreeListModel
+        // adding the TreeListModel
         imp.docs_select.set_model(Some(&TreeListModel::new(
             self.project().docs_store(),
             false, // passthru
@@ -71,15 +70,5 @@ impl FoundryWindow {
     /// Changes the current displayed page of the window
     pub fn set_page(&self, name: &str) {
         self.imp().pages.set_visible_child_name(name);
-    }
-
-    /// Adds a new document to the current project list.
-    /// Document structure is not set in stone to facilitate organisation,
-    /// so document insertion will follow one of two rules:
-    /// - If no category is currently selected
-    /// - If a category is currently selected
-    pub fn add_doc(&self, title: impl ToString, category: EntryChoice) {
-        let node = DocEntry::new(title, category);
-        // TODO find out what insetion rules we use
     }
 }

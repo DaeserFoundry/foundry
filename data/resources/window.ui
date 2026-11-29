@@ -202,8 +202,12 @@
         <attribute name="label" translatable="yes">Settings</attribute>
       </item>
       <item>
-        <attribute name="action">win.import</attribute>
+        <attribute name="action">win.importentry</attribute>
         <attribute name="label" translatable="yes">Import Entry</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.exportentry</attribute>
+        <attribute name="label" translatable="yes">Export entry</attribute>
       </item>
     </section>
     <section>

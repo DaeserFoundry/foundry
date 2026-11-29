@@ -1,58 +1,36 @@
-use gtk::glib::{self, Object};
+use adw::subclass::prelude::ObjectSubclassIsExt;
+use gtk::{TreeListRow, glib::object::CastNone};
 
-use crate::dialogs::choice::EntryChoice;
+use crate::{
+    dialogs::choice::EntryChoice,
+    window::{FoundryWindow, api::docnode::DocEntry},
+};
 
-// Custom GObject tree for our ListView
-glib::wrapper! {
-    pub struct DocEntry(ObjectSubclass<imp::DocEntry>);
+/// Utility function to find the first category node from uproot.
+/// This is recursive, main condition is the root ListStore being reached.
+fn crawl_up() -> Option<i32> {
+    todo!()
 }
 
-impl DocEntry {
-    pub fn new(label: impl ToString, category: EntryChoice) -> Self {
-        Object::builder()
-            .property("label", label.to_string())
-            .property("category", category)
-            .build()
-    }
-}
-
-mod imp {
-    use std::cell::RefCell;
-
-    use gtk::{
-        gio::ListStore,
-        glib::{self, Properties, prelude::*, subclass::prelude::*},
-    };
-
-    use crate::dialogs::choice::EntryChoice;
-
-    #[derive(Properties)]
-    #[properties(wrapper_type=super::DocEntry)]
-    pub struct DocEntry {
-        #[property(get, set)]
-        pub label: RefCell<String>,
-        #[property(get, set, builder(EntryChoice::default()))]
-        pub category: RefCell<EntryChoice>,
-        #[property(get, set)]
-        pub children: RefCell<ListStore>,
-    }
-
-    #[glib::object_subclass]
-    impl ObjectSubclass for DocEntry {
-        const NAME: &'static str = "DocEntry";
-        type Type = super::DocEntry;
-    }
-
-    #[glib::derived_properties]
-    impl ObjectImpl for DocEntry {}
-
-    impl Default for DocEntry {
-        fn default() -> Self {
-            Self {
-                label: RefCell::new(String::new()),
-                category: RefCell::new(EntryChoice::default()),
-                children: RefCell::new(ListStore::new::<super::DocEntry>()),
-            }
+// tree-related implementation
+impl FoundryWindow {
+    /// Adds a new document in the current doc liststore.
+    /// The insertion shall obey one of these rules:
+    /// - if nothing is selected: insert at the top of the tree.
+    /// - if something is selected: insert under the nearest category.
+    pub fn add_doc(&self, title: impl ToString, category: EntryChoice) {
+        let node = DocEntry::new(title, category);
+        // placement logic
+        if let Some(selected) = self
+            .imp()
+            .docs_select
+            .selected_item()
+            .and_downcast::<TreeListRow>()
+        {
+            let catego = crawl_up();
+            return; // done with the insertion
         }
+        // nothing is selected
+        self.project().docs_store().append(&node);
     }
 }

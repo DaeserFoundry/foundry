@@ -29,7 +29,7 @@ mod imp {
     };
     use stag::Campaign;
 
-    use crate::window::api::tree::DocEntry;
+    use crate::window::api::docnode::DocEntry;
 
     #[derive(Properties)]
     #[properties(wrapper_type=super::Project)]

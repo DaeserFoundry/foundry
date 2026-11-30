@@ -2,7 +2,7 @@ use gtk::glib::Variant;
 
 use crate::{utils::FoundryAction, window::FoundryWindow};
 
-pub const ADDCATEGORY_ACTION: &'static str = "win.addcategory";
+pub const ADDCATEGORY_ACTION: &'static str = "addcategory";
 pub struct AddCategoryAction;
 
 impl FoundryAction<FoundryWindow> for AddCategoryAction {

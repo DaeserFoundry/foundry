@@ -2,7 +2,7 @@ use gtk::glib::Variant;
 
 use crate::{utils::FoundryAction, window::FoundryWindow};
 
-pub const ADDLOCATION_ACTION: &'static str = "win.addlocation";
+pub const ADDLOCATION_ACTION: &'static str = "addlocation";
 pub struct AddLocaAction;
 
 impl FoundryAction<FoundryWindow> for AddLocaAction {

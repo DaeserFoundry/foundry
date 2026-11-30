@@ -43,9 +43,11 @@ impl FoundryWindow {
             if let Some(catego) = crawl_up(Some(selected)) {
                 catego.children().append(&node); // found insertion point
             }
+            tracing::info!("Slotted new character in category");
             return; // done with the insertion
         }
         // nothing is selected
         self.project().docs_store().append(&node);
+        tracing::info!("miaouh");
     }
 }

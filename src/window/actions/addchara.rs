@@ -3,7 +3,7 @@ use tracing::{error, info};
 
 use crate::{dialogs::choice::EntryChoice, utils::FoundryAction, window::FoundryWindow};
 
-pub const ADDCHARA_ACTION: &'static str = "addcharacter";
+pub const ADDCHARA_ACTION: &'static str = "win.addcharacter";
 pub struct AddCharaAction;
 
 impl FoundryAction<FoundryWindow> for AddCharaAction {

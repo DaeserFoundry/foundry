@@ -10,7 +10,7 @@ const ITEM_CHOICE: &'static str = "item";
 const CATEGORY_CHOICE: &'static str = "category";
 
 /// Elaborates the choice of entry to create
-#[derive(Clone, Copy, Default, Enum)]
+#[derive(Clone, Copy, Default, Enum, Eq, PartialEq)]
 #[enum_type(name = "EntryChoice")]
 pub enum EntryChoice {
     Chapter,

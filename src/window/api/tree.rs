@@ -1,5 +1,5 @@
 use adw::subclass::prelude::ObjectSubclassIsExt;
-use gtk::{TreeListRow, glib::object::CastNone};
+use gtk::{TreeListRow, gio::prelude::ListModelExtManual, glib::object::CastNone};
 
 use crate::{
     dialogs::choice::EntryChoice,
@@ -8,8 +8,21 @@ use crate::{
 
 /// Utility function to find the first category node from uproot.
 /// This is recursive, main condition is the root ListStore being reached.
-fn crawl_up() -> Option<i32> {
-    todo!()
+fn crawl_up(current: Option<TreeListRow>) -> Option<DocEntry> {
+    match current {
+        None => None, // recursion condition
+        Some(row) => {
+            let store = row.parent().and_downcast::<TreeListRow>()?.children()?;
+            // crawling to existing store
+            for item in store.iter::<DocEntry>().flatten() {
+                if item.category() == EntryChoice::Category {
+                    return Some(item);
+                }
+            }
+            // didn't find it in this layer
+            crawl_up(row.parent())
+        }
+    }
 }
 
 // tree-related implementation
@@ -27,7 +40,9 @@ impl FoundryWindow {
             .selected_item()
             .and_downcast::<TreeListRow>()
         {
-            let catego = crawl_up();
+            if let Some(catego) = crawl_up(Some(selected)) {
+                catego.children().append(&node); // found insertion point
+            }
             return; // done with the insertion
         }
         // nothing is selected

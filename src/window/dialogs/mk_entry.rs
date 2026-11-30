@@ -20,7 +20,7 @@ pub async fn addentry(caller: FoundryWindow, _: String, _: Option<Variant>) {
     let dialog = MkEntryDialog::new(&caller);
     if let Some(choice) = dialog.run().await {
         info!("Fetched document choice");
-        let err = caller.activate_action(
+        let _ = caller.activate_action(
             match choice {
                 EntryChoice::Character => ADDCHARA_ACTION,
                 EntryChoice::Chapter => ADDCHAPTER_ACTION,
@@ -30,7 +30,5 @@ pub async fn addentry(caller: FoundryWindow, _: String, _: Option<Variant>) {
             },
             None,
         );
-        // FIXME find out why nothing happens
-        info!("{:?}", err);
     }
 }

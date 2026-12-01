@@ -10,6 +10,7 @@ use tracing::info;
 
 use crate::{
     dialogs::{MkCampaignDialog, MkEntryDialog},
+    forms::CharaForm,
     window::{actions::mk_actions, dialogs::*, project::Project},
 };
 
@@ -58,8 +59,13 @@ impl ObjectSubclass for FoundryWindow {
 
     // load class generic info and behavior
     fn class_init(klass: &mut Self::Class) {
+        // loading form templates
+        CharaForm::ensure_type();
+        info!("Ensured forms are available");
+        // loading dialog templates
         MkCampaignDialog::ensure_type();
         MkEntryDialog::ensure_type();
+        info!("Ensured dialog windows are available");
         // window template setup
         klass.bind_template();
         klass.bind_template_callbacks();

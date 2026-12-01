@@ -6,4 +6,5 @@
   <ui template-class="FoundryWindow" filename="window.ui"/>
   <ui template-class="MkCampaignDialog" filename="mkCampaignPopup.ui"/>
   <ui template-class="MkEntryDialog" filename="mkEntry.ui"/>
+  <ui template-class="CharaForm" filename="forms/charaform.ui"/>
 </cambalache-project>

@@ -5,7 +5,13 @@
   <template class="CharaForm" parent="GtkBox">
     <property name="orientation">vertical</property>
     <child>
-      <object class="GtkScrolledWindow"/>
+      <object class="GtkScrolledWindow">
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+          </object>
+        </property>
+      </object>
     </child>
   </template>
 </interface>

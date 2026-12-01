@@ -22,9 +22,8 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
                 info!("Created character");
                 caller.add_doc(chara.name(), EntryChoice::Character);
                 info!("Added document to doctree");
-                // TODO update interface
-                // TODO load form
-                // TODO populate form
+                caller.mk_chara_form(chara);
+                info!("Loaded character form");
             }
         }
     }

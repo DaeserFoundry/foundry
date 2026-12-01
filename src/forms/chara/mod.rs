@@ -11,6 +11,6 @@ glib::wrapper! {
 
 impl CharaForm {
     pub fn new() -> Self {
-        Object::builder().build()
+        Object::builder().build() // TODO check how to bind these
     }
 }

@@ -1,41 +1,27 @@
-use gtk::{ListItem, SignalListItemFactory, TreeExpander, TreeListRow, glib::Object, prelude::*};
+use gtk::{
+    Label, ListItem, SignalListItemFactory,
+    glib::{
+        Object,
+        object::{Cast, CastNone},
+    },
+    prelude::ListItemExt,
+};
 
 pub fn factory_setup(_: &SignalListItemFactory, list_item: &Object) {
-    let expander = TreeExpander::new();
+    let lbl = Label::new(None);
+    // fetch ListItem info
     list_item
         .downcast_ref::<ListItem>()
-        .expect("Needs to be a ListItem")
-        .set_child(Some(&expander));
+        .expect("Should be ListItem")
+        .set_child(Some(&lbl));
 }
 
-pub fn factory_bind(_: &SignalListItemFactory, item: &Object) {
-    let list_item = item
-        .downcast_ref::<ListItem>()
-        .expect("Needs to be a ListItem");
-    // fetch item and expander
-    let row = match list_item.item() {
-        Some(val) => match val.downcast::<TreeListRow>() {
-            Ok(obj) => obj,
-            _ => return,
-        },
-        _ => return, // silent planting
-    };
-    let expander = list_item
-        .child()
-        .expect("TreeExpander should be here")
-        .downcast::<TreeExpander>()
-        .expect("Should be a TreeExpander");
-    // update expander
-    expander.set_list_row(Some(&row));
+pub fn factory_bind(_: &SignalListItemFactory, list_item: &Object) {
+    tracing::info!("bind");
+    // extract node model
+    let item = list_item.downcast_ref::<ListItem>().unwrap();
+    let lbl = item.child().and_downcast::<Label>().unwrap();
+    lbl.set_label("TODO");
 }
 
-pub fn factory_unbind(_: &SignalListItemFactory, item: &Object) {
-    let expander = item
-        .downcast_ref::<ListItem>()
-        .expect("Needs to be a ListItem")
-        .child()
-        .expect("Should be something")
-        .downcast::<TreeExpander>()
-        .expect("Should be a TreeExpander");
-    expander.set_list_row(None);
-}
+pub fn factory_unbind(_: &SignalListItemFactory, list_item: &Object) {}

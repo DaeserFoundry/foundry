@@ -44,18 +44,6 @@ impl FoundryWindow {
         imp.pages.set_visible_child_name(WELCOME_SCREEN);
         imp.documents.set_visible_child_name(DEFAULT_PAGE);
         // adding the TreeListModel
-        imp.docs_select.set_model(Some(&TreeListModel::new(
-            self.project().docs_store(),
-            false, // passthru
-            false, // autoexpand
-            |obj| {
-                let node = obj
-                    .downcast_ref::<DocEntry>()
-                    .expect("Should be a DocEntry");
-                // turn these into a usable ListModel
-                Some(node.children().clone().upcast::<ListModel>())
-            },
-        )));
     }
 
     /// Loads default behavior for every subwidget
@@ -65,6 +53,20 @@ impl FoundryWindow {
         imp.docs_factory.connect_setup(factory_setup);
         imp.docs_factory.connect_bind(factory_bind);
         imp.docs_factory.connect_unbind(factory_unbind);
+        // Ensure the correct store is observed
+        self.connect_project_notify(|win| {
+            win.imp().docs_select.set_model(Some(&TreeListModel::new(
+                win.project().docs_store(),
+                false, // passthru
+                true,  // autoexpand
+                |obj| {
+                    let node = obj
+                        .downcast_ref::<DocEntry>()
+                        .expect("Should be a DocEntry");
+                    Some(node.children().clone().upcast::<ListModel>())
+                },
+            )));
+        });
     }
 
     /// Changes the current displayed page of the window

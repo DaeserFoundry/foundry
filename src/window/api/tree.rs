@@ -12,8 +12,14 @@ fn crawl_up(current: Option<TreeListRow>) -> Option<DocEntry> {
     match current {
         None => None, // recursion condition
         Some(row) => {
+            // check existing row
+            if let Some(entry) = row.item().and_downcast::<DocEntry>() {
+                if entry.category() == EntryChoice::Category {
+                    return Some(entry);
+                }
+            }
+            // check parent row
             let store = row.parent().and_downcast::<TreeListRow>()?.children()?;
-            // crawling to existing store
             for item in store.iter::<DocEntry>().flatten() {
                 if item.category() == EntryChoice::Category {
                     return Some(item);
@@ -42,9 +48,9 @@ impl FoundryWindow {
         {
             if let Some(catego) = crawl_up(Some(selected)) {
                 catego.children().append(&node); // found insertion point
+                tracing::info!("Slotted new document in category");
+                return; // done with the insertion
             }
-            tracing::info!("Slotted new character in category");
-            return; // done with the insertion
         }
         // nothing is selected
         self.project().docs_store().append(&node);

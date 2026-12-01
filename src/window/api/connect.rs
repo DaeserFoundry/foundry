@@ -1,5 +1,5 @@
 use gtk::{
-    Label, ListItem, SignalListItemFactory,
+    Label, ListItem, SignalListItemFactory, TreeExpander, TreeListRow,
     glib::{
         Object,
         object::{Cast, CastNone},
@@ -7,21 +7,40 @@ use gtk::{
     prelude::ListItemExt,
 };
 
+use crate::window::api::docnode::DocEntry;
+
+// is triggered when the seletcion model is created
 pub fn factory_setup(_: &SignalListItemFactory, list_item: &Object) {
+    let expander = TreeExpander::new();
     let lbl = Label::new(None);
-    // fetch ListItem info
+    // widgets architecture
+    expander.set_child(Some(&lbl));
+    // adding to the ListItem
     list_item
         .downcast_ref::<ListItem>()
-        .expect("Should be ListItem")
-        .set_child(Some(&lbl));
+        .expect("Needs to be a ListItem")
+        .set_child(Some(&expander));
 }
 
+// is triggered when when a new element is added to the underlying ListStore
 pub fn factory_bind(_: &SignalListItemFactory, list_item: &Object) {
-    tracing::info!("bind");
-    // extract node model
-    let item = list_item.downcast_ref::<ListItem>().unwrap();
-    let lbl = item.child().and_downcast::<Label>().unwrap();
-    lbl.set_label("TODO");
+    let item = list_item
+        .downcast_ref::<ListItem>()
+        .expect("Should be a ListItem");
+    // fetch model information
+    let node = item
+        .item()
+        .and_downcast::<TreeListRow>()
+        .expect("Should be a TreeListRow")
+        .item()
+        .and_downcast::<DocEntry>()
+        .expect("Should be a DocEntry");
+    // edit current ListItem
+    item.child()
+        .and_downcast_ref::<TreeExpander>()
+        .expect("There should be a TreeExpander")
+        .child()
+        .and_downcast::<Label>()
+        .expect("Should be a Label")
+        .set_label(&node.label());
 }
-
-pub fn factory_unbind(_: &SignalListItemFactory, list_item: &Object) {}

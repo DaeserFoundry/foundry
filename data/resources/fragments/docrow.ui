@@ -1,6 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
+  <!-- interface-name docrow.ui -->
   <requires lib="gtk" version="4.0"/>
-  <template class="DocRow" parent="GtkBox"/>
+  <template class="DocRow" parent="GtkBox">
+    <child>
+      <object class="GtkTreeExpander">
+        <property name="child">
+          <object class="GtkBox">
+            <child>
+              <object class="GtkLabel" id="row_name"/>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+  </template>
 </interface>

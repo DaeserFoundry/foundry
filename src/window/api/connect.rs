@@ -7,14 +7,11 @@ use gtk::{
     prelude::ListItemExt,
 };
 
-use crate::window::api::docnode::DocEntry;
+use crate::{fragments::DocRow, window::api::docnode::DocEntry};
 
 // is triggered when the seletcion model is created
 pub fn factory_setup(_: &SignalListItemFactory, list_item: &Object) {
-    let expander = TreeExpander::new();
-    let lbl = Label::new(None);
-    // widgets architecture
-    expander.set_child(Some(&lbl));
+    let expander = DocRow::default();
     // adding to the ListItem
     list_item
         .downcast_ref::<ListItem>()
@@ -37,10 +34,7 @@ pub fn factory_bind(_: &SignalListItemFactory, list_item: &Object) {
         .expect("Should be a DocEntry");
     // edit current ListItem
     item.child()
-        .and_downcast_ref::<TreeExpander>()
-        .expect("There should be a TreeExpander")
-        .child()
-        .and_downcast::<Label>()
-        .expect("Should be a Label")
-        .set_label(&node.label());
+        .and_downcast_ref::<DocRow>()
+        .expect("There should be a DocRow")
+        .set_name(node.label());
 }

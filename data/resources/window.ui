@@ -108,7 +108,9 @@
                               <object class="GtkPaned">
                                 <property name="end-child">
                                   <object class="GtkBox">
+                                    <property name="hexpand">True</property>
                                     <property name="orientation">vertical</property>
+                                    <property name="vexpand">True</property>
                                     <child>
                                       <object class="GtkStackSwitcher" id="doc_switcher">
                                         <property name="stack">documents</property>
@@ -138,7 +140,6 @@
                                 </property>
                                 <property name="position-set">True</property>
                                 <property name="resize-start-child">False</property>
-                                <property name="shrink-end-child">False</property>
                                 <property name="shrink-start-child">False</property>
                                 <property name="start-child">
                                   <object class="GtkScrolledWindow">

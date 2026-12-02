@@ -1,6 +1,7 @@
 pub(crate) mod constants;
 pub(crate) mod dialogs;
 pub(crate) mod forms;
+pub(crate) mod fragments;
 pub(crate) mod utils;
 pub(crate) mod window;
 

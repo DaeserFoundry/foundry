@@ -7,4 +7,5 @@
   <ui template-class="MkCampaignDialog" filename="mkCampaignPopup.ui"/>
   <ui template-class="MkEntryDialog" filename="mkEntry.ui"/>
   <ui template-class="CharaForm" filename="forms/charaform.ui"/>
+  <ui template-class="DocRow" filename="fragments/docrow.ui"/>
 </cambalache-project>

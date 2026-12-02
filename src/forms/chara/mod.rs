@@ -1,6 +1,7 @@
 mod imp;
 
 use gtk::glib::{self, Object};
+use stag::Character;
 
 glib::wrapper! {
     pub struct CharaForm(ObjectSubclass<imp::CharaForm>)
@@ -10,7 +11,8 @@ glib::wrapper! {
 }
 
 impl CharaForm {
-    pub fn new() -> Self {
-        Object::builder().build() // TODO check how to bind these
+    /// Custom constructor to keep character infomation in the form
+    pub fn new(chara: &Character) -> Self {
+        Object::builder().property("character", chara).build()
     }
 }

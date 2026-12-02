@@ -1,5 +1,7 @@
 use gtk::glib::{self, Object};
 
+use crate::{dialogs::choice::EntryChoice, window::api::docnode::DocEntry};
+
 glib::wrapper! {
     pub struct Project(ObjectSubclass<imp::Project>);
 }
@@ -17,6 +19,14 @@ impl Project {
         let val = self.unnamed_ct();
         self.set_unnamed_ct(val + 1);
         val
+    }
+
+    /// Prefill default values in the project's ListStore. This includes:
+    /// - basic categories
+    fn prefill(&self) {
+        self.docs_store()
+            .append(&DocEntry::new("Characters", EntryChoice::Category));
+        // TODO extra categories
     }
 }
 
@@ -54,7 +64,13 @@ mod imp {
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for Project {}
+    impl ObjectImpl for Project {
+        fn constructed(&self) {
+            self.parent_constructed();
+            // setup
+            self.obj().prefill();
+        }
+    }
 
     impl Default for Project {
         fn default() -> Self {

@@ -1,14 +1,24 @@
+use std::cell::RefCell;
+
 use gtk::{
-    CompositeTemplate,
+    CompositeTemplate, Entry,
     glib::{self, Properties, subclass::InitializingObject},
+    prelude::*,
     subclass::prelude::*,
 };
+use stag::Character;
 use tracing::info;
 
 #[derive(CompositeTemplate, Default, Properties)]
 #[properties(wrapper_type=super::CharaForm)]
 #[template(resource = "/daeserfoundry/foundry/forms/charaform.ui")]
-pub struct CharaForm {}
+pub struct CharaForm {
+    #[template_child]
+    pub name_entry: TemplateChild<Entry>,
+    // utility properties
+    #[property(get, set)]
+    pub character: RefCell<Character>,
+}
 
 #[glib::object_subclass]
 impl ObjectSubclass for CharaForm {
@@ -33,6 +43,7 @@ impl ObjectImpl for CharaForm {
     fn constructed(&self) {
         // super() call
         self.parent_constructed();
+        // TODO prefill fields
     }
 }
 

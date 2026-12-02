@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
+  <!-- interface-name charaform.ui -->
   <requires lib="gtk" version="4.0"/>
   <template class="CharaForm" parent="GtkBox">
     <property name="orientation">vertical</property>
@@ -9,6 +10,12 @@
         <property name="child">
           <object class="GtkBox">
             <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkEntry" id="name_entry"/>
+            </child>
+            <child>
+              <object class="GtkSeparator"/>
+            </child>
           </object>
         </property>
       </object>

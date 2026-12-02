@@ -12,3 +12,9 @@ impl Character {
         Object::builder().property("name", name.to_string()).build()
     }
 }
+
+impl Default for Character {
+    fn default() -> Self {
+        Self::new(String::new())
+    }
+}

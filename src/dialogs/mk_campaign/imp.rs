@@ -15,7 +15,7 @@ use crate::dialogs::mk_campaign::{
 
 #[derive(CompositeTemplate, Default, Properties)]
 #[properties(wrapper_type=super::MkCampaignDialog)]
-#[template(resource = "/com/github/daeserfoundry/foundry/mkCampaignPopup.ui")]
+#[template(resource = "/daeserfoundry/foundry/mkCampaignPopup.ui")]
 pub struct MkCampaignDialog {
     #[template_child]
     pub name_entry: TemplateChild<EntryRow>,

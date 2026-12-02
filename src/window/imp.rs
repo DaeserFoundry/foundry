@@ -2,35 +2,49 @@ use std::cell::RefCell;
 
 use adw::{SplitButton, WindowTitle, subclass::prelude::*};
 use gtk::{
-    CompositeTemplate, ListView, Stack, StackSwitcher, TreeListModel,
+    Button, CompositeTemplate, ListView, SignalListItemFactory, SingleSelection, Stack,
+    StackSwitcher,
     glib::{self, Properties, prelude::*, subclass::InitializingObject, types::StaticTypeExt},
 };
 use tracing::info;
 
 use crate::{
-    dialogs::MkCampaignDialog,
-    window::{dialogs::*, project::Project},
+    dialogs::{MkCampaignDialog, MkEntryDialog},
+    forms::CharaForm,
+    window::{actions::mk_actions, dialogs::*, project::Project},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
-#[template(resource = "/com/github/daeserfoundry/foundry/window.ui")]
+#[template(resource = "/daeserfoundry/foundry/window.ui")]
 #[properties(wrapper_type=super::FoundryWindow)]
 pub struct FoundryWindow {
     #[template_child]
     pub app_title: TemplateChild<WindowTitle>,
     #[template_child]
+    pub pages: TemplateChild<Stack>,
+    // buttons references
+    #[template_child]
     pub open_btn: TemplateChild<SplitButton>,
     #[template_child]
-    pub pages: TemplateChild<Stack>,
+    pub addentry_btn: TemplateChild<Button>,
+    #[template_child]
+    pub params_btn: TemplateChild<Button>,
+    #[template_child]
+    pub undo_btn: TemplateChild<Button>,
+    #[template_child]
+    pub redo_btn: TemplateChild<Button>,
     // main screen widgets
     #[template_child]
     pub doc_switcher: TemplateChild<StackSwitcher>,
     #[template_child]
     pub documents: TemplateChild<Stack>,
     #[template_child]
-    pub docs_list: TemplateChild<ListView>,
+    pub entries: TemplateChild<ListView>,
     #[template_child]
-    pub docs_tree: TemplateChild<TreeListModel>,
+    pub docs_select: TemplateChild<SingleSelection>,
+    // utilit non-displayed
+    #[template_child]
+    pub docs_factory: TemplateChild<SignalListItemFactory>,
     // utility properties
     #[property(get, set)]
     pub project: RefCell<Project>,
@@ -45,13 +59,29 @@ impl ObjectSubclass for FoundryWindow {
 
     // load class generic info and behavior
     fn class_init(klass: &mut Self::Class) {
+        // loading form templates
+        CharaForm::ensure_type();
+        info!("Ensured forms are available");
+        // loading dialog templates
         MkCampaignDialog::ensure_type();
+        MkEntryDialog::ensure_type();
+        info!("Ensured dialog windows are available");
+        // window template setup
         klass.bind_template();
+        klass.bind_template_callbacks();
         info!("Loaded FoundryWindow template");
-        // TODO load actions
+        // load actions
+        for action in mk_actions() {
+            let name = action.name();
+            klass.install_action(name, None, move |caller, txt, var| {
+                action.handle(caller, txt, var); // load callback
+            });
+            info!("Installed action {}", name);
+        }
         // load dialogs
         klass.install_action_async(MK_CAMP_ACTION, None, mk_campaign_dialog);
-        info!("Loaded all window actions");
+        klass.install_action_async(ADDENTRY_ACT, None, addentry);
+        info!("Loaded dialogs");
     }
 
     // init specific instance
@@ -69,6 +99,7 @@ impl ObjectImpl for FoundryWindow {
         // inner setup
         let obj = self.obj();
         obj.set_defaults();
+        obj.set_behavior();
     }
 }
 

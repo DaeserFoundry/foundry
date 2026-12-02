@@ -30,26 +30,26 @@
               </object>
             </child>
             <child type="end">
-              <object class="GtkButton">
+              <object class="GtkButton" id="params_btn">
                 <property name="action-name">win.settings</property>
                 <property name="icon-name">preferences-system-symbolic</property>
               </object>
             </child>
             <child type="end">
-              <object class="GtkButton">
+              <object class="GtkButton" id="addentry_btn">
                 <property name="action-name">win.addentry</property>
                 <property name="icon-name">list-add-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="GtkButton">
+              <object class="GtkButton" id="undo_btn">
                 <property name="accessible-role">command</property>
                 <property name="action-name">win.undo</property>
                 <property name="icon-name">edit-undo-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="GtkButton">
+              <object class="GtkButton" id="redo_btn">
                 <property name="action-name">win.redo</property>
                 <property name="icon-name">edit-redo-symbolic</property>
               </object>
@@ -134,17 +134,19 @@
                                 <property name="start-child">
                                   <object class="GtkScrolledWindow">
                                     <property name="child">
-                                      <object class="GtkListView" id="docs_list">
+                                      <object class="GtkListView" id="entries">
+                                        <property name="factory">
+                                          <object class="GtkSignalListItemFactory" id="docs_factory"/>
+                                        </property>
                                         <property name="model">
-                                          <object class="GtkSingleSelection">
-                                            <property name="model">
-                                              <object class="GtkTreeListModel" id="docs_tree"/>
-                                            </property>
+                                          <object class="GtkSingleSelection" id="docs_select">
+                                            <signal name="notify" handler="docslist_on_notify" swapped="True"/>
                                           </object>
                                         </property>
                                         <property name="orientation">vertical</property>
                                       </object>
                                     </property>
+                                    <property name="vexpand">True</property>
                                   </object>
                                 </property>
                               </object>
@@ -175,12 +177,24 @@
       <submenu>
         <attribute name="label" translatable="yes">Add Entry</attribute>
         <item>
+          <attribute name="action">win.addcategory</attribute>
+          <attribute name="label" translatable="yes">Category</attribute>
+        </item>
+        <item>
           <attribute name="action">win.addcharacter</attribute>
           <attribute name="label" translatable="yes">Character</attribute>
         </item>
         <item>
+          <attribute name="action">win.addchapter</attribute>
+          <attribute name="label" translatable="yes">Chapter</attribute>
+        </item>
+        <item>
           <attribute name="action">win.addlocation</attribute>
           <attribute name="label" translatable="yes">Location</attribute>
+        </item>
+        <item>
+          <attribute name="action">win.additem</attribute>
+          <attribute name="label" translatable="yes">Item</attribute>
         </item>
       </submenu>
       <item>
@@ -188,8 +202,12 @@
         <attribute name="label" translatable="yes">Settings</attribute>
       </item>
       <item>
-        <attribute name="action">win.import</attribute>
+        <attribute name="action">win.importentry</attribute>
         <attribute name="label" translatable="yes">Import Entry</attribute>
+      </item>
+      <item>
+        <attribute name="action">win.exportentry</attribute>
+        <attribute name="label" translatable="yes">Export entry</attribute>
       </item>
     </section>
     <section>

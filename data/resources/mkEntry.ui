@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
+<interface>
+  <!-- interface-name mkEntry.ui -->
+  <requires lib="gtk" version="4.20"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <template class="MkEntryDialog" parent="GtkWindow">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="AdwToggleGroup" id="category">
+            <property name="homogeneous">False</property>
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Character</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">character</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Chapter</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">chapter</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Location</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">location</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Item</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">item</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwToggle">
+                <property name="child">
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkImage">
+                        <property name="icon-name">folder-documents-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Category</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <property name="name">category</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

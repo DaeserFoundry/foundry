@@ -12,5 +12,7 @@ impl FoundryWindow {
             .documents
             .add_named(&CharaForm::new(), Some(&chara.name()));
         // TODO see if a bind is needed
+        // swapping page
+        self.imp().documents.set_visible_child_name(&chara.name());
     }
 }

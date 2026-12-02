@@ -1,13 +1,12 @@
 use gtk::{
     CompositeTemplate,
-    {
-        glib::{self, subclass::InitializingObject},
-        subclass::prelude::*,
-    },
+    glib::{self, Properties, subclass::InitializingObject},
+    subclass::prelude::*,
 };
 use tracing::info;
 
-#[derive(CompositeTemplate, Default)]
+#[derive(CompositeTemplate, Default, Properties)]
+#[properties(wrapper_type=super::CharaForm)]
 #[template(resource = "/daeserfoundry/foundry/forms/charaform.ui")]
 pub struct CharaForm {}
 
@@ -29,6 +28,7 @@ impl ObjectSubclass for CharaForm {
     }
 }
 
+#[glib::derived_properties]
 impl ObjectImpl for CharaForm {
     fn constructed(&self) {
         // super() call

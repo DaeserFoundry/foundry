@@ -15,4 +15,7 @@ impl CharaForm {
     pub fn new(chara: &Character) -> Self {
         Object::builder().property("character", chara).build()
     }
+
+    /// Loads all relevant binds for the inner objects
+    fn set_binds(&self) {}
 }

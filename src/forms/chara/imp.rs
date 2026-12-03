@@ -43,7 +43,8 @@ impl ObjectImpl for CharaForm {
     fn constructed(&self) {
         // super() call
         self.parent_constructed();
-        // TODO prefill fields
+        // load binds
+        self.obj().set_binds();
     }
 }
 

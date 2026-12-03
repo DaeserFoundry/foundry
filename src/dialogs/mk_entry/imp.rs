@@ -7,7 +7,7 @@ use gtk::{
 use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
-#[template(resource = "/daeserfoundry/foundry/mkEntry.ui")]
+#[template(resource = "/daeserfoundry/foundry/dialogs/mkEntry.ui")]
 pub struct MkEntryDialog {
     #[template_child]
     pub category: TemplateChild<ToggleGroup>,

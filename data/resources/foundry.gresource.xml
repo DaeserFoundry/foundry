@@ -4,8 +4,8 @@
   <gresource prefix="/daeserfoundry/foundry">
     <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
     <file>main.css</file>
-    <file compressed="true" preprocess="xml-stripblanks">mkCampaignPopup.ui</file>
-    <file compressed="true" preprocess="xml-stripblanks">mkEntry.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">dialogs/mkCampaignPopup.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">dialogs/mkEntry.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">forms/charaform.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/docrow.ui</file>
   </gresource>

@@ -1,5 +1,5 @@
 use gtk::{
-    Label, ListItem, SignalListItemFactory, TreeExpander, TreeListRow,
+    ListItem, SignalListItemFactory, TreeListRow,
     glib::{
         Object,
         object::{Cast, CastNone},

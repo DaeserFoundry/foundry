@@ -1,5 +1,5 @@
 use gtk::glib::{self, Object};
-use stag::Campaign;
+use stag::{Campaign, system::TTRPGSystem};
 
 use crate::window::project::Project;
 
@@ -22,7 +22,10 @@ impl Into<Project> for MkCampaignDTO {
     fn into(self) -> Project {
         Object::builder()
             .property("name", self.name())
-            .property("campaign", Campaign::new(self.name()))
+            .property(
+                "campaign",
+                Campaign::new(self.name(), Some(TTRPGSystem::from(self.system()))),
+            )
             .property("path", self.path())
             .build()
     }

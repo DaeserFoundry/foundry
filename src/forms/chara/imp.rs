@@ -7,7 +7,7 @@ use gtk::{
     prelude::*,
     subclass::prelude::*,
 };
-use stag::Character;
+use stag::{Character, system::TTRPGSystem};
 use tracing::info;
 
 use crate::fragments::tanzai::TanzaiStatBlock;
@@ -27,8 +27,8 @@ pub struct CharaForm {
     // utility properties
     #[property(get, set)]
     pub character: RefCell<Character>,
-    #[property(get, set)]
-    pub system: RefCell<String>,
+    #[property(get, set, builder(TTRPGSystem::default()))]
+    pub system: RefCell<TTRPGSystem>,
 }
 
 #[glib::object_subclass]

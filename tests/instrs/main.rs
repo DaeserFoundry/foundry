@@ -13,7 +13,7 @@ pub struct FoundryWorld {
 impl Default for FoundryWorld {
     fn default() -> Self {
         Self {
-            campaign: Campaign::new("default"),
+            campaign: Campaign::new("default", None),
             error: None,
         }
     }

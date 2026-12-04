@@ -6,7 +6,7 @@ use crate::FoundryWorld;
 
 #[given(expr = "a campaign named \"{word}\"")]
 fn mk_campaign(world: &mut FoundryWorld, name: String) {
-    world.campaign = Campaign::new(name);
+    world.campaign = Campaign::new(name, None);
 }
 
 #[given(expr = "the campaign has {int} characters")]

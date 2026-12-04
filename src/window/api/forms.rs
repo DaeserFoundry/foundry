@@ -9,11 +9,13 @@ impl FoundryWindow {
     /// Adds a new character form page to the writing space.
     /// It also loads the new page in the display.
     pub fn mk_chara_form(&self, chara: Character) {
-        let page = self.imp().documents.add_titled(
-            &CharaForm::new(&chara),
-            Some(&chara.name()),
-            &chara.name(),
-        );
+        let form = CharaForm::new(&chara);
+        // TODO bind property
+        // establish page
+        let page = self
+            .imp()
+            .documents
+            .add_titled(&form, Some(&chara.name()), &chara.name());
         info!("Created page");
         // swapping page
         self.imp().documents.set_visible_child(&page.child());

@@ -1,7 +1,8 @@
 use std::cell::RefCell;
 
+use adw::ToggleGroup;
 use gtk::{
-    CompositeTemplate, Entry,
+    CompositeTemplate, DropDown, Entry,
     glib::{self, Properties, subclass::InitializingObject},
     prelude::*,
     subclass::prelude::*,
@@ -15,6 +16,12 @@ use tracing::info;
 pub struct CharaForm {
     #[template_child]
     pub name_entry: TemplateChild<Entry>,
+    #[template_child]
+    pub rolistname: TemplateChild<Entry>,
+    #[template_child]
+    pub characlass: TemplateChild<DropDown>,
+    #[template_child]
+    pub charastatus: TemplateChild<ToggleGroup>,
     // utility properties
     #[property(get, set)]
     pub character: RefCell<Character>,
@@ -43,7 +50,9 @@ impl ObjectImpl for CharaForm {
     fn constructed(&self) {
         // super() call
         self.parent_constructed();
-        // load binds
+        // load extra info
+        self.obj().resolve_fragments();
+        self.obj().set_defaults();
         self.obj().set_binds();
     }
 }

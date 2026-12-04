@@ -3,6 +3,7 @@
 <interface>
   <!-- interface-name charaform.ui -->
   <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
   <template class="CharaForm" parent="GtkBox">
     <property name="orientation">vertical</property>
     <child>
@@ -14,7 +15,76 @@
               <object class="GtkEntry" id="name_entry"/>
             </child>
             <child>
-              <object class="GtkSeparator"/>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <child>
+                      <object class="GtkSeparator"/>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">start</property>
+                                <property name="label" translatable="yes">Rolist</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkEntry" id="rolistname"/>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">start</property>
+                                <property name="label" translatable="yes">Character Type</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkDropDown" id="characlass"/>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">start</property>
+                                <property name="label" translatable="yes">Status</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwToggleGroup" id="charastatus">
+                                <child>
+                                  <object class="AdwToggle">
+                                    <property name="label" translatable="yes">Alive</property>
+                                    <property name="name">alive</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwToggle">
+                                    <property name="label" translatable="yes">Dead</property>
+                                    <property name="name">dead</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
             </child>
           </object>
         </property>

@@ -8,5 +8,6 @@
     <file compressed="true" preprocess="xml-stripblanks">dialogs/mkEntry.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">forms/charaform.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/docrow.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">fragments/tanzai/tanzaistatblock.ui</file>
   </gresource>
 </gresources>

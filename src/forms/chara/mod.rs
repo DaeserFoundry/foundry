@@ -16,6 +16,12 @@ impl CharaForm {
         Object::builder().property("character", chara).build()
     }
 
+    /// Loads default values in the custom widget
+    fn set_defaults(&self) {}
+
+    /// DEfine what fragments to add to the current form
+    fn resolve_fragments(&self) {}
+
     /// Loads all relevant binds for the inner objects
     fn set_binds(&self) {}
 }

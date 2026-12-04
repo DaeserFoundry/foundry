@@ -8,4 +8,5 @@
   <ui template-class="MkEntryDialog" filename="dialogs/mkEntry.ui"/>
   <ui template-class="CharaForm" filename="forms/charaform.ui"/>
   <ui template-class="DocRow" filename="fragments/docrow.ui"/>
+  <ui template-class="TanzaiStatBlock" filename="fragments/tanzai/tanzaistatblock.ui"/>
 </cambalache-project>

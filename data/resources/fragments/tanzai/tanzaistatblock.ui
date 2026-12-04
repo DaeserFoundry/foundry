@@ -117,6 +117,12 @@
                 <property name="label" translatable="yes">Proficiencies</property>
               </object>
             </child>
+            <child>
+              <object class="GtkBox">
+                <property name="margin-start">10</property>
+                <property name="orientation">vertical</property>
+              </object>
+            </child>
           </object>
         </child>
         <child>
@@ -125,6 +131,12 @@
             <child>
               <object class="GtkLabel">
                 <property name="label" translatable="yes">Protections</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="margin-start">10</property>
+                <property name="orientation">vertical</property>
               </object>
             </child>
           </object>

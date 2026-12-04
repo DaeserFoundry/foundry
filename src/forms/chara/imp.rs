@@ -10,6 +10,8 @@ use gtk::{
 use stag::Character;
 use tracing::info;
 
+use crate::fragments::tanzai::TanzaiStatBlock;
+
 #[derive(CompositeTemplate, Default, Properties)]
 #[properties(wrapper_type=super::CharaForm)]
 #[template(resource = "/daeserfoundry/foundry/forms/charaform.ui")]
@@ -25,6 +27,8 @@ pub struct CharaForm {
     // utility properties
     #[property(get, set)]
     pub character: RefCell<Character>,
+    #[property(get, set)]
+    pub system: RefCell<String>,
 }
 
 #[glib::object_subclass]
@@ -34,6 +38,9 @@ impl ObjectSubclass for CharaForm {
     type ParentType = gtk::Box;
 
     fn class_init(klass: &mut Self::Class) {
+        TanzaiStatBlock::ensure_type();
+        info!("Loaded all Tanzai-specific fragments");
+        // core templating
         klass.bind_template();
         info!("Loaded CharaForm template");
         // TODO load actions

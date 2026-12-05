@@ -2,7 +2,7 @@ use std::cell::RefCell;
 
 use adw::ToggleGroup;
 use gtk::{
-    CompositeTemplate, DropDown, Entry,
+    Box, CompositeTemplate, DropDown, Entry,
     glib::{self, Properties, subclass::InitializingObject},
     prelude::*,
     subclass::prelude::*,
@@ -18,6 +18,8 @@ use crate::fragments::tanzai::TanzaiStatBlock;
 pub struct CharaForm {
     #[template_child]
     pub name_entry: TemplateChild<Entry>,
+    #[template_child]
+    pub fragments: TemplateChild<Box>,
     #[template_child]
     pub rolistname: TemplateChild<Entry>,
     #[template_child]
@@ -59,7 +61,6 @@ impl ObjectImpl for CharaForm {
         self.parent_constructed();
         // load extra info
         self.obj().resolve_fragments();
-        self.obj().set_defaults();
         self.obj().set_binds();
     }
 }

@@ -1,4 +1,5 @@
 use adw::subclass::prelude::ObjectSubclassIsExt;
+use gtk::glib::object::ObjectExt;
 use stag::Character;
 use tracing::info;
 
@@ -10,7 +11,10 @@ impl FoundryWindow {
     /// It also loads the new page in the display.
     pub fn mk_chara_form(&self, chara: Character) {
         let form = CharaForm::new(&chara);
-        // TODO bind property
+        self.project()
+            .bind_property("system", &form, "system")
+            .bidirectional()
+            .build();
         // establish page
         let page = self
             .imp()

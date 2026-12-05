@@ -1,10 +1,7 @@
-use gtk::{
-    SingleSelection,
-    glib::{ParamSpec, object::Cast},
-};
+use gtk::{SingleSelection, glib::ParamSpec};
 use tracing::info;
 
-use crate::{fragments::DocRow, window::imp::FoundryWindow};
+use crate::window::imp::FoundryWindow;
 
 #[gtk::template_callbacks]
 impl FoundryWindow {
@@ -12,7 +9,6 @@ impl FoundryWindow {
     fn docslist_on_notify(&self, _: &ParamSpec, selection: &SingleSelection) {
         if let Some(item) = selection.selected_item() {
             info!("Found a selected item in the TreeList");
-            let docrow = item.downcast::<DocRow>().expect("Should be a DocRow");
             // TODO find out what to do with it
             // TODO notify the form's stack
         }

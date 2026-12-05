@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
+  <!-- interface-name tanzaistatblock.ui -->
   <requires lib="gtk" version="4.20"/>
   <template class="TanzaiStatBlock" parent="GtkBox">
     <property name="orientation">vertical</property>

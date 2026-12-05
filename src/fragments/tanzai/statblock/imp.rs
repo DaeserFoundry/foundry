@@ -6,7 +6,7 @@ use gtk::{
 use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
-#[template(resource = "/daeserfoundry/foundry/fragments/tanzai/tanzaistatblock.ui")]
+#[template(resource = "/daeserfoundry/foundry/fragments/tanzai/statblock.ui")]
 pub struct TanzaiStatBlock {
     // stats widgets
     #[template_child]

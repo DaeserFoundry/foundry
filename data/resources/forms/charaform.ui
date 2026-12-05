@@ -5,6 +5,7 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="libadwaita" version="1.9"/>
   <template class="CharaForm" parent="GtkBox">
+    <property name="hexpand">True</property>
     <property name="orientation">vertical</property>
     <child>
       <object class="GtkScrolledWindow">
@@ -83,6 +84,7 @@
             </child>
           </object>
         </property>
+        <property name="hexpand">True</property>
       </object>
     </child>
   </template>

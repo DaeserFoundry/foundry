@@ -12,6 +12,7 @@ impl FoundryWindow {
     pub fn mk_chara_form(&self, chara: Character) {
         let form = CharaForm::new(&chara);
         self.project()
+            .campaign()
             .bind_property("system", &form, "system")
             .bidirectional()
             .build();

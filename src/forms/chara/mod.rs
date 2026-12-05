@@ -26,8 +26,8 @@ impl CharaForm {
     fn resolve_fragments(&self) {
         match self.system() {
             TTRPGSystem::Tanzai => {
-                // TODO add fragments
                 self.imp().fragments.append(&TanzaiStatBlock::new());
+                // TODO add extra fragments
             } // TODO more systems later
         }
     }

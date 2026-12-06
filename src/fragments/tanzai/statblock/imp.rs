@@ -31,6 +31,10 @@ pub struct TanzaiStatBlock {
     #[template_child]
     pub lwps: TemplateChild<Entry>,
     // protections
+    #[template_child]
+    pub ac: TemplateChild<Entry>,
+    #[template_child]
+    pub mgc: TemplateChild<Entry>,
 }
 
 #[glib::object_subclass]

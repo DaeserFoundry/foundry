@@ -192,6 +192,34 @@
               <object class="GtkBox">
                 <property name="margin-start">10</property>
                 <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Armor Class</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="ac">
+                        <property name="input-purpose">digits</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Magic Protection</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="mgc">
+                        <property name="input-purpose">digits</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
               </object>
             </child>
           </object>

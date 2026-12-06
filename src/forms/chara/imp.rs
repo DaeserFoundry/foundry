@@ -10,7 +10,7 @@ use gtk::{
 use stag::{Character, system::TTRPGSystem};
 use tracing::info;
 
-use crate::fragments::tanzai::TanzaiStatBlock;
+use crate::fragments::{BackstoryBlock, tanzai::TanzaiStatBlock};
 
 #[derive(CompositeTemplate, Default, Properties)]
 #[properties(wrapper_type=super::CharaForm)]
@@ -42,6 +42,9 @@ impl ObjectSubclass for CharaForm {
     fn class_init(klass: &mut Self::Class) {
         TanzaiStatBlock::ensure_type();
         info!("Loaded all Tanzai-specific fragments");
+        // generic fragments
+        BackstoryBlock::ensure_type();
+        info!("Loaded generic template fragments");
         // core templating
         klass.bind_template();
         info!("Loaded CharaForm template");

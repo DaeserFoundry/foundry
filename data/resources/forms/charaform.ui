@@ -85,6 +85,7 @@
           </object>
         </property>
         <property name="hexpand">True</property>
+        <property name="vexpand">True</property>
       </object>
     </child>
   </template>

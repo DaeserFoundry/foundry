@@ -106,6 +106,18 @@
                     </child>
                   </object>
                 </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Constitution</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="constitution"/>
+                    </child>
+                  </object>
+                </child>
               </object>
             </child>
           </object>
@@ -122,6 +134,48 @@
               <object class="GtkBox">
                 <property name="margin-start">10</property>
                 <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Arcana</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="arcana_proc">
+                        <property name="input-purpose">digits</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Network</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="network">
+                        <property name="input-purpose">digits</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Light Weapons</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="lwps">
+                        <property name="input-purpose">digits</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
               </object>
             </child>
           </object>

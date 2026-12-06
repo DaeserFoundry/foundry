@@ -21,7 +21,16 @@ pub struct TanzaiStatBlock {
     pub mana: TemplateChild<Entry>,
     #[template_child]
     pub corrosion: TemplateChild<Entry>,
+    #[template_child]
+    pub constitution: TemplateChild<Entry>,
     // proficiencies
+    #[template_child]
+    pub arcana_proc: TemplateChild<Entry>,
+    #[template_child]
+    pub network: TemplateChild<Entry>,
+    #[template_child]
+    pub lwps: TemplateChild<Entry>,
+    // protections
 }
 
 #[glib::object_subclass]

@@ -2,7 +2,7 @@ mod imp;
 
 use adw::subclass::prelude::ObjectSubclassIsExt;
 use gtk::{
-    glib::{self, Object},
+    glib::{self, Object, object::ObjectExt},
     prelude::BoxExt,
 };
 use stag::{Character, system::TTRPGSystem};
@@ -22,7 +22,7 @@ impl CharaForm {
         Object::builder().property("character", chara).build()
     }
 
-    /// DEfine what fragments to add to the current form
+    /// Define what fragments to add to the current form
     fn resolve_fragments(&self) {
         match self.system() {
             TTRPGSystem::Tanzai => {
@@ -34,7 +34,12 @@ impl CharaForm {
 
     /// Loads all relevant binds for the inner objects
     fn set_binds(&self) {
-        // TODO find out how to do transitivity on properties
-        // TODO bind field properties values
+        // bind name_entry text value
+        self.imp()
+            .name_entry
+            .bind_property("text", &self.character(), "name")
+            .bidirectional()
+            .build();
+        // TODO extra binds
     }
 }

@@ -9,5 +9,6 @@
     <file compressed="true" preprocess="xml-stripblanks">forms/charaform.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/docrow.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/tanzai/statblock.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">fragments/backstoryblock.ui</file>
   </gresource>
 </gresources>

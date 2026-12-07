@@ -10,4 +10,5 @@
   <ui template-class="DocRow" filename="fragments/docrow.ui"/>
   <ui template-class="TanzaiStatBlock" filename="fragments/tanzai/statblock.ui"/>
   <ui template-class="BackstoryBlock" filename="fragments/backstoryblock.ui"/>
+  <ui template-class="TanzaiInventoryBlock" filename="fragments/tanzai/inventory.ui"/>
 </cambalache-project>

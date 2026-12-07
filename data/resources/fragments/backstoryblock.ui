@@ -1,14 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk" version="4.0"/>
+  <!-- interface-name backstoryblock.ui -->
+  <requires lib="gtk" version="4.6"/>
   <template class="BackstoryBlock" parent="GtkBox">
     <property name="orientation">vertical</property>
     <child>
       <object class="GtkSeparator"/>
     </child>
     <child>
-      <object class="GtkBox"/>
+      <object class="GtkLabel">
+        <property name="halign">start</property>
+        <property name="label" translatable="yes">Backstory</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkScrolledWindow">
+        <property name="child">
+          <object class="GtkTextView" id="story"/>
+        </property>
+      </object>
     </child>
   </template>
 </interface>

@@ -1,5 +1,5 @@
 use gtk::{
-    CompositeTemplate,
+    CompositeTemplate, TextView,
     glib::{self, subclass::InitializingObject},
     subclass::prelude::*,
 };
@@ -7,7 +7,10 @@ use tracing::info;
 
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/daeserfoundry/foundry/fragments/backstoryblock.ui")]
-pub struct BackstoryBlock {}
+pub struct BackstoryBlock {
+    #[template_child]
+    pub story: TemplateChild<TextView>,
+}
 
 #[glib::object_subclass]
 impl ObjectSubclass for BackstoryBlock {

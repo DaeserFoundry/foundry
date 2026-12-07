@@ -7,7 +7,10 @@ use gtk::{
 };
 use stag::{Character, system::TTRPGSystem};
 
-use crate::fragments::{BackstoryBlock, tanzai::TanzaiStatBlock};
+use crate::fragments::{
+    BackstoryBlock,
+    tanzai::{TanzaiInventoryBlock, TanzaiStatBlock},
+};
 
 glib::wrapper! {
     pub struct CharaForm(ObjectSubclass<imp::CharaForm>)
@@ -28,6 +31,7 @@ impl CharaForm {
             TTRPGSystem::Tanzai => {
                 self.imp().fragments.append(&TanzaiStatBlock::new());
                 self.imp().fragments.append(&BackstoryBlock::new());
+                self.imp().fragments.append(&TanzaiInventoryBlock::new());
                 // TODO add extra fragments
             } // TODO more systems later
         }

@@ -1,9 +1,11 @@
 use gtk::{
     CompositeTemplate,
-    glib::{self, subclass::InitializingObject},
+    glib::{self, subclass::InitializingObject, types::StaticTypeExt},
     subclass::prelude::*,
 };
 use tracing::info;
+
+use crate::fragments::ItemLine;
 
 #[derive(CompositeTemplate, Default)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/inventory.ui")]
@@ -16,6 +18,9 @@ impl ObjectSubclass for TanzaiInventoryBlock {
     type ParentType = gtk::Box;
 
     fn class_init(klass: &mut Self::Class) {
+        ItemLine::ensure_type();
+        info!("Loaded row");
+        // template init
         klass.bind_template();
         info!("Loaded InventoryBlock template");
     }

@@ -1,6 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
+  <!-- interface-name itemline.ui -->
   <requires lib="gtk" version="4.0"/>
-  <template class="ItemLine" parent="GtkBox"/>
+  <template class="ItemLine" parent="GtkBox">
+    <child>
+      <object class="GtkSearchEntry" id="name"/>
+    </child>
+    <child>
+      <object class="GtkEntry" id="quantity">
+        <property name="input-purpose">digits</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkButton"/>
+    </child>
+  </template>
 </interface>

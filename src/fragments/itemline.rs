@@ -15,7 +15,7 @@ impl ItemLine {
 
 mod imp {
     use gtk::{
-        CompositeTemplate,
+        CompositeTemplate, Entry, SearchEntry,
         glib::{
             self,
             subclass::{InitializingObject, prelude::*},
@@ -27,8 +27,10 @@ mod imp {
     #[derive(CompositeTemplate, Default)]
     #[template(resource = "/daeserfoundry/foundry/fragments/itemline.ui")]
     pub struct ItemLine {
-        // TODO add labelling info
-        // TODO quantity button info
+        #[template_child]
+        pub name: TemplateChild<SearchEntry>,
+        #[template_child]
+        pub quantity: TemplateChild<Entry>,
     }
 
     #[glib::object_subclass]

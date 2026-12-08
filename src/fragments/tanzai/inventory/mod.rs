@@ -1,3 +1,4 @@
+mod connect;
 mod imp;
 
 use gtk::glib::{self, Object};

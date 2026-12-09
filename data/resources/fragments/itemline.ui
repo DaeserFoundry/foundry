@@ -13,7 +13,10 @@
       </object>
     </child>
     <child>
-      <object class="GtkButton"/>
+      <object class="GtkButton">
+        <property name="action-name">box.delitemline</property>
+        <property name="icon-name">edit-delete-symbolic</property>
+      </object>
     </child>
   </template>
 </interface>

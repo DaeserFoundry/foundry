@@ -1,6 +1,10 @@
+use std::cell::RefCell;
+
 use gtk::{
-    CompositeTemplate, ListView, NoSelection, SignalListItemFactory,
-    glib::{self, subclass::InitializingObject, types::StaticTypeExt},
+    CompositeTemplate, ListView, NoSelection, SignalListItemFactory, StringObject,
+    gio::ListStore,
+    glib::{self, Properties, subclass::InitializingObject, types::StaticTypeExt},
+    prelude::*,
     subclass::prelude::*,
 };
 use tracing::info;
@@ -10,8 +14,9 @@ use crate::fragments::{
     tanzai::inventory::connect::{factory_bind, factory_setup},
 };
 
-#[derive(CompositeTemplate, Default)]
+#[derive(CompositeTemplate, Properties)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/inventory.ui")]
+#[properties(wrapper_type=super::TanzaiInventoryBlock)]
 pub struct TanzaiInventoryBlock {
     #[template_child]
     pub items: TemplateChild<ListView>,
@@ -19,6 +24,8 @@ pub struct TanzaiInventoryBlock {
     pub model_it: TemplateChild<NoSelection>,
     #[template_child]
     pub facto_it: TemplateChild<SignalListItemFactory>,
+    #[property(get, set)]
+    pub inventory: RefCell<ListStore>,
 }
 
 #[glib::object_subclass]
@@ -40,14 +47,26 @@ impl ObjectSubclass for TanzaiInventoryBlock {
     }
 }
 
+#[glib::derived_properties]
 impl ObjectImpl for TanzaiInventoryBlock {
     fn constructed(&self) {
         self.facto_it.connect_setup(factory_bind);
         self.facto_it.connect_bind(factory_setup);
-        // TODO extra links
+        self.obj().set_behavior();
     }
 }
 
 impl BoxImpl for TanzaiInventoryBlock {}
 
 impl WidgetImpl for TanzaiInventoryBlock {}
+
+impl Default for TanzaiInventoryBlock {
+    fn default() -> Self {
+        Self {
+            items: TemplateChild::default(),
+            model_it: TemplateChild::default(),
+            facto_it: TemplateChild::default(),
+            inventory: RefCell::new(ListStore::new::<StringObject>()),
+        }
+    }
+}

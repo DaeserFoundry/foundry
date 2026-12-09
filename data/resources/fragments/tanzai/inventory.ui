@@ -18,6 +18,7 @@
         </child>
         <child>
           <object class="GtkButton">
+            <property name="action-name">box.additem</property>
             <property name="icon-name">list-add-symbolic</property>
           </object>
         </child>

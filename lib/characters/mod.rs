@@ -1,4 +1,4 @@
-pub mod dto;
+pub mod charadto;
 mod imp;
 
 use gtk::glib::{self, Object};

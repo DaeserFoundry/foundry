@@ -17,9 +17,10 @@ impl Character {
             // merging inventories
             val.set_quantity(val.quantity() + nb as i32);
         } else {
-            // new insertion
+            // new insertion in the inventory
             let dto = ItemInventoryDTO::from(item);
             dto.set_quantity(nb as i32);
+            self.inventory().append(&dto);
         }
     }
 

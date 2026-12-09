@@ -26,7 +26,7 @@ mod imp {
         #[property(get, set)]
         pub name: RefCell<String>,
         #[property(get, set)]
-        pub quantity: RefCell<u32>,
+        pub quantity: RefCell<i32>,
     }
 
     #[glib::object_subclass]

@@ -1,5 +1,6 @@
 pub mod charadto;
 mod imp;
+mod items;
 
 use gtk::glib::{self, Object};
 

@@ -1,4 +1,8 @@
-use gtk::glib::{self, Object};
+use adw::subclass::prelude::ObjectSubclassIsExt;
+use gtk::{
+    glib::{self, Object},
+    prelude::EditableExt,
+};
 
 glib::wrapper! {
     pub struct ItemLine(ObjectSubclass<imp::ItemLine>)
@@ -10,6 +14,16 @@ glib::wrapper! {
 impl ItemLine {
     pub fn new() -> Self {
         Object::builder().build()
+    }
+
+    /// Changes the ItemLine leftmost field text as a label
+    pub fn set_label(&self, lbl: impl ToString) {
+        self.imp().name.set_text(&lbl.to_string());
+    }
+
+    /// Changes the Itemline rightmost entry field as a quantity
+    pub fn set_quantity(&self, nb: i32) {
+        self.imp().quantity.set_text(&nb.to_string());
     }
 }
 

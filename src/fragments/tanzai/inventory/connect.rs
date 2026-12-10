@@ -1,8 +1,12 @@
 use gtk::{
     ListItem, SignalListItemFactory,
-    glib::{Object, object::Cast},
+    glib::{
+        Object,
+        object::{Cast, CastNone},
+    },
     prelude::ListItemExt,
 };
+use stag::itemsdto::ItemInventoryDTO;
 
 use crate::fragments::ItemLine;
 
@@ -19,6 +23,15 @@ pub fn factory_bind(_: &SignalListItemFactory, list_item: &Object) {
     let item = list_item
         .downcast_ref::<ListItem>()
         .expect("Should be a ListItem");
-    // TODO fetch model info
-    // TODO edot current ListItem
+    let node = item
+        .item()
+        .and_downcast::<ItemInventoryDTO>()
+        .expect("Should be an ItemInventoryDTO");
+    // edit current line
+    let row = item
+        .child()
+        .and_downcast::<ItemLine>()
+        .expect("Should be an ItemLine");
+    row.set_label(node.name());
+    row.set_quantity(node.quantity());
 }

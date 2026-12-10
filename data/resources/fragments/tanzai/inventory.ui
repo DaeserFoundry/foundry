@@ -25,13 +25,16 @@
       </object>
     </child>
     <child>
-      <object class="GtkListView" id="items">
-        <property name="factory">
-          <object class="GtkSignalListItemFactory" id="facto_it"/>
-        </property>
-        <property name="margin-start">10</property>
-        <property name="model">
-          <object class="GtkNoSelection" id="model_it"/>
+      <object class="GtkScrolledWindow">
+        <property name="child">
+          <object class="GtkListView" id="items">
+            <property name="factory">
+              <object class="GtkSignalListItemFactory" id="facto_it"/>
+            </property>
+            <property name="model">
+              <object class="GtkNoSelection" id="model_it"/>
+            </property>
+          </object>
         </property>
       </object>
     </child>

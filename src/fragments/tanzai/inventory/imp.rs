@@ -64,8 +64,8 @@ impl ObjectSubclass for TanzaiInventoryBlock {
 #[glib::derived_properties]
 impl ObjectImpl for TanzaiInventoryBlock {
     fn constructed(&self) {
-        self.facto_it.connect_setup(factory_bind);
-        self.facto_it.connect_bind(factory_setup);
+        self.facto_it.connect_setup(factory_setup);
+        self.facto_it.connect_bind(factory_bind);
         self.obj().set_behavior();
     }
 }

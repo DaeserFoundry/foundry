@@ -15,6 +15,15 @@ impl From<Item> for ItemInventoryDTO {
     }
 }
 
+impl Default for ItemInventoryDTO {
+    fn default() -> Self {
+        Object::builder()
+            .property("name", String::default())
+            .property("quantity", 0)
+            .build()
+    }
+}
+
 mod imp {
     use std::cell::RefCell;
 

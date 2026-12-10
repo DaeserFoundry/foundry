@@ -31,7 +31,13 @@ impl CharaForm {
             TTRPGSystem::Tanzai => {
                 self.imp().fragments.append(&TanzaiStatBlock::new());
                 self.imp().fragments.append(&BackstoryBlock::new());
-                self.imp().fragments.append(&TanzaiInventoryBlock::new());
+                // adding inventory fragment
+                let invblock = TanzaiInventoryBlock::new();
+                self.character()
+                    .bind_property("inventory", &invblock, "inventory")
+                    .bidirectional()
+                    .build();
+                self.imp().fragments.append(&invblock);
                 // TODO add extra fragments
             } // TODO more systems later
         }

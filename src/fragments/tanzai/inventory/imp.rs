@@ -1,17 +1,24 @@
 use std::cell::RefCell;
 
 use gtk::{
-    CompositeTemplate, ListView, NoSelection, SignalListItemFactory, StringObject,
+    CompositeTemplate, ListView, NoSelection, SignalListItemFactory,
     gio::ListStore,
     glib::{self, Properties, subclass::InitializingObject, types::StaticTypeExt},
     prelude::*,
     subclass::prelude::*,
 };
+use stag::itemsdto::ItemInventoryDTO;
 use tracing::info;
 
-use crate::fragments::{
-    ItemLine,
-    tanzai::inventory::connect::{factory_bind, factory_setup},
+use crate::{
+    fragments::{
+        ItemLine,
+        tanzai::inventory::{
+            additem::CharaFormAddItemAct,
+            connect::{factory_bind, factory_setup},
+        },
+    },
+    utils::FoundryAction,
 };
 
 #[derive(CompositeTemplate, Properties)]
@@ -24,8 +31,11 @@ pub struct TanzaiInventoryBlock {
     pub model_it: TemplateChild<NoSelection>,
     #[template_child]
     pub facto_it: TemplateChild<SignalListItemFactory>,
+    // list properties
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
+    #[property(get, set)]
+    pub tmp_inv: RefCell<ListStore>,
 }
 
 #[glib::object_subclass]
@@ -40,6 +50,10 @@ impl ObjectSubclass for TanzaiInventoryBlock {
         // template init
         klass.bind_template();
         info!("Loaded InventoryBlock template");
+        // load action
+        klass.install_action(CharaFormAddItemAct.name(), None, |caller, txt, var| {
+            CharaFormAddItemAct.handle(caller, txt, var);
+        });
     }
 
     fn instance_init(obj: &InitializingObject<Self>) {
@@ -66,7 +80,8 @@ impl Default for TanzaiInventoryBlock {
             items: TemplateChild::default(),
             model_it: TemplateChild::default(),
             facto_it: TemplateChild::default(),
-            inventory: RefCell::new(ListStore::new::<StringObject>()),
+            inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
+            tmp_inv: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
         }
     }
 }

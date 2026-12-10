@@ -1,8 +1,13 @@
+mod additem;
 mod connect;
 mod imp;
 
 use adw::subclass::prelude::ObjectSubclassIsExt;
-use gtk::glib::{self, Object};
+use gtk::{
+    gio::prelude::ListModelExtManual,
+    glib::{self, Object},
+};
+use stag::itemsdto::ItemInventoryDTO;
 
 glib::wrapper! {
     pub struct TanzaiInventoryBlock(ObjectSubclass<imp::TanzaiInventoryBlock>)
@@ -19,7 +24,18 @@ impl TanzaiInventoryBlock {
     /// Loads extra behavior info to ensure correct ListStore
     fn set_behavior(&self) {
         self.connect_inventory_notify(|inv| {
-            inv.imp().model_it.set_model(Some(&inv.inventory()));
+            // merge both lists information
+            for inv_item in inv.inventory().iter::<ItemInventoryDTO>() {
+                let item = inv_item.expect("Should be an ItemInventoryDTO");
+                match inv.tmp_inv().iter::<ItemInventoryDTO>().find(|i| match i {
+                    Ok(val) => val.name() == item.name(),
+                    _ => false,
+                }) {
+                    Some(Ok(v)) => v.set_quantity(v.quantity() + item.quantity()),
+                    _ => inv.tmp_inv().append(&item),
+                }
+            }
+            inv.imp().model_it.set_model(Some(&inv.tmp_inv()));
         });
     }
 }

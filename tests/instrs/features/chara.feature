@@ -17,3 +17,10 @@ Feature: Character creation logic
             |misc    |fork |2 |
             |weapon  |knife|3 |
             |armor   |apron|4 |
+
+    Scenario Outline: Characters belong to a TTRPG system
+        Given the campaign is using the <system> system
+        And the character is in that campaign
+
+        Examples:
+            |system|

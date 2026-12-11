@@ -5,7 +5,10 @@ use gtk::{
     glib::{self, Properties, prelude::*, subclass::prelude::*},
 };
 
-use crate::itemsdto::ItemInventoryDTO;
+use crate::{
+    itemsdto::ItemInventoryDTO,
+    stats::{StatLogic, tanzai::TanzaiStatLogic},
+};
 
 #[derive(Debug, Properties)]
 #[properties(wrapper_type=super::Character)]
@@ -15,6 +18,8 @@ pub struct Character {
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
     // TODO system-specific fields
+    #[property(get, set)]
+    pub stats: RefCell<StatLogic>,
 }
 
 #[glib::object_subclass]
@@ -32,6 +37,7 @@ impl Default for Character {
             name: OnceCell::new(),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
             // TODO system-specific fields
+            stats: RefCell::new(TanzaiStatLogic::default()),
         }
     }
 }

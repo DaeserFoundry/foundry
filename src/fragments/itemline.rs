@@ -56,6 +56,11 @@ mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
             info!("Loaded ItemLine template");
+            // load closing action
+            klass.install_action("box.delitemline", None, |line, _, _| {
+                // TODO find out how to delete this widget
+            });
+            info!("Loaded closing action");
         }
 
         fn instance_init(obj: &InitializingObject<Self>) {

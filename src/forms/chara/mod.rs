@@ -30,7 +30,9 @@ impl CharaForm {
         match self.system() {
             TTRPGSystem::Tanzai => {
                 self.imp().fragments.append(&TanzaiStatBlock::new());
-                self.imp().fragments.append(&BackstoryBlock::new());
+                // adding backstory fragment
+                let backstory = BackstoryBlock::new();
+                self.imp().fragments.append(&backstory);
                 // adding inventory fragment
                 let invblock = TanzaiInventoryBlock::new();
                 self.character()

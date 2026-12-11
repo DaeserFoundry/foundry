@@ -1,6 +1,7 @@
 pub mod charadto;
 mod imp;
 mod items;
+pub mod stats;
 
 use gtk::glib::{self, Object};
 

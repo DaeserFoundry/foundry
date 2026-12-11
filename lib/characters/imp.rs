@@ -14,6 +14,7 @@ pub struct Character {
     pub name: OnceCell<String>,
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
+    // TODO system-specific fields
 }
 
 #[glib::object_subclass]
@@ -30,6 +31,7 @@ impl Default for Character {
         Self {
             name: OnceCell::new(),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
+            // TODO system-specific fields
         }
     }
 }

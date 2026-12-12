@@ -17,7 +17,7 @@ pub struct Character {
     pub name: OnceCell<String>,
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
-    // TODO system-specific fields
+    // system-specific fields
     #[property(get, set)]
     pub stats: RefCell<StatLogic>,
 }
@@ -36,8 +36,8 @@ impl Default for Character {
         Self {
             name: OnceCell::new(),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
-            // TODO system-specific fields
-            stats: RefCell::new(TanzaiStatLogic::default()),
+            // system-specific fields
+            stats: RefCell::new(TanzaiStatLogic::default().upcast()),
         }
     }
 }

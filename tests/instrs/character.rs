@@ -1,6 +1,6 @@
 use cucumber::{given, then, when};
 use gtk::gio::prelude::ListModelExtManual;
-use stag::{Character, itemsdto::ItemInventoryDTO};
+use stag::{Character, itemsdto::ItemInventoryDTO, stats::StatLogicExt};
 
 use crate::FoundryWorld;
 
@@ -9,14 +9,19 @@ fn mk_character(world: &mut FoundryWorld, name: String) {
     world.character = Character::new(name);
 }
 
-#[then(expr = "the character is named \"{word}\"")]
-fn check_name(world: &mut FoundryWorld, name: String) {
-    assert_eq!(world.character.name(), name);
-}
-
 #[when(expr = "{int} of this item are given to the character")]
 fn give_item(world: &mut FoundryWorld, nb: usize) {
     world.character.add_item(world.item.clone(), nb);
+}
+
+#[when("we access the character's stats")]
+fn get_stats(world: &mut FoundryWorld) {
+    world.stats = world.character.stats().stats();
+}
+
+#[then(expr = "the character is named \"{word}\"")]
+fn check_name(world: &mut FoundryWorld, name: String) {
+    assert_eq!(world.character.name(), name);
 }
 
 #[then(expr = "it has {int} items in inventory")]

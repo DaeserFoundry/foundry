@@ -14,15 +14,24 @@ impl Default for TanzaiStatLogic {
 }
 
 mod imp {
-    use gtk::{glib, subclass::prelude::*};
+    use std::collections::HashMap;
+
+    use gtk::{
+        glib::{self, Properties},
+        subclass::prelude::*,
+    };
 
     use crate::{
         FoundryResult,
         stats::{StatLogic, StatLogicImpl},
     };
 
-    #[derive(Debug, Default)]
-    pub struct TanzaiStatLogic {}
+    #[derive(Debug, Default, Properties)]
+    #[properties(wrapper_type=super::TanzaiStatLogic)]
+    pub struct TanzaiStatLogic {
+        // TODO stats values
+        // TODO specs values
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for TanzaiStatLogic {
@@ -31,10 +40,15 @@ mod imp {
         type ParentType = StatLogic;
     }
 
+    #[glib::derived_properties]
     impl ObjectImpl for TanzaiStatLogic {}
 
     impl StatLogicImpl for TanzaiStatLogic {
-        fn table(&self) -> Vec<(String, i32)> {
+        fn stats(&self) -> HashMap<String, i32> {
+            todo!()
+        }
+
+        fn specs(&self) -> HashMap<String, i32> {
             todo!()
         }
 

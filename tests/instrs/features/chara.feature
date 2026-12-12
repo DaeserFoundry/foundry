@@ -21,6 +21,9 @@ Feature: Character creation logic
     Scenario Outline: Characters belong to a TTRPG system
         Given the campaign is using the <system> system
         And the character is in that campaign
+        When we access the character's stats
+        Then it lists all the stats for the <system> system
 
         Examples:
             |system|
+            |Tanzai|

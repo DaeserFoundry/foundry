@@ -1,9 +1,11 @@
 pub mod tanzai;
 
+use std::collections::HashMap;
+
 use gtk::{
     glib::{
         self,
-        object::{Cast, IsA},
+        object::{Cast, IsA, ObjectExt},
     },
     subclass::prelude::*,
 };
@@ -14,11 +16,26 @@ glib::wrapper! {
     pub struct StatLogic(ObjectSubclass<imp::StatLogic>);
 }
 
+/// Export trait to expose outward methods. Mirror of [StatLogicImpl].
+pub trait StatLogicExt: IsA<StatLogic> {
+    fn stats(&self) -> HashMap<String, i32> {
+        let this = self.upcast_ref();
+        let klass = this.class();
+        (klass.as_ref().stats)(this)
+    }
+}
+
+impl<O: IsA<StatLogic>> StatLogicExt for O {}
+
 /// Derivable trait to handle different TTRPG logics.
 pub trait StatLogicImpl: ObjectImpl + ObjectSubclass<Type: IsA<StatLogic>> {
-    /// Shows the inner table for this StatLogic.
+    /// Shows the inner stat table for this StatLogic.
     /// Some implementors may trim the table down depending of needs.
-    fn table(&self) -> Vec<(String, i32)>;
+    fn stats(&self) -> HashMap<String, i32>;
+
+    /// Shows the inner bonus table for this StatLogic.
+    /// Some implementors may trim this table depending of needs.
+    fn specs(&self) -> HashMap<String, i32>;
 
     /// Adds a point to a givn stat in that StatLogic implementor.
     /// This may fail due to one or more of the following list:
@@ -34,9 +51,13 @@ unsafe impl<T: StatLogicImpl> IsSubclassable<T> for StatLogic {
         Self::parent_class_init::<T>(class);
         let klass = class.as_mut();
         // add functer table
-        klass.table = |obj| {
+        klass.stats = |obj| {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
-            this.table()
+            this.stats()
+        };
+        klass.specs = |obj| {
+            let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
+            this.specs()
         };
         klass.add_pt = |obj| {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
@@ -46,7 +67,7 @@ unsafe impl<T: StatLogicImpl> IsSubclassable<T> for StatLogic {
 }
 
 mod imp {
-    use std::ops::Deref;
+    use std::{collections::HashMap, ops::Deref};
 
     use gtk::{
         glib::{self, Class, Object, object::ObjectClass},
@@ -58,7 +79,8 @@ mod imp {
     #[repr(C)]
     pub struct StatLogicClass {
         pub parent: ObjectClass,
-        pub table: fn(&super::StatLogic) -> Vec<(String, i32)>,
+        pub stats: fn(&super::StatLogic) -> HashMap<String, i32>,
+        pub specs: fn(&super::StatLogic) -> HashMap<String, i32>,
         pub add_pt: fn(&super::StatLogic) -> FoundryResult<()>,
     }
 
@@ -83,8 +105,9 @@ mod imp {
         type Class = StatLogicClass;
 
         fn class_init(klass: &mut Self::Class) {
-            klass.table = |_| unimplemented!("StatLogic is abstract");
+            klass.stats = |_| unimplemented!("StatLogic is abstract");
             klass.add_pt = |_| unimplemented!("StatLogic is abstract");
+            klass.specs = |_| unimplemented!("StatLogic is abstract");
         }
     }
 

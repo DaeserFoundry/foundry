@@ -16,6 +16,16 @@ fn ensure_charas(world: &mut FoundryWorld, nb: usize) {
     }
 }
 
+#[given(expr = "the campaign is using the {word} system")]
+fn ensure_system(world: &mut FoundryWorld, system: String) {
+    world.campaign.set_system(&system.into());
+}
+
+#[given("the character is in that campaign")]
+fn ensure_chara(world: &mut FoundryWorld) {
+    world.character = world.campaign.add_chara(world.character.name()).unwrap();
+}
+
 #[given(expr = "the campaign has a character named \"{word}\"")]
 #[when(expr = "we try to add a character named \"{word}\" to the campaign")]
 fn mk_character(world: &mut FoundryWorld, name: String) {

@@ -16,7 +16,7 @@ glib::wrapper! {
     pub struct StatLogic(ObjectSubclass<imp::StatLogic>);
 }
 
-/// Export trait to expose outward methods. Mirror of [StatLogicImpl].
+/// Export trait to expose outward methods. Mirror of [StatLogicImpl]'s functions.
 pub trait StatLogicExt: IsA<StatLogic> {
     fn stats(&self) -> HashMap<String, i32> {
         let this = self.upcast_ref();
@@ -25,6 +25,7 @@ pub trait StatLogicExt: IsA<StatLogic> {
     }
 }
 
+/// Extra trait to expose subclassing to external types
 impl<O: IsA<StatLogic>> StatLogicExt for O {}
 
 /// Derivable trait to handle different TTRPG logics.

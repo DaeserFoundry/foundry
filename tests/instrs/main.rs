@@ -1,5 +1,6 @@
 mod campaign;
 mod character;
+mod data;
 mod item;
 
 use std::collections::HashMap;

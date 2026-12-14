@@ -45,15 +45,15 @@ mod imp {
 
     impl StatLogicImpl for TanzaiStatLogic {
         fn stats(&self) -> HashMap<String, i32> {
-            todo!()
+            HashMap::new()
         }
 
         fn specs(&self) -> HashMap<String, i32> {
-            todo!()
+            HashMap::new()
         }
 
         fn add_pt(&self) -> FoundryResult<()> {
-            todo!()
+            todo!("Implement Tanzai logic")
         }
     }
 }

@@ -1,8 +1,8 @@
 use cucumber::{given, then, when};
 use gtk::gio::prelude::ListModelExtManual;
-use stag::{Character, itemsdto::ItemInventoryDTO, stats::StatLogicExt};
+use stag::{Character, itemsdto::ItemInventoryDTO, stats::StatLogicExt, system::TTRPGSystem};
 
-use crate::FoundryWorld;
+use crate::{FoundryWorld, data::TTRPGSSheets};
 
 #[given(expr = "a character named \"{word}\"")]
 fn mk_character(world: &mut FoundryWorld, name: String) {
@@ -36,4 +36,18 @@ fn check_inventory(world: &mut FoundryWorld, nb_items: usize) {
 fn check_has_item(world: &mut FoundryWorld, nb: usize, name: String) {
     let item = world.character.clone().get_item(name).unwrap();
     assert_eq!(item.quantity() as usize, nb);
+}
+
+#[then(expr = "it lists all the stats for the {word} system")]
+fn check_stats(world: &mut FoundryWorld, system: String) {
+    assert_ne!(world.character.stats().stats().len(), 0);
+    for line in TTRPGSSheets::from(TTRPGSystem::from(system.clone())).get() {
+        for (stat, _) in world.character.stats().stats() {
+            if stat == line.to_string() {
+                break; // found it
+            }
+            // Stat not found
+            panic!("The stat {} should be here", line);
+        }
+    }
 }

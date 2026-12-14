@@ -17,11 +17,12 @@ impl Character {
     }
 
     /// Changes the currently loaded system-specific info blocks.
-    /// This also resets any previously stored value.
+    /// This also resets any previously stored value and previously stored stats.
     pub fn set_system(&self, system: TTRPGSystem) {
-        match system {
-            TTRPGSystem::Tanzai => self.set_stats(&TanzaiStatLogic::default().upcast()),
-        }
+        self.set_stats(&match system {
+            TTRPGSystem::Tanzai => TanzaiStatLogic::default().upcast(),
+            // TODO add extra systems
+        });
     }
 }
 

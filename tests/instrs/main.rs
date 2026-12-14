@@ -3,8 +3,6 @@ mod character;
 mod data;
 mod item;
 
-use std::collections::HashMap;
-
 use cucumber::World;
 use stag::{Campaign, Character, FoundryError, Item, category::ItemCategory};
 
@@ -15,7 +13,6 @@ pub struct FoundryWorld {
     item: Item,
     // utilities
     error: Option<FoundryError>,
-    stats: HashMap<String, i32>,
 }
 
 impl Default for FoundryWorld {
@@ -25,7 +22,6 @@ impl Default for FoundryWorld {
             character: Character::new("default"),
             item: Item::new("default", ItemCategory::default()),
             error: None,
-            stats: HashMap::new(),
         }
     }
 }

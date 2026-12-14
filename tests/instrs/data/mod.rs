@@ -14,9 +14,17 @@ impl From<TTRPGSystem> for TTRPGSSheets {
 }
 
 impl TTRPGSSheets {
-    pub fn get(&self) -> Vec<&str> {
+    pub fn stats(&self) -> Vec<&str> {
         match self {
             Self::Tanzai => include_str!("./tanzai/stats.txt"),
+        }
+        .split("\n")
+        .collect()
+    }
+
+    pub fn specs(&self) -> Vec<&str> {
+        match self {
+            Self::Tanzai => include_str!("./tanzai/specs.txt"),
         }
         .split("\n")
         .collect()

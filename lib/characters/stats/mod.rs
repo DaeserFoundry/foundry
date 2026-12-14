@@ -23,6 +23,12 @@ pub trait StatLogicExt: IsA<StatLogic> {
         let klass = this.class();
         (klass.as_ref().stats)(this)
     }
+
+    fn specs(&self) -> HashMap<String, i32> {
+        let this = self.upcast_ref();
+        let klass = this.class();
+        (klass.as_ref().specs)(this)
+    }
 }
 
 /// Extra trait to expose subclassing to external types
@@ -43,7 +49,7 @@ pub trait StatLogicImpl: ObjectImpl + ObjectSubclass<Type: IsA<StatLogic>> {
     /// - the stat doesn't exist
     /// - the stat can't be augmented numerically
     /// - the stat can't be augmented due to rules reason
-    fn add_pt(&self) -> FoundryResult<()>;
+    fn add_pt(&self, stat: impl ToString, pts: i32) -> FoundryResult<()>;
 }
 
 // ensuring function dispatch in GLib table
@@ -60,9 +66,9 @@ unsafe impl<T: StatLogicImpl> IsSubclassable<T> for StatLogic {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
             this.specs()
         };
-        klass.add_pt = |obj| {
+        klass.add_pt = |obj, stat, pts| {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
-            this.add_pt()
+            this.add_pt(stat, pts)
         };
     }
 }
@@ -82,7 +88,7 @@ mod imp {
         pub parent: ObjectClass,
         pub stats: fn(&super::StatLogic) -> HashMap<String, i32>,
         pub specs: fn(&super::StatLogic) -> HashMap<String, i32>,
-        pub add_pt: fn(&super::StatLogic) -> FoundryResult<()>,
+        pub add_pt: fn(&super::StatLogic, String, i32) -> FoundryResult<()>,
     }
 
     unsafe impl ClassStruct for StatLogicClass {
@@ -107,7 +113,7 @@ mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             klass.stats = |_| unimplemented!("StatLogic is abstract");
-            klass.add_pt = |_| unimplemented!("StatLogic is abstract");
+            klass.add_pt = |_, _, _| unimplemented!("StatLogic is abstract");
             klass.specs = |_| unimplemented!("StatLogic is abstract");
         }
     }

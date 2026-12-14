@@ -14,11 +14,6 @@ fn give_item(world: &mut FoundryWorld, nb: usize) {
     world.character.add_item(world.item.clone(), nb);
 }
 
-#[when("we access the character's stats")]
-fn get_stats(world: &mut FoundryWorld) {
-    world.stats = world.character.stats().stats();
-}
-
 #[then(expr = "the character is named \"{word}\"")]
 fn check_name(world: &mut FoundryWorld, name: String) {
     assert_eq!(world.character.name(), name);
@@ -41,13 +36,43 @@ fn check_has_item(world: &mut FoundryWorld, nb: usize, name: String) {
 #[then(expr = "it lists all the stats for the {word} system")]
 fn check_stats(world: &mut FoundryWorld, system: String) {
     assert_ne!(world.character.stats().stats().len(), 0);
-    for line in TTRPGSSheets::from(TTRPGSystem::from(system.clone())).get() {
-        for (stat, _) in world.character.stats().stats() {
-            if stat == line.to_string() {
-                break; // found it
-            }
-            // Stat not found
-            panic!("The stat {} should be here", line);
+    for line in TTRPGSSheets::from(TTRPGSystem::from(system.clone())).stats() {
+        if line.len() == 0 {
+            break; // no use continuing
         }
+        // actual statline parsing
+        assert!(
+            world
+                .character
+                .stats()
+                .stats()
+                .iter()
+                .find(|(stat, _)| **stat == line.to_string())
+                .is_some(),
+            "Stat {} should be here",
+            line
+        );
+    }
+}
+
+#[then(expr = "it lists all the specialisations for the {word} system")]
+fn check_specs(world: &mut FoundryWorld, system: String) {
+    assert_ne!(world.character.stats().specs().len(), 0);
+    for line in TTRPGSSheets::from(TTRPGSystem::from(system.clone())).specs() {
+        if line.len() == 0 {
+            break; // no use continuing
+        }
+        // actual spec parsing
+        assert!(
+            world
+                .character
+                .stats()
+                .specs()
+                .iter()
+                .find(|(spec, _)| **spec == line.to_string())
+                .is_some(),
+            "Spec {} should be here",
+            line
+        );
     }
 }

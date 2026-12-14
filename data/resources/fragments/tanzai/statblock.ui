@@ -30,8 +30,13 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="strength">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="strength">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -44,8 +49,13 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="dex">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="dex">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -58,8 +68,13 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="social">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="social">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -72,8 +87,13 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="knowledge">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="know">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -86,8 +106,12 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="mana">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="mana">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -100,8 +124,13 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="corrosion">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="corroson">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -114,7 +143,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="constitution"/>
+                      <object class="GtkSpinButton" id="consti">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
                     </child>
                   </object>
                 </child>
@@ -142,8 +178,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="arcana_proc">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="arcana">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -156,8 +198,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="network">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="network">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -170,8 +218,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="lwps">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="lghtwps">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -200,8 +254,12 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="ac">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="ac">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>
@@ -214,8 +272,12 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkEntry" id="mgc">
-                        <property name="input-purpose">digits</property>
+                      <object class="GtkSpinButton" id="mc">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
                       </object>
                     </child>
                   </object>

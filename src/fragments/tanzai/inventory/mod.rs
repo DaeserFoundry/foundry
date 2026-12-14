@@ -19,6 +19,5 @@ impl TanzaiInventoryBlock {
     /// Loads extra behavior info to ensure correct ListStore
     fn set_behavior(&self) {
         self.imp().model_it.set_model(Some(&self.tmp_inv()));
-        // TODO find out how to handle duplicates
     }
 }

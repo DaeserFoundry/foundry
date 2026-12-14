@@ -1,40 +1,46 @@
+use std::cell::RefCell;
+
 use gtk::{
-    CompositeTemplate, Entry,
-    glib::{self, subclass::InitializingObject},
+    CompositeTemplate, SpinButton,
+    glib::{self, Properties, subclass::InitializingObject},
+    prelude::*,
     subclass::prelude::*,
 };
 use tracing::info;
 
-#[derive(CompositeTemplate, Default)]
+#[derive(CompositeTemplate, Default, Properties)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/statblock.ui")]
+#[properties(wrapper_type=super::TanzaiStatBlock)]
 pub struct TanzaiStatBlock {
-    // stats widgets
     #[template_child]
-    pub strength: TemplateChild<Entry>,
+    pub strength: TemplateChild<SpinButton>,
     #[template_child]
-    pub dex: TemplateChild<Entry>,
+    pub dex: TemplateChild<SpinButton>,
     #[template_child]
-    pub social: TemplateChild<Entry>,
+    pub social: TemplateChild<SpinButton>,
     #[template_child]
-    pub knowledge: TemplateChild<Entry>,
+    pub know: TemplateChild<SpinButton>,
     #[template_child]
-    pub mana: TemplateChild<Entry>,
+    pub mana: TemplateChild<SpinButton>,
     #[template_child]
-    pub corrosion: TemplateChild<Entry>,
+    pub corrosion: TemplateChild<SpinButton>,
     #[template_child]
-    pub constitution: TemplateChild<Entry>,
+    pub consti: TemplateChild<SpinButton>,
     // proficiencies
     #[template_child]
-    pub arcana_proc: TemplateChild<Entry>,
+    pub arcana: TemplateChild<SpinButton>,
     #[template_child]
-    pub network: TemplateChild<Entry>,
+    pub network: TemplateChild<SpinButton>,
     #[template_child]
-    pub lwps: TemplateChild<Entry>,
+    pub lghtwps: TemplateChild<SpinButton>,
     // protections
     #[template_child]
-    pub ac: TemplateChild<Entry>,
+    pub ac: TemplateChild<SpinButton>,
     #[template_child]
-    pub mgc: TemplateChild<Entry>,
+    pub mc: TemplateChild<SpinButton>,
+    // utilities
+    #[property(get, set)]
+    pub stats: RefCell<String>,
 }
 
 #[glib::object_subclass]
@@ -53,10 +59,13 @@ impl ObjectSubclass for TanzaiStatBlock {
     }
 }
 
+#[glib::derived_properties]
 impl ObjectImpl for TanzaiStatBlock {
     fn constructed(&self) {
         self.parent_constructed();
-        // TODO add extra registration
+        self.obj().set_adjustments();
+        // tweak template fields with stat block info
+        self.obj().connect_stats_notify(|_stats| {});
     }
 }
 

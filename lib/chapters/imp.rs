@@ -5,7 +5,7 @@ use gtk::{
     glib::{self, Properties, prelude::*, subclass::prelude::*},
 };
 
-use crate::dto::CharaToChapterDTO;
+use crate::charadto::CharaToChapterDTO;
 
 #[derive(Debug, Properties)]
 #[properties(wrapper_type=super::Chapter)]

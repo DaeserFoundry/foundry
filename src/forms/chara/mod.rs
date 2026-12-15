@@ -1,6 +1,16 @@
 mod imp;
 
-use gtk::glib::{self, Object};
+use adw::subclass::prelude::ObjectSubclassIsExt;
+use gtk::{
+    glib::{self, Object, object::ObjectExt},
+    prelude::BoxExt,
+};
+use stag::{Character, system::TTRPGSystem};
+
+use crate::fragments::{
+    BackstoryBlock,
+    tanzai::{TanzaiInventoryBlock, TanzaiStatBlock},
+};
 
 glib::wrapper! {
     pub struct CharaForm(ObjectSubclass<imp::CharaForm>)
@@ -10,7 +20,44 @@ glib::wrapper! {
 }
 
 impl CharaForm {
-    pub fn new() -> Self {
-        Object::builder().build() // TODO check how to bind these
+    /// Custom constructor to keep character infomation in the form
+    pub fn new(chara: &Character) -> Self {
+        Object::builder().property("character", chara).build()
+    }
+
+    /// Define what fragments to add to the current form
+    fn resolve_fragments(&self) {
+        match self.system() {
+            TTRPGSystem::Tanzai => {
+                // stats block
+                let statblock = TanzaiStatBlock::new();
+                self.character()
+                    .bind_property("stats", &statblock, "stats")
+                    .bidirectional()
+                    .build();
+                self.imp().fragments.append(&statblock);
+                // adding backstory fragment
+                let backstory = BackstoryBlock::new();
+                self.imp().fragments.append(&backstory);
+                // adding inventory fragment
+                let invblock = TanzaiInventoryBlock::new();
+                self.character()
+                    .bind_property("inventory", &invblock, "inventory")
+                    .bidirectional()
+                    .build();
+                self.imp().fragments.append(&invblock);
+            } // TODO more systems later
+        }
+    }
+
+    /// Loads all relevant binds for the inner objects
+    fn set_binds(&self) {
+        // bind name_entry text value
+        self.imp()
+            .name_entry
+            .bind_property("text", &self.character(), "name")
+            .bidirectional()
+            .build();
+        // TODO extra binds
     }
 }

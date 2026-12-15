@@ -1,11 +1,16 @@
 mod campaign;
+mod character;
+mod data;
+mod item;
 
 use cucumber::World;
-use stag::{Campaign, FoundryError};
+use stag::{Campaign, Character, FoundryError, Item, category::ItemCategory};
 
 #[derive(Debug, World)]
 pub struct FoundryWorld {
     campaign: Campaign,
+    character: Character,
+    item: Item,
     // utilities
     error: Option<FoundryError>,
 }
@@ -13,7 +18,9 @@ pub struct FoundryWorld {
 impl Default for FoundryWorld {
     fn default() -> Self {
         Self {
-            campaign: Campaign::new("default"),
+            campaign: Campaign::new("default", None),
+            character: Character::new("default"),
+            item: Item::new("default", ItemCategory::default()),
             error: None,
         }
     }

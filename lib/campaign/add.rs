@@ -2,7 +2,7 @@ use gtk::gio::prelude::ListModelExtManual;
 
 use crate::{
     Campaign, Chapter, Character, FoundryError, FoundryResult, Item, category::ItemCategory,
-    dto::CharaToChapterDTO,
+    charadto::CharaToChapterDTO,
 };
 
 impl Campaign {

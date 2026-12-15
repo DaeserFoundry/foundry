@@ -6,7 +6,7 @@ use crate::FoundryWorld;
 
 #[given(expr = "a campaign named \"{word}\"")]
 fn mk_campaign(world: &mut FoundryWorld, name: String) {
-    world.campaign = Campaign::new(name);
+    world.campaign = Campaign::new(name, None);
 }
 
 #[given(expr = "the campaign has {int} characters")]
@@ -14,6 +14,16 @@ fn ensure_charas(world: &mut FoundryWorld, nb: usize) {
     for i in 0..nb {
         let _ = world.campaign.add_chara(format!("chara_{}", i));
     }
+}
+
+#[given(expr = "the campaign is using the {word} system")]
+fn ensure_system(world: &mut FoundryWorld, system: String) {
+    world.campaign.set_system(&system.into());
+}
+
+#[given("the character is in that campaign")]
+fn ensure_chara(world: &mut FoundryWorld) {
+    world.character = world.campaign.add_chara(world.character.name()).unwrap();
 }
 
 #[given(expr = "the campaign has a character named \"{word}\"")]

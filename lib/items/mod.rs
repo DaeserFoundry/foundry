@@ -1,4 +1,5 @@
 pub mod category;
+pub mod itemsdto;
 mod imp;
 
 use gtk::glib::{self, Object};

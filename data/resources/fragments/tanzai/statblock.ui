@@ -1,0 +1,292 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
+<interface>
+  <!-- interface-name tanzaistatblock.ui -->
+  <requires lib="gtk" version="4.20"/>
+  <template class="TanzaiStatBlock" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <child>
+      <object class="GtkSeparator"/>
+    </child>
+    <child>
+      <object class="GtkBox">
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Stats</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="margin-start">10</property>
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Strength</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="strength">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Dexterity</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="dex">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Social</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="social">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Knowledge</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="know">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Mana</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="mana">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Corrosion</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="corrosion">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Constitution</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="consti">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">100.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Proficiencies</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="margin-start">10</property>
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Arcana</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="arcana">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Network</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="network">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Light Weapons</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="lghtwps">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">-5.0</property>
+                            <property name="step-increment">1.0</property>
+                            <property name="upper">5.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Protections</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="margin-start">10</property>
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Armor Class</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="ac">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Magic Protection</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="mc">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">1.0</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

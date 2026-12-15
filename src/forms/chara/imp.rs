@@ -1,14 +1,40 @@
+use std::cell::RefCell;
+
+use adw::ToggleGroup;
 use gtk::{
-    CompositeTemplate,
+    Box, CompositeTemplate, DropDown, Entry,
     glib::{self, Properties, subclass::InitializingObject},
+    prelude::*,
     subclass::prelude::*,
 };
+use stag::{Character, system::TTRPGSystem};
 use tracing::info;
+
+use crate::fragments::{
+    BackstoryBlock,
+    tanzai::{TanzaiInventoryBlock, TanzaiStatBlock},
+};
 
 #[derive(CompositeTemplate, Default, Properties)]
 #[properties(wrapper_type=super::CharaForm)]
 #[template(resource = "/daeserfoundry/foundry/forms/charaform.ui")]
-pub struct CharaForm {}
+pub struct CharaForm {
+    #[template_child]
+    pub name_entry: TemplateChild<Entry>,
+    #[template_child]
+    pub fragments: TemplateChild<Box>,
+    #[template_child]
+    pub rolistname: TemplateChild<Entry>,
+    #[template_child]
+    pub characlass: TemplateChild<DropDown>,
+    #[template_child]
+    pub charastatus: TemplateChild<ToggleGroup>,
+    // utility properties
+    #[property(get, set)]
+    pub character: RefCell<Character>,
+    #[property(get, set, builder(TTRPGSystem::default()))]
+    pub system: RefCell<TTRPGSystem>,
+}
 
 #[glib::object_subclass]
 impl ObjectSubclass for CharaForm {
@@ -17,10 +43,15 @@ impl ObjectSubclass for CharaForm {
     type ParentType = gtk::Box;
 
     fn class_init(klass: &mut Self::Class) {
+        TanzaiStatBlock::ensure_type();
+        TanzaiInventoryBlock::ensure_type();
+        info!("Loaded all Tanzai-specific fragments");
+        // generic fragments
+        BackstoryBlock::ensure_type();
+        info!("Loaded generic template fragments");
+        // core templating
         klass.bind_template();
         info!("Loaded CharaForm template");
-        // TODO load actions
-        // TODO load extra dialogs
     }
 
     fn instance_init(obj: &InitializingObject<Self>) {
@@ -33,6 +64,9 @@ impl ObjectImpl for CharaForm {
     fn constructed(&self) {
         // super() call
         self.parent_constructed();
+        // load extra info
+        self.obj().resolve_fragments();
+        self.obj().set_binds();
     }
 }
 

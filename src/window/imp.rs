@@ -11,6 +11,7 @@ use tracing::info;
 use crate::{
     dialogs::{MkCampaignDialog, MkEntryDialog},
     forms::CharaForm,
+    fragments::DocRow,
     window::{actions::mk_actions, dialogs::*, project::Project},
 };
 
@@ -62,6 +63,9 @@ impl ObjectSubclass for FoundryWindow {
         // loading form templates
         CharaForm::ensure_type();
         info!("Ensured forms are available");
+        // loading fragments
+        DocRow::ensure_type();
+        info!("Fragments are available");
         // loading dialog templates
         MkCampaignDialog::ensure_type();
         MkEntryDialog::ensure_type();

@@ -1,6 +1,6 @@
 use gtk::gio::prelude::ListModelExtManual;
 
-use crate::{Chapter, dto::CharaToChapterDTO};
+use crate::{Chapter, charadto::CharaToChapterDTO};
 
 impl Chapter {
     pub fn add_character(&self, chara: CharaToChapterDTO) {

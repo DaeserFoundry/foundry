@@ -1,13 +1,25 @@
-use std::cell::OnceCell;
+use std::cell::{OnceCell, RefCell};
 
-use gtk::glib::{self, Properties, prelude::*, subclass::prelude::*};
+use gtk::{
+    gio::ListStore,
+    glib::{self, Properties, prelude::*, subclass::prelude::*},
+};
 
-#[derive(Debug, Default, Properties)]
+use crate::{
+    itemsdto::ItemInventoryDTO,
+    stats::{StatLogic, tanzai::TanzaiStatLogic},
+};
+
+#[derive(Debug, Properties)]
 #[properties(wrapper_type=super::Character)]
 pub struct Character {
-    // TODO add identifier
     #[property(get, set)]
     pub name: OnceCell<String>,
+    #[property(get, set)]
+    pub inventory: RefCell<ListStore>,
+    // system-specific fields
+    #[property(get, set)]
+    pub stats: RefCell<StatLogic>,
 }
 
 #[glib::object_subclass]
@@ -18,3 +30,14 @@ impl ObjectSubclass for Character {
 
 #[glib::derived_properties]
 impl ObjectImpl for Character {}
+
+impl Default for Character {
+    fn default() -> Self {
+        Self {
+            name: OnceCell::new(),
+            inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
+            // system-specific fields
+            stats: RefCell::new(TanzaiStatLogic::default().upcast()),
+        }
+    }
+}

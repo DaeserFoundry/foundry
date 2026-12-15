@@ -52,8 +52,6 @@ impl ObjectSubclass for CharaForm {
         // core templating
         klass.bind_template();
         info!("Loaded CharaForm template");
-        // TODO load actions
-        // TODO load extra dialogs
     }
 
     fn instance_init(obj: &InitializingObject<Self>) {

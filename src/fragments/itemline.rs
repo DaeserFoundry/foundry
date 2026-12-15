@@ -59,6 +59,7 @@ mod imp {
             // load closing action
             klass.install_action("box.delitemline", None, |line, _, _| {
                 // TODO find out how to delete this widget
+                // TODO ensure data is passed up
             });
             info!("Loaded closing action");
         }

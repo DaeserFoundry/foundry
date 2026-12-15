@@ -46,7 +46,6 @@ impl CharaForm {
                     .bidirectional()
                     .build();
                 self.imp().fragments.append(&invblock);
-                // TODO add extra fragments
             } // TODO more systems later
         }
     }

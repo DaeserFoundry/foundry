@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use gtk::{
     glib::{
-        self,
+        self, Object,
         object::{Cast, IsA, ObjectExt},
     },
     subclass::prelude::*,
@@ -14,6 +14,12 @@ use crate::FoundryResult;
 
 glib::wrapper! {
     pub struct StatLogic(ObjectSubclass<imp::StatLogic>);
+}
+
+impl Default for StatLogic {
+    fn default() -> Self {
+        Object::builder().build()
+    }
 }
 
 /// Export trait to expose outward methods. Mirror of [StatLogicImpl]'s functions.
@@ -29,6 +35,12 @@ pub trait StatLogicExt: IsA<StatLogic> {
         let klass = this.class();
         (klass.as_ref().specs)(this)
     }
+
+    fn get_stat(&self, stat: impl ToString) -> i32 {
+        let this = self.upcast_ref();
+        let klass = this.class();
+        (klass.as_ref().get_stat)(this, stat.to_string())
+    }
 }
 
 /// Extra trait to expose subclassing to external types
@@ -43,6 +55,15 @@ pub trait StatLogicImpl: ObjectImpl + ObjectSubclass<Type: IsA<StatLogic>> {
     /// Shows the inner bonus table for this StatLogic.
     /// Some implementors may trim this table depending of needs.
     fn specs(&self) -> HashMap<String, i32>;
+
+    /// Fetches the value for a given stat in this system's logic.
+    /// If the value can't be found, it should assume it to be 0.
+    fn get_stat(&self, stat: impl ToString) -> i32 {
+        match self.stats().get(&stat.to_string()) {
+            Some(val) => *val,
+            None => 0,
+        }
+    }
 
     /// Adds a point to a givn stat in that StatLogic implementor.
     /// This may fail due to one or more of the following list:
@@ -66,6 +87,10 @@ unsafe impl<T: StatLogicImpl> IsSubclassable<T> for StatLogic {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
             this.specs()
         };
+        klass.get_stat = |obj, name| {
+            let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
+            this.get_stat(name)
+        };
         klass.add_pt = |obj, stat, pts| {
             let this = unsafe { obj.unsafe_cast_ref::<T::Type>().imp() };
             this.add_pt(stat, pts)
@@ -88,6 +113,7 @@ mod imp {
         pub parent: ObjectClass,
         pub stats: fn(&super::StatLogic) -> HashMap<String, i32>,
         pub specs: fn(&super::StatLogic) -> HashMap<String, i32>,
+        pub get_stat: fn(&super::StatLogic, String) -> i32,
         pub add_pt: fn(&super::StatLogic, String, i32) -> FoundryResult<()>,
     }
 
@@ -114,6 +140,7 @@ mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.stats = |_| unimplemented!("StatLogic is abstract");
             klass.add_pt = |_, _, _| unimplemented!("StatLogic is abstract");
+            klass.get_stat = |_, _| unimplemented!("StatLogic is abstract");
             klass.specs = |_| unimplemented!("StatLogic is abstract");
         }
     }

@@ -124,7 +124,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSpinButton" id="corroson">
+                      <object class="GtkSpinButton" id="corrosion">
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="step-increment">1.0</property>

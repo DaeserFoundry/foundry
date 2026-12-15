@@ -29,7 +29,13 @@ impl CharaForm {
     fn resolve_fragments(&self) {
         match self.system() {
             TTRPGSystem::Tanzai => {
-                self.imp().fragments.append(&TanzaiStatBlock::new());
+                // stats block
+                let statblock = TanzaiStatBlock::new();
+                self.character()
+                    .bind_property("stats", &statblock, "stats")
+                    .bidirectional()
+                    .build();
+                self.imp().fragments.append(&statblock);
                 // adding backstory fragment
                 let backstory = BackstoryBlock::new();
                 self.imp().fragments.append(&backstory);

@@ -1,4 +1,5 @@
 use gtk::glib::{self, Object};
+use serde::{Deserialize, Serialize};
 
 use crate::Item;
 
@@ -21,6 +22,22 @@ impl Default for ItemInventoryDTO {
             .property("name", String::default())
             .property("quantity", 0)
             .build()
+    }
+}
+
+/// A Serializable DTO for our DTO, because DTOCeption is always a good thing.
+#[derive(Deserialize, Serialize)]
+pub struct InventoryDTODTO {
+    pub name: String,
+    pub quantity: i32,
+}
+
+impl From<&ItemInventoryDTO> for InventoryDTODTO {
+    fn from(value: &ItemInventoryDTO) -> Self {
+        Self {
+            name: value.name(),
+            quantity: value.quantity(),
+        }
     }
 }
 

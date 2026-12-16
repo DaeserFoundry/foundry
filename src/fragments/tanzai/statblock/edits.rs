@@ -2,7 +2,7 @@ use gtk::{SpinButton, glib::object::ObjectExt};
 
 /// Checks if the inserted text is or is not an integer.
 /// This is meant to prevent some joking people to mess with values.
-pub fn check_isint(btn: &SpinButton, text: &str, _: &mut i32) {
+pub fn check_isint(_: &SpinButton, _: &str, _: &mut i32) {
     // TODO check for integer
     // TODO truncate integer
 }

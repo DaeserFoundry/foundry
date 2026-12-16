@@ -7,7 +7,7 @@ use crate::window::imp::FoundryWindow;
 impl FoundryWindow {
     #[template_callback]
     fn docslist_on_notify(&self, _: &ParamSpec, selection: &SingleSelection) {
-        if let Some(item) = selection.selected_item() {
+        if let Some(_item) = selection.selected_item() {
             info!("Found a selected item in the TreeList");
             // TODO find out what to do with it
             // TODO notify the form's stack

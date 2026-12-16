@@ -2,6 +2,7 @@ use std::{fs::File, io::Write};
 
 use gtk::glib::Variant;
 use serde_json::{json, to_string};
+use stag::dto::CampaignDTO;
 use tracing::{error, info};
 
 use crate::{utils::FoundryAction, window::FoundryWindow};
@@ -33,7 +34,7 @@ impl FoundryAction<FoundryWindow> for SaveAction {
         info!("Loaded project file");
         // write project
         match file.write_all(
-            to_string(&json!(&proj.campaign()))
+            to_string(&json!(CampaignDTO::from(&proj.campaign())))
                 .unwrap_or_default()
                 .as_bytes(),
         ) {

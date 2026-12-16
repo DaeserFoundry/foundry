@@ -27,7 +27,7 @@ impl FoundryAction<FoundryWindow> for SaveAction {
         let mut file = match File::create(proj.filepath()) {
             Ok(file) => file,
             Err(why) => {
-                error!("Could not open project file: {:?}", why);
+                error!("Could not open file {}: {:?}", proj.filepath(), why);
                 return;
             }
         };
@@ -38,7 +38,7 @@ impl FoundryAction<FoundryWindow> for SaveAction {
                 .unwrap_or_default()
                 .as_bytes(),
         ) {
-            Ok(()) => info!("Saves project file"),
+            Ok(()) => info!("Saved project file"),
             Err(why) => error!("Could not save project: {:?}", why),
         }
     }

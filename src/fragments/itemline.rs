@@ -57,7 +57,7 @@ mod imp {
             klass.bind_template();
             info!("Loaded ItemLine template");
             // load closing action
-            klass.install_action("box.delitemline", None, |line, _, _| {
+            klass.install_action("box.delitemline", None, |_line, _, _| {
                 // TODO find out how to delete this widget
                 // TODO ensure data is passed up
             });

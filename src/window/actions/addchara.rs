@@ -19,7 +19,7 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
         {
             Err(why) => error!("Couldn't create character: {:?}", why),
             Ok(chara) => {
-                info!("Created character");
+                info!("Created character {}", chara.name());
                 caller.add_doc(chara.name(), EntryChoice::Character);
                 info!("Added document to doctree");
                 caller.mk_chara_form(chara);

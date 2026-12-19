@@ -58,6 +58,5 @@ impl CharaForm {
             .bind_property("text", &self.character(), "name")
             .bidirectional()
             .build();
-        // TODO extra binds
     }
 }

@@ -22,7 +22,7 @@ glib::wrapper! {
 impl CharaForm {
     /// Custom constructor to keep character infomation in the form
     pub fn new(chara: &Character) -> Self {
-        Object::builder().property("character", chara).build()
+        Object::builder().property("character", &chara).build()
     }
 
     /// Define what fragments to add to the current form

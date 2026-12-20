@@ -30,7 +30,7 @@ pub struct CharaForm {
     #[template_child]
     pub charastatus: TemplateChild<ToggleGroup>,
     // utility properties
-    #[property(get, set)]
+    #[property(get, set, construct_only)]
     pub character: RefCell<Character>,
     #[property(get, set, builder(TTRPGSystem::default()))]
     pub system: RefCell<TTRPGSystem>,

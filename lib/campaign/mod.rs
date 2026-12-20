@@ -2,7 +2,6 @@ mod add;
 pub mod dto;
 mod get;
 mod imp;
-mod put;
 pub mod system;
 
 use gtk::glib::{self, Object};

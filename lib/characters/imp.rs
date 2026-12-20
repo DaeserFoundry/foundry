@@ -1,4 +1,4 @@
-use std::cell::{OnceCell, RefCell};
+use std::cell::RefCell;
 
 use gtk::{
     gio::ListStore,
@@ -14,7 +14,7 @@ use crate::{
 #[properties(wrapper_type=super::Character)]
 pub struct Character {
     #[property(get, set)]
-    pub name: OnceCell<String>,
+    pub name: RefCell<String>,
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
     // system-specific fields
@@ -34,7 +34,7 @@ impl ObjectImpl for Character {}
 impl Default for Character {
     fn default() -> Self {
         Self {
-            name: OnceCell::new(),
+            name: RefCell::new(String::default()),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
             // system-specific fields
             stats: RefCell::new(TanzaiStatLogic::default().upcast()),

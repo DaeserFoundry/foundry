@@ -1,4 +1,4 @@
-use gtk::glib::Variant;
+use gtk::glib::{Variant, object::ObjectExt};
 use tracing::{error, info};
 
 use crate::{dialogs::choice::EntryChoice, utils::FoundryAction, window::FoundryWindow};
@@ -20,7 +20,10 @@ impl FoundryAction<FoundryWindow> for AddCharaAction {
             Err(why) => error!("Couldn't create character: {:?}", why),
             Ok(chara) => {
                 info!("Created character {}", chara.name());
-                caller.add_doc(chara.name(), EntryChoice::Character);
+                let doc = caller.add_doc(chara.name(), EntryChoice::Character);
+                doc.bind_property("label", &chara, "name")
+                    .bidirectional()
+                    .build();
                 info!("Added document to doctree");
                 caller.mk_chara_form(chara);
                 info!("Loaded character form");

@@ -2,7 +2,7 @@ use gtk::{
     ListItem, SignalListItemFactory, TreeListRow,
     glib::{
         Object,
-        object::{Cast, CastNone},
+        object::{Cast, CastNone, ObjectExt},
     },
     prelude::ListItemExt,
 };
@@ -32,9 +32,13 @@ pub fn factory_bind(_: &SignalListItemFactory, list_item: &Object) {
         .item()
         .and_downcast::<DocEntry>()
         .expect("Should be a DocEntry");
-    // edit current ListItem
-    item.child()
-        .and_downcast_ref::<DocRow>()
-        .expect("There should be a DocRow")
-        .set_name(node.label());
+    let row = item
+        .child()
+        .and_downcast::<DocRow>()
+        .expect("There should be a DocRow");
+    // tweak binds
+    node.bind_property("label", &row, "name")
+        .sync_create()
+        .bidirectional()
+        .build();
 }

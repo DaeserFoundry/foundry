@@ -38,6 +38,10 @@ impl CharaForm {
                 self.imp().fragments.append(&statblock);
                 // adding backstory fragment
                 let backstory = BackstoryBlock::new();
+                self.character()
+                    .bind_property("backstory", &backstory, "story")
+                    .bidirectional()
+                    .build();
                 self.imp().fragments.append(&backstory);
                 // adding inventory fragment
                 let invblock = TanzaiInventoryBlock::new();

@@ -16,6 +16,8 @@ pub struct Character {
     #[property(get, set)]
     pub name: RefCell<String>,
     #[property(get, set)]
+    pub backstory: RefCell<String>,
+    #[property(get, set)]
     pub inventory: RefCell<ListStore>,
     // system-specific fields
     #[property(get, set)]
@@ -35,6 +37,7 @@ impl Default for Character {
     fn default() -> Self {
         Self {
             name: RefCell::new(String::default()),
+            backstory: RefCell::new(String::default()),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
             // system-specific fields
             stats: RefCell::new(TanzaiStatLogic::default().upcast()),

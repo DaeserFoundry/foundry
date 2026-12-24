@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     Character,
     itemsdto::{InventoryDTODTO, ItemInventoryDTO},
+    stats::StatLogicExt,
     stores::dump_store,
 };
 
@@ -18,11 +19,15 @@ pub struct CharaDTO {
 
 impl From<&Character> for CharaDTO {
     fn from(value: &Character) -> Self {
+        // some calculus
+        let mut stats_map = value.stats().stats();
+        stats_map.extend(value.stats().specs());
+        // build DTO value
         Self {
             name: value.name(),
             backstory: value.backstory(),
             inventory: dump_store::<ItemInventoryDTO, _>(&value.inventory()),
-            stats: HashMap::new(), // TODO stats logic conversion
+            stats: stats_map,
         }
     }
 }

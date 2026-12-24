@@ -6,7 +6,7 @@ use gtk::{
     prelude::*,
     subclass::prelude::*,
 };
-use stag::stats::{StatLogic, StatLogicExt, tanzai::TNZ_STRENGTH};
+use stag::stats::tanzai::TanzaiStatLogic;
 use tracing::info;
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -41,7 +41,7 @@ pub struct TanzaiStatBlock {
     pub mc: TemplateChild<SpinButton>,
     // utilities
     #[property(get, set)]
-    pub stats: RefCell<StatLogic>,
+    pub stats: RefCell<TanzaiStatLogic>,
 }
 
 #[glib::object_subclass]
@@ -65,13 +65,7 @@ impl ObjectImpl for TanzaiStatBlock {
     fn constructed(&self) {
         self.parent_constructed();
         self.obj().set_adjustments();
-        // tweak template fields with stat block info
-        self.obj().connect_stats_notify(|block| {
-            block
-                .imp()
-                .strength
-                .set_value(block.stats().get_stat(TNZ_STRENGTH) as f64);
-        });
+        self.obj().set_binds();
     }
 }
 

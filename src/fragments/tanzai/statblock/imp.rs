@@ -34,11 +34,6 @@ pub struct TanzaiStatBlock {
     pub network: TemplateChild<SpinButton>,
     #[template_child]
     pub lghtwps: TemplateChild<SpinButton>,
-    // protections
-    #[template_child]
-    pub ac: TemplateChild<SpinButton>,
-    #[template_child]
-    pub mc: TemplateChild<SpinButton>,
     // utilities
     #[property(get, set)]
     pub stats: RefCell<TanzaiStatLogic>,

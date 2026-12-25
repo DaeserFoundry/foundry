@@ -18,7 +18,7 @@ pub const TNZ_STRENGTH: &'static str = "strength";
 pub const TNZ_DEXTERITY: &'static str = "dexterity";
 pub const TNZ_SOCIAL: &'static str = "social";
 pub const TNZ_KNOWLEDGE: &'static str = "knowledge";
-pub const TNZ_MANA: &'static str = "mana";
+pub const TNZ_MANA_STATNAME: &'static str = "mana";
 pub const TNZ_CORROSION: &'static str = "corrosion";
 pub const TNZ_CONSTI: &'static str = "constitution";
 pub const TNZ_ARCANA: &'static str = "arcana";
@@ -40,7 +40,7 @@ mod imp {
             StatLogic, StatLogicImpl,
             tanzai::{
                 TNZ_ARCANA, TNZ_CONSTI, TNZ_CORROSION, TNZ_DEXTERITY, TNZ_KNOWLEDGE, TNZ_LIGHTWPS,
-                TNZ_MANA, TNZ_NETWORK, TNZ_SOCIAL, TNZ_STRENGTH,
+                TNZ_MANA_STATNAME, TNZ_NETWORK, TNZ_SOCIAL, TNZ_STRENGTH,
             },
         },
     };
@@ -89,7 +89,7 @@ mod imp {
                 (TNZ_DEXTERITY.to_string(), self.obj().dexterity()),
                 (TNZ_SOCIAL.to_string(), self.obj().social()),
                 (TNZ_KNOWLEDGE.to_string(), self.obj().knowledge()),
-                (TNZ_MANA.to_string(), self.obj().mana()),
+                (TNZ_MANA_STATNAME.to_string(), self.obj().mana()),
                 (TNZ_CORROSION.to_string(), self.obj().corrosion()),
                 (TNZ_CONSTI.to_string(), self.obj().constitution()),
             ])

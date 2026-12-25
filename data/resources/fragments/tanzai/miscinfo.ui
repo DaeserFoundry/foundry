@@ -9,7 +9,25 @@
       <object class="GtkSeparator"/>
     </child>
     <child>
-      <object class="GtkBox"/>
+      <object class="GtkBox">
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkBox">
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Species</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkDropDown" id="species"/>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
     </child>
   </template>
 </interface>

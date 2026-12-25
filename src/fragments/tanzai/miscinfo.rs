@@ -15,7 +15,7 @@ impl TanzaiMiscInfo {
 
 mod imp {
     use gtk::{
-        CompositeTemplate,
+        CompositeTemplate, DropDown,
         glib::{self, subclass::InitializingObject},
         subclass::prelude::*,
     };
@@ -23,7 +23,10 @@ mod imp {
 
     #[derive(CompositeTemplate, Default)]
     #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/miscinfo.ui")]
-    pub struct TanzaiMiscInfo {}
+    pub struct TanzaiMiscInfo {
+        #[template_child]
+        pub species: TemplateChild<DropDown>,
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for TanzaiMiscInfo {
@@ -41,7 +44,12 @@ mod imp {
         }
     }
 
-    impl ObjectImpl for TanzaiMiscInfo {}
+    impl ObjectImpl for TanzaiMiscInfo {
+        fn constructed(&self) {
+            self.parent_constructed();
+            // TODO load bindings
+        }
+    }
 
     impl BoxImpl for TanzaiMiscInfo {}
 

@@ -9,7 +9,7 @@ use stag::{Character, system::TTRPGSystem};
 
 use crate::fragments::{
     BackstoryBlock,
-    tanzai::{TanzaiInventoryBlock, TanzaiStatBlock},
+    tanzai::{TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
 };
 
 glib::wrapper! {
@@ -29,6 +29,9 @@ impl CharaForm {
     fn resolve_fragments(&self) {
         match self.system() {
             TTRPGSystem::Tanzai => {
+                // Misc info
+                let miscinfo = TanzaiMiscInfo::new();
+                self.imp().fragments.append(&miscinfo);
                 // stats block
                 let statblock = TanzaiStatBlock::new();
                 self.character()

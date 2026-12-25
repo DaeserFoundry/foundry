@@ -1,5 +1,6 @@
 pub mod charadto;
 mod imp;
+pub mod info;
 mod items;
 pub mod stats;
 

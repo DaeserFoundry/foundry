@@ -12,7 +12,7 @@ use tracing::info;
 
 use crate::fragments::{
     BackstoryBlock,
-    tanzai::{TanzaiInventoryBlock, TanzaiStatBlock},
+    tanzai::{TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -45,6 +45,7 @@ impl ObjectSubclass for CharaForm {
     fn class_init(klass: &mut Self::Class) {
         TanzaiStatBlock::ensure_type();
         TanzaiInventoryBlock::ensure_type();
+        TanzaiMiscInfo::ensure_type();
         info!("Loaded all Tanzai-specific fragments");
         // generic fragments
         BackstoryBlock::ensure_type();

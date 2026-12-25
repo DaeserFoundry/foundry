@@ -2,12 +2,12 @@ mod edits;
 mod imp;
 
 use gtk::{
-    glib::{self, Object, object::ObjectExt, subclass::types::ObjectSubclassIsExt},
+    glib::{self, Object, object::ObjectExt, subclass::types::ObjectSubclassIsExt, value::ToValue},
     prelude::EditableExtManual,
 };
 use stag::stats::tanzai::TNZ_STRENGTH;
 
-use crate::fragments::tanzai::statblock::edits::{check_isint, check_write};
+use crate::fragments::tanzai::statblock::edits::check_write;
 
 // Remembering the correct value for the buttons property
 const SPINBTN_TEXTVALUE_PROPERTY: &'static str = "value";
@@ -35,10 +35,6 @@ impl TanzaiStatBlock {
         self.imp().consti.connect_insert_text(check_write);
         self.imp().ac.connect_insert_text(check_write);
         self.imp().mc.connect_insert_text(check_write);
-        // simpler checks
-        self.imp().arcana.connect_insert_text(check_isint);
-        self.imp().network.connect_insert_text(check_isint);
-        self.imp().lghtwps.connect_insert_text(check_isint);
     }
 
     /// Loads all bindings from inner StatLogic to widgets
@@ -49,6 +45,8 @@ impl TanzaiStatBlock {
                 &self.imp().strength.get(),
                 SPINBTN_TEXTVALUE_PROPERTY,
             )
+            .transform_to(|_, val: i32| Some((val as f64).to_value()))
+            .transform_from(|_, val: f64| Some((val.round() as i32).to_value()))
             .sync_create()
             .bidirectional()
             .build();

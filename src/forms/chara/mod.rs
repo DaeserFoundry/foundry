@@ -33,6 +33,7 @@ impl CharaForm {
                 let statblock = TanzaiStatBlock::new();
                 self.character()
                     .bind_property("stats", &statblock, "stats")
+                    .sync_create()
                     .bidirectional()
                     .build();
                 self.imp().fragments.append(&statblock);

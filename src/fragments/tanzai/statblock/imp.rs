@@ -65,7 +65,7 @@ impl ObjectImpl for TanzaiStatBlock {
     fn constructed(&self) {
         self.parent_constructed();
         self.obj().set_adjustments();
-        self.obj().set_binds();
+        self.obj().connect_stats_notify(|obj| obj.set_binds());
     }
 }
 

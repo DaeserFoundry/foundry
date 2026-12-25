@@ -17,6 +17,8 @@ harness = false
 adw = { version = "0.8.1", package = "libadwaita", features = ["v1_8"] }
 futures-channel = "0.3.34"
 gtk = { version = "0.10.3", package = "gtk4", features = ["v4_20"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 tracing = "0.1.44"
 tracing-subscriber = "0.3.22"
 

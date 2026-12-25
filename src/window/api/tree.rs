@@ -37,8 +37,8 @@ impl FoundryWindow {
     /// The insertion shall obey one of these rules:
     /// - if nothing is selected: insert at the top of the tree.
     /// - if something is selected: insert under the nearest category.
-    pub fn add_doc(&self, title: impl ToString, category: EntryChoice) {
-        let node = DocEntry::new(title, category);
+    pub fn add_doc(&self, title: impl ToString, catego: EntryChoice) -> DocEntry {
+        let node = DocEntry::new(title, catego);
         // placement logic
         if let Some(selected) = self
             .imp()
@@ -49,11 +49,12 @@ impl FoundryWindow {
             if let Some(catego) = crawl_up(Some(selected)) {
                 catego.children().append(&node); // found insertion point
                 tracing::info!("Slotted new document in category");
-                return; // done with the insertion
+                return node; // done with the insertion
             }
         }
         // nothing is selected
         self.project().docs_store().append(&node);
-        tracing::info!("miaouh");
+        tracing::info!("Added new document at the root of the store");
+        node
     }
 }

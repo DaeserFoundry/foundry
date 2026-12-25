@@ -28,6 +28,11 @@ impl Project {
             .append(&DocEntry::new("Characters", EntryChoice::Category));
         // TODO extra categories
     }
+
+    /// Gets the complete path of the project file.
+    pub fn filepath(&self) -> String {
+        format!("{}/{}.fdry", self.path(), self.name())
+    }
 }
 
 mod imp {

@@ -22,7 +22,7 @@ glib::wrapper! {
 impl CharaForm {
     /// Custom constructor to keep character infomation in the form
     pub fn new(chara: &Character) -> Self {
-        Object::builder().property("character", chara).build()
+        Object::builder().property("character", &chara).build()
     }
 
     /// Define what fragments to add to the current form
@@ -33,11 +33,16 @@ impl CharaForm {
                 let statblock = TanzaiStatBlock::new();
                 self.character()
                     .bind_property("stats", &statblock, "stats")
+                    .sync_create()
                     .bidirectional()
                     .build();
                 self.imp().fragments.append(&statblock);
                 // adding backstory fragment
                 let backstory = BackstoryBlock::new();
+                self.character()
+                    .bind_property("backstory", &backstory, "story")
+                    .bidirectional()
+                    .build();
                 self.imp().fragments.append(&backstory);
                 // adding inventory fragment
                 let invblock = TanzaiInventoryBlock::new();
@@ -58,6 +63,5 @@ impl CharaForm {
             .bind_property("text", &self.character(), "name")
             .bidirectional()
             .build();
-        // TODO extra binds
     }
 }

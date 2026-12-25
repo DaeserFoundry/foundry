@@ -234,58 +234,6 @@
             </child>
           </object>
         </child>
-        <child>
-          <object class="GtkBox">
-            <property name="orientation">vertical</property>
-            <child>
-              <object class="GtkLabel">
-                <property name="label" translatable="yes">Protections</property>
-              </object>
-            </child>
-            <child>
-              <object class="GtkBox">
-                <property name="margin-start">10</property>
-                <property name="orientation">vertical</property>
-                <child>
-                  <object class="GtkBox">
-                    <child>
-                      <object class="GtkLabel">
-                        <property name="label" translatable="yes">Armor Class</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSpinButton" id="ac">
-                        <property name="adjustment">
-                          <object class="GtkAdjustment">
-                            <property name="step-increment">1.0</property>
-                          </object>
-                        </property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkBox">
-                    <child>
-                      <object class="GtkLabel">
-                        <property name="label" translatable="yes">Magic Protection</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSpinButton" id="mc">
-                        <property name="adjustment">
-                          <object class="GtkAdjustment">
-                            <property name="step-increment">1.0</property>
-                          </object>
-                        </property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
-          </object>
-        </child>
       </object>
     </child>
   </template>

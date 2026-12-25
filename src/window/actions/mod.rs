@@ -3,6 +3,7 @@ pub mod addchapter;
 pub mod addchara;
 pub mod additem;
 pub mod addlocation;
+pub mod save;
 
 use crate::{
     utils::FoundryAction,
@@ -10,7 +11,7 @@ use crate::{
         FoundryWindow,
         actions::{
             addcategory::AddCategoryAction, addchapter::AddChapterAction, addchara::AddCharaAction,
-            additem::AddItemAction, addlocation::AddLocaAction,
+            additem::AddItemAction, addlocation::AddLocaAction, save::SaveAction,
         },
     },
 };
@@ -23,5 +24,6 @@ pub fn mk_actions() -> Vec<Box<dyn FoundryAction<FoundryWindow> + Send + Sync>> 
         Box::new(AddChapterAction),
         Box::new(AddItemAction),
         Box::new(AddCategoryAction),
+        Box::new(SaveAction),
     ]
 }

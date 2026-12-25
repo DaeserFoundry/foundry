@@ -8,6 +8,7 @@ mod characters;
 mod error;
 mod items;
 mod locations;
+pub(crate) mod stores;
 
 // re-exports
 pub use campaign::*;

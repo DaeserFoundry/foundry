@@ -3,7 +3,10 @@ pub mod tanzai;
 use gtk::glib::{
     self, Object,
     object::IsA,
-    subclass::{object::ObjectImpl, types::ObjectSubclass},
+    subclass::{
+        object::ObjectImpl,
+        types::{IsSubclassable, ObjectSubclass},
+    },
 };
 
 glib::wrapper! {
@@ -23,6 +26,9 @@ impl<O: IsA<MiscInfo>> MiscInfoExt for O {}
 
 /// Inner implementation trait, only for subclasses
 pub trait MiscInfoImpl: ObjectImpl + ObjectSubclass<Type: IsA<MiscInfo>> {}
+
+/// Dispatching class info
+unsafe impl<T: MiscInfoImpl> IsSubclassable<T> for MiscInfo {}
 
 mod imp {
     use std::ops::Deref;

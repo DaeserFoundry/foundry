@@ -6,7 +6,9 @@ pub mod stats;
 
 use gtk::glib::{self, Object, object::Cast};
 
-use crate::{stats::tanzai::TanzaiStatLogic, system::TTRPGSystem};
+use crate::{
+    info::tanzai::TanzaiCharaMiscInfo, stats::tanzai::TanzaiStatLogic, system::TTRPGSystem,
+};
 
 glib::wrapper! {
     pub struct Character(ObjectSubclass<imp::Character>);
@@ -18,12 +20,15 @@ impl Character {
     }
 
     /// Changes the currently loaded system-specific info blocks.
-    /// This also resets any previously stored value and previously stored stats.
+    /// This also resets any previously stored value and previously stored data.
+    /// Hopefully, this method isn't to be called often.
     pub fn set_system(&self, system: TTRPGSystem) {
-        self.set_stats(&match system {
-            TTRPGSystem::Tanzai => TanzaiStatLogic::default().upcast(),
-            // TODO add extra systems
-        });
+        match system {
+            TTRPGSystem::Tanzai => {
+                self.set_stats(&TanzaiStatLogic::default().upcast());
+                self.set_info(&TanzaiCharaMiscInfo::default().upcast());
+            } // TODO extra systems later
+        }
     }
 }
 

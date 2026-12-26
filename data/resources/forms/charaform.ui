@@ -38,6 +38,11 @@
                       </object>
                     </child>
                     <child>
+                      <object class="GtkSeparator">
+                        <property name="orientation">vertical</property>
+                      </object>
+                    </child>
+                    <child>
                       <object class="GtkBox">
                         <property name="orientation">vertical</property>
                         <child>
@@ -49,6 +54,11 @@
                         <child>
                           <object class="GtkDropDown" id="characlass"/>
                         </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparator">
+                        <property name="orientation">vertical</property>
                       </object>
                     </child>
                     <child>

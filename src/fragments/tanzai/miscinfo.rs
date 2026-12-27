@@ -1,4 +1,7 @@
-use gtk::glib::{self, Object};
+use gtk::{
+    StringList,
+    glib::{self, Object, object::ObjectExt, subclass::types::ObjectSubclassIsExt},
+};
 
 glib::wrapper! {
     pub struct TanzaiMiscInfo(ObjectSubclass<imp::TanzaiMiscInfo>)
@@ -11,21 +14,48 @@ impl TanzaiMiscInfo {
     pub fn new() -> Self {
         Object::builder().build()
     }
+
+    /// Preloads values into the matching widgets
+    fn prefill(&self) {
+        self.imp().species.set_model(Some(&StringList::new(&[
+            "(None)",
+            "Tartempion",
+            "Faerie",
+            "Test2",
+        ])));
+    }
+
+    /// Links components together
+    fn set_binds(&self) {
+        self.info()
+            .bind_property("specie", &self.imp().species.get(), "selected")
+            .sync_create()
+            .bidirectional()
+            .build();
+    }
 }
 
 mod imp {
+    use std::cell::RefCell;
+
     use gtk::{
         CompositeTemplate, DropDown,
-        glib::{self, subclass::InitializingObject},
+        glib::{self, Properties, subclass::InitializingObject},
+        prelude::*,
         subclass::prelude::*,
     };
+    use stag::info::tanzai::TanzaiCharaMiscInfo;
     use tracing::info;
 
-    #[derive(CompositeTemplate, Default)]
+    #[derive(CompositeTemplate, Default, Properties)]
     #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/miscinfo.ui")]
+    #[properties(wrapper_type=super::TanzaiMiscInfo)]
     pub struct TanzaiMiscInfo {
         #[template_child]
         pub species: TemplateChild<DropDown>,
+        // utility properties
+        #[property(get, set)]
+        pub info: RefCell<TanzaiCharaMiscInfo>,
     }
 
     #[glib::object_subclass]
@@ -44,10 +74,12 @@ mod imp {
         }
     }
 
+    #[glib::derived_properties]
     impl ObjectImpl for TanzaiMiscInfo {
         fn constructed(&self) {
             self.parent_constructed();
-            // TODO load bindings
+            self.obj().prefill();
+            self.obj().set_binds();
         }
     }
 

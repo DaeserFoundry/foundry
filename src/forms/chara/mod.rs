@@ -31,6 +31,10 @@ impl CharaForm {
             TTRPGSystem::Tanzai => {
                 // Misc info
                 let miscinfo = TanzaiMiscInfo::new();
+                self.character()
+                    .bind_property("info", &miscinfo, "info")
+                    .bidirectional()
+                    .build();
                 self.imp().fragments.append(&miscinfo);
                 // stats block
                 let statblock = TanzaiStatBlock::new();

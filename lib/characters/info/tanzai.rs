@@ -22,13 +22,15 @@ mod imp {
         subclass::prelude::*,
     };
 
-    use crate::info::{MiscInfo, MiscInfoImpl};
+    use crate::info::{
+        MiscInfo, MiscInfoImpl, dto::CharaInfoDTO, tanzai::dto::TanzaiCharaMiscInfoDTO,
+    };
 
     #[derive(Debug, Default, Properties)]
     #[properties(wrapper_type=super::TanzaiCharaMiscInfo)]
     pub struct TanzaiCharaMiscInfo {
         #[property(get, set)]
-        pub specie: RefCell<String>,
+        pub specie: RefCell<u32>,
     }
 
     #[glib::object_subclass]
@@ -41,5 +43,20 @@ mod imp {
     #[glib::derived_properties]
     impl ObjectImpl for TanzaiCharaMiscInfo {}
 
-    impl MiscInfoImpl for TanzaiCharaMiscInfo {}
+    impl MiscInfoImpl for TanzaiCharaMiscInfo {
+        fn export(&self) -> CharaInfoDTO {
+            CharaInfoDTO::Tanzai(TanzaiCharaMiscInfoDTO {
+                specie: self.obj().specie(),
+            })
+        }
+    }
+}
+
+pub mod dto {
+    use serde::{Deserialize, Serialize};
+
+    #[derive(Deserialize, Serialize)]
+    pub struct TanzaiCharaMiscInfoDTO {
+        pub specie: u32,
+    }
 }

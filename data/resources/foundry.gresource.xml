@@ -13,5 +13,6 @@
     <file compressed="true" preprocess="xml-stripblanks">fragments/tanzai/inventory.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/itemline.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">fragments/tanzai/miscinfo.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">fragments/tanzai/abilities.ui</file>
   </gresource>
 </gresources>

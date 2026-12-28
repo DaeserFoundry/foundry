@@ -9,7 +9,7 @@ use stag::{Character, system::TTRPGSystem};
 
 use crate::fragments::{
     BackstoryBlock,
-    tanzai::{TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
+    tanzai::{TanzaiAbilitiesBlock, TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
 };
 
 glib::wrapper! {
@@ -59,6 +59,9 @@ impl CharaForm {
                     .bidirectional()
                     .build();
                 self.imp().fragments.append(&invblock);
+                // abilities fragments
+                let abilitiesblock = TanzaiAbilitiesBlock::default();
+                self.imp().fragments.append(&abilitiesblock);
             } // TODO more systems later
         }
     }

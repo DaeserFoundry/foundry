@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Character,
+    abilitiesdto::{AbilityDTO, dto::AbilityDTODTO},
     info::{MiscInfoExt, dto::CharaInfoDTO},
     itemsdto::{InventoryDTODTO, ItemInventoryDTO},
     stats::StatLogicExt,
@@ -16,6 +17,7 @@ pub struct CharaDTO {
     pub rolist: String,
     pub backstory: String,
     pub inventory: Vec<InventoryDTODTO>,
+    pub abilities: Vec<AbilityDTODTO>,
     pub stats: HashMap<String, i32>,
     pub info: CharaInfoDTO,
 }
@@ -31,6 +33,7 @@ impl From<&Character> for CharaDTO {
             rolist: value.rolist(),
             backstory: value.backstory(),
             inventory: dump_store::<ItemInventoryDTO, _>(&value.inventory()),
+            abilities: dump_store::<AbilityDTO, _>(&value.abilities()),
             stats: stats_map,
             info: value.info().export(),
         }

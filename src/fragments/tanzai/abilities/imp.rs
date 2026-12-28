@@ -1,11 +1,16 @@
+use std::cell::RefCell;
+
 use gtk::{
     CompositeTemplate, ListView, NoSelection, SignalListItemFactory,
+    gio::ListStore,
     glib::{self, Properties, subclass::InitializingObject},
+    prelude::*,
     subclass::prelude::*,
 };
+use stag::abilitiesdto::AbilityDTO;
 use tracing::info;
 
-#[derive(CompositeTemplate, Default, Properties)]
+#[derive(CompositeTemplate, Properties)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/abilities.ui")]
 #[properties(wrapper_type=super::TanzaiAbilitiesBlock)]
 pub struct TanzaiAbilitiesBlock {
@@ -14,7 +19,10 @@ pub struct TanzaiAbilitiesBlock {
     #[template_child]
     pub factory: TemplateChild<SignalListItemFactory>,
     #[template_child]
-    pub mode: TemplateChild<NoSelection>,
+    pub model: TemplateChild<NoSelection>,
+    // utility properties
+    #[property(get, set)]
+    pub abilities_list: RefCell<ListStore>,
 }
 
 #[glib::object_subclass]
@@ -37,10 +45,21 @@ impl ObjectSubclass for TanzaiAbilitiesBlock {
 impl ObjectImpl for TanzaiAbilitiesBlock {
     fn constructed(&self) {
         self.parent_constructed();
-        // TODO extra init
+        self.obj().set_behavior();
     }
 }
 
 impl BoxImpl for TanzaiAbilitiesBlock {}
 
 impl WidgetImpl for TanzaiAbilitiesBlock {}
+
+impl Default for TanzaiAbilitiesBlock {
+    fn default() -> Self {
+        Self {
+            abilities: TemplateChild::default(),
+            factory: TemplateChild::default(),
+            model: TemplateChild::default(),
+            abilities_list: RefCell::new(ListStore::new::<AbilityDTO>()),
+        }
+    }
+}

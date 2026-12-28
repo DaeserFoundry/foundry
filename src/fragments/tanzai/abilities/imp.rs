@@ -10,6 +10,8 @@ use gtk::{
 use stag::abilitiesdto::AbilityDTO;
 use tracing::info;
 
+use crate::fragments::lines::AbilityLine;
+
 #[derive(CompositeTemplate, Properties)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/abilities.ui")]
 #[properties(wrapper_type=super::TanzaiAbilitiesBlock)]
@@ -32,6 +34,8 @@ impl ObjectSubclass for TanzaiAbilitiesBlock {
     type ParentType = gtk::Box;
 
     fn class_init(klass: &mut Self::Class) {
+        AbilityLine::ensure_type();
+        info!("Checked for utility types for TanzaiAbilitiesBlock");
         klass.bind_template();
         info!("Loaded TanzaiAbilitiesBlock template");
     }

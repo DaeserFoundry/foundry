@@ -1,13 +1,21 @@
 use gtk::{
-    CompositeTemplate,
-    glib::{self, subclass::InitializingObject},
+    CompositeTemplate, ListView, NoSelection, SignalListItemFactory,
+    glib::{self, Properties, subclass::InitializingObject},
     subclass::prelude::*,
 };
 use tracing::info;
 
-#[derive(CompositeTemplate, Default)]
+#[derive(CompositeTemplate, Default, Properties)]
 #[template(resource = "/daeserfoundry/foundry/fragments/tanzai/abilities.ui")]
-pub struct TanzaiAbilitiesBlock {}
+#[properties(wrapper_type=super::TanzaiAbilitiesBlock)]
+pub struct TanzaiAbilitiesBlock {
+    #[template_child]
+    pub abilities: TemplateChild<ListView>,
+    #[template_child]
+    pub factory: TemplateChild<SignalListItemFactory>,
+    #[template_child]
+    pub mode: TemplateChild<NoSelection>,
+}
 
 #[glib::object_subclass]
 impl ObjectSubclass for TanzaiAbilitiesBlock {
@@ -25,7 +33,13 @@ impl ObjectSubclass for TanzaiAbilitiesBlock {
     }
 }
 
-impl ObjectImpl for TanzaiAbilitiesBlock {}
+#[glib::derived_properties]
+impl ObjectImpl for TanzaiAbilitiesBlock {
+    fn constructed(&self) {
+        self.parent_constructed();
+        // TODO extra init
+    }
+}
 
 impl BoxImpl for TanzaiAbilitiesBlock {}
 

@@ -6,6 +6,7 @@ use gtk::{
 };
 
 use crate::{
+    info::{MiscInfo, tanzai::TanzaiCharaMiscInfo},
     itemsdto::ItemInventoryDTO,
     stats::{StatLogic, tanzai::TanzaiStatLogic},
 };
@@ -16,12 +17,16 @@ pub struct Character {
     #[property(get, set)]
     pub name: RefCell<String>,
     #[property(get, set)]
+    pub rolist: RefCell<String>,
+    #[property(get, set)]
     pub backstory: RefCell<String>,
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
     // system-specific fields
     #[property(get, set)]
     pub stats: RefCell<StatLogic>,
+    #[property(get, set)]
+    pub info: RefCell<MiscInfo>,
 }
 
 #[glib::object_subclass]
@@ -37,10 +42,12 @@ impl Default for Character {
     fn default() -> Self {
         Self {
             name: RefCell::new(String::default()),
+            rolist: RefCell::new(String::default()),
             backstory: RefCell::new(String::default()),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
             // system-specific fields
             stats: RefCell::new(TanzaiStatLogic::default().upcast()),
+            info: RefCell::new(TanzaiCharaMiscInfo::default().upcast()),
         }
     }
 }

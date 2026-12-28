@@ -12,4 +12,5 @@
   <ui template-class="BackstoryBlock" filename="fragments/backstoryblock.ui"/>
   <ui template-class="TanzaiInventoryBlock" filename="fragments/tanzai/inventory.ui"/>
   <ui template-class="ItemLine" filename="fragments/itemline.ui"/>
+  <ui template-class="TanzaiMiscInfo" filename="fragments/tanzai/miscinfo.ui"/>
 </cambalache-project>

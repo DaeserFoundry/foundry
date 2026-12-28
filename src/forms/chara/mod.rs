@@ -33,6 +33,7 @@ impl CharaForm {
                 let miscinfo = TanzaiMiscInfo::new();
                 self.character()
                     .bind_property("info", &miscinfo, "info")
+                    .sync_create()
                     .bidirectional()
                     .build();
                 self.imp().fragments.append(&miscinfo);
@@ -69,6 +70,11 @@ impl CharaForm {
             .name_entry
             .bind_property("text", &self.character(), "name")
             .bidirectional()
+            .build();
+        self.character()
+            .bind_property("rolist", &self.imp().rolistname.get(), "text")
+            .bidirectional()
+            .sync_create()
             .build();
     }
 }

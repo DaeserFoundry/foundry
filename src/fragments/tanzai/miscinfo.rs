@@ -29,8 +29,8 @@ impl TanzaiMiscInfo {
     fn set_binds(&self) {
         self.info()
             .bind_property("specie", &self.imp().species.get(), "selected")
-            .sync_create()
             .bidirectional()
+            .sync_create()
             .build();
     }
 }
@@ -79,7 +79,7 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.obj().prefill();
-            self.obj().set_binds();
+            self.obj().connect_info_notify(|obj| obj.set_binds());
         }
     }
 

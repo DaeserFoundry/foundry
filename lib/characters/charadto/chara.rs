@@ -15,6 +15,7 @@ use crate::{
 pub struct CharaDTO {
     pub name: String,
     pub rolist: String,
+    pub notes: String,
     pub backstory: String,
     pub inventory: Vec<InventoryDTODTO>,
     pub abilities: Vec<AbilityDTODTO>,
@@ -31,6 +32,7 @@ impl From<&Character> for CharaDTO {
         Self {
             name: value.name(),
             rolist: value.rolist(),
+            notes: value.notes(),
             backstory: value.backstory(),
             inventory: dump_store::<ItemInventoryDTO, _>(&value.inventory()),
             abilities: dump_store::<AbilityDTO, _>(&value.abilities()),

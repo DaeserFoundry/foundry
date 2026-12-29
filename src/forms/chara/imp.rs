@@ -2,7 +2,7 @@ use std::cell::RefCell;
 
 use adw::ToggleGroup;
 use gtk::{
-    Box, CompositeTemplate, DropDown, Entry,
+    Box, CompositeTemplate, DropDown, Entry, TextView,
     glib::{self, Properties, subclass::InitializingObject},
     prelude::*,
     subclass::prelude::*,
@@ -29,6 +29,8 @@ pub struct CharaForm {
     pub characlass: TemplateChild<DropDown>,
     #[template_child]
     pub charastatus: TemplateChild<ToggleGroup>,
+    #[template_child]
+    pub notes: TemplateChild<TextView>,
     // utility properties
     #[property(get, set, construct_only)]
     pub character: RefCell<Character>,

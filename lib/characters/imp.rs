@@ -20,6 +20,8 @@ pub struct Character {
     #[property(get, set)]
     pub rolist: RefCell<String>,
     #[property(get, set)]
+    pub notes: RefCell<String>,
+    #[property(get, set)]
     pub backstory: RefCell<String>,
     #[property(get, set)]
     pub inventory: RefCell<ListStore>,
@@ -46,6 +48,7 @@ impl Default for Character {
         Self {
             name: RefCell::new(String::default()),
             rolist: RefCell::new(String::default()),
+            notes: RefCell::new(String::default()),
             backstory: RefCell::new(String::default()),
             inventory: RefCell::new(ListStore::new::<ItemInventoryDTO>()),
             abilities: RefCell::new(ListStore::new::<AbilityDTO>()),

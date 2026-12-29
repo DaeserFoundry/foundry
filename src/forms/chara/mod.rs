@@ -79,5 +79,10 @@ impl CharaForm {
             .bidirectional()
             .sync_create()
             .build();
+        self.character()
+            .bind_property("notes", &self.imp().notes.get(), "text")
+            .bidirectional()
+            .sync_create()
+            .build();
     }
 }

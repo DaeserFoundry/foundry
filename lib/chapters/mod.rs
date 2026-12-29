@@ -14,3 +14,9 @@ impl Chapter {
             .build()
     }
 }
+
+impl Default for Chapter {
+    fn default() -> Self {
+        Object::new()
+    }
+}

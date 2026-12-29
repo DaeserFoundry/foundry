@@ -90,6 +90,19 @@
                     </child>
                   </object>
                 </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="halign">start</property>
+                    <property name="label" translatable="yes">Notes</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkScrolledWindow">
+                    <property name="child">
+                      <object class="GtkTextView" id="notes"/>
+                    </property>
+                  </object>
+                </child>
               </object>
             </child>
           </object>

@@ -2,7 +2,7 @@ use std::cell::RefCell;
 
 use adw::ToggleGroup;
 use gtk::{
-    Box, CompositeTemplate, DropDown, Entry,
+    Box, CompositeTemplate, DropDown, Entry, TextView,
     glib::{self, Properties, subclass::InitializingObject},
     prelude::*,
     subclass::prelude::*,
@@ -12,7 +12,7 @@ use tracing::info;
 
 use crate::fragments::{
     BackstoryBlock,
-    tanzai::{TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
+    tanzai::{TanzaiAbilitiesBlock, TanzaiInventoryBlock, TanzaiMiscInfo, TanzaiStatBlock},
 };
 
 #[derive(CompositeTemplate, Default, Properties)]
@@ -29,6 +29,8 @@ pub struct CharaForm {
     pub characlass: TemplateChild<DropDown>,
     #[template_child]
     pub charastatus: TemplateChild<ToggleGroup>,
+    #[template_child]
+    pub notes: TemplateChild<TextView>,
     // utility properties
     #[property(get, set, construct_only)]
     pub character: RefCell<Character>,
@@ -46,6 +48,7 @@ impl ObjectSubclass for CharaForm {
         TanzaiStatBlock::ensure_type();
         TanzaiInventoryBlock::ensure_type();
         TanzaiMiscInfo::ensure_type();
+        TanzaiAbilitiesBlock::ensure_type();
         info!("Loaded all Tanzai-specific fragments");
         // generic fragments
         BackstoryBlock::ensure_type();

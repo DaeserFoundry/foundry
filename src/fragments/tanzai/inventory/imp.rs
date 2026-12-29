@@ -12,7 +12,7 @@ use tracing::info;
 
 use crate::{
     fragments::{
-        ItemLine,
+        lines::ItemLine,
         tanzai::inventory::{
             additem::CharaFormAddItemAct,
             connect::{factory_bind, factory_setup},

@@ -39,7 +39,7 @@ mod imp {
     use tracing::info;
 
     #[derive(CompositeTemplate, Default)]
-    #[template(resource = "/daeserfoundry/foundry/fragments/itemline.ui")]
+    #[template(resource = "/daeserfoundry/foundry/fragments/lines/itemline.ui")]
     pub struct ItemLine {
         #[template_child]
         pub name: TemplateChild<SearchEntry>,

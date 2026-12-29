@@ -8,7 +8,7 @@ use gtk::{
 };
 use stag::itemsdto::ItemInventoryDTO;
 
-use crate::fragments::ItemLine;
+use crate::fragments::lines::ItemLine;
 
 pub fn factory_setup(_: &SignalListItemFactory, list_item: &Object) {
     let row = ItemLine::new();

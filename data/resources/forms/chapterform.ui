@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk" version="4.12"/>
+  <requires lib="gtk" version="4.18"/>
   <template class="ChapterForm" parent="GtkBox">
     <property name="orientation">vertical</property>
     <child>
       <object class="GtkScrolledWindow">
         <property name="child">
-          <object class="GtkBox" id="fragments">
+          <object class="GtkBox">
             <property name="orientation">vertical</property>
             <child>
               <object class="GtkEntry" id="name_entry"/>
@@ -35,16 +35,12 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScrolledWindow">
-                        <property name="child">
-                          <object class="GtkListView">
-                            <property name="factory">
-                              <object class="GtkSignalListItemFactory" id="charafactory"/>
-                            </property>
-                            <property name="model">
-                              <object class="GtkNoSelection" id="charamodel"/>
-                            </property>
-                          </object>
+                      <object class="GtkListView">
+                        <property name="factory">
+                          <object class="GtkSignalListItemFactory" id="charafactory"/>
+                        </property>
+                        <property name="model">
+                          <object class="GtkNoSelection" id="charamodel"/>
                         </property>
                       </object>
                     </child>
@@ -72,12 +68,28 @@
                         </child>
                       </object>
                     </child>
+                    <child>
+                      <object class="GtkListView">
+                        <property name="factory">
+                          <object class="GtkSignalListItemFactory" id="locfactory"/>
+                        </property>
+                        <property name="model">
+                          <object class="GtkNoSelection" id="locmodel"/>
+                        </property>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>
             </child>
             <child>
               <object class="GtkSeparator"/>
+            </child>
+            <child>
+              <object class="GtkLabel">
+                <property name="halign">start</property>
+                <property name="label" translatable="yes">Story</property>
+              </object>
             </child>
           </object>
         </property>

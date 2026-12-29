@@ -19,6 +19,10 @@ pub struct ChapterForm {
     pub charafactory: TemplateChild<SignalListItemFactory>,
     #[template_child]
     pub charamodel: TemplateChild<NoSelection>,
+    #[template_child]
+    pub locfactory: TemplateChild<SignalListItemFactory>,
+    #[template_child]
+    pub locmodel: TemplateChild<NoSelection>,
     // utility properties
     #[property(get, set, construct_only)]
     pub chapter: RefCell<Chapter>,

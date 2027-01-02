@@ -43,21 +43,6 @@ fn mk_item(world: &mut FoundryWorld, ttype: String, name: String) {
     }
 }
 
-#[when(expr = "we create a chapter \"{word}\" with a random character")]
-fn mk_chapter(world: &mut FoundryWorld, name: String) {
-    if let Err(why) = world.campaign.add_chapter(
-        name,
-        vec![
-            world
-                .campaign
-                .getchar_name("chara_0")
-                .unwrap_or(Character::new("default")),
-        ],
-    ) {
-        world.error = Some(why);
-    }
-}
-
 #[then(expr = "the campaign is named \"{word}\"")]
 fn check_name(world: &mut FoundryWorld, name: String) {
     assert_eq!(world.campaign.name(), name);

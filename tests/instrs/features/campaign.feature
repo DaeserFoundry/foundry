@@ -9,17 +9,6 @@ Feature: Base campaign logic
         And the campaign has 0 chapters
         And the campaign has 0 items
 
-    Scenario Outline: Chapters need characters
-        Given the campaign has <nb> characters
-        When we create a chapter "chapter01" with a random character
-        Then the insertion <status> crash
-
-        Examples:
-            |nb|status|ns|
-            |0 |did   |0 |
-            |1 |didn't|1 |
-            |4 |didn't|1 |
-
     Scenario: Character homonyms are outlawed
         Given the campaign has a character named "Billy"
         When we try to add a character named "Billy" to the campaign

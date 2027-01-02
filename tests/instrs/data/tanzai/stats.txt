@@ -1,7 +1,7 @@
-Strength
-Dexterity
-Social
-Knowledge
-Mana
-Corrosion
-Constitution
+strength
+dexterity
+social
+knowledge
+mana
+corrosion
+constitution
